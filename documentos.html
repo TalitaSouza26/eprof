@@ -83,6 +83,8 @@
     .decl-campo input { padding: 9px 11px; border: 1.5px solid #E4E8EE; border-radius: 9px; font-size: 13px; font-family: inherit; color: #1D1D1D; outline: none; transition: border-color .12s; }
     .decl-campo input:focus { border-color: #ED6939; }
     .decl-campo input::placeholder { color: #B6BDC8; }
+    .decl-campo select.decl-select { padding: 9px 11px; border: 1.5px solid #E4E8EE; border-radius: 9px; font-size: 13px; font-family: inherit; color: #1D1D1D; outline: none; background: #fff; cursor: pointer; transition: border-color .12s; }
+    .decl-campo select.decl-select:focus { border-color: #ED6939; }
     .btn-cancel { background: #fff; color: #555; border: 1px solid #ddd; border-radius: 10px; padding: 10px 18px; font-size: 13px; cursor: pointer; font-family: inherit; }
     .btn-cancel:hover { background: #f5f5f5; }
     .btn-print { display: inline-flex; align-items: center; gap: 7px; background: #ED6939; color: #fff; border: none; border-radius: 10px; padding: 10px 20px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
@@ -1002,8 +1004,8 @@ function camposDecl(tipo) {
     { key:'nasc',   label:'Data de nascimento',  value:a.nasc, ph:'dd/mm/aaaa' },
     { key:'pai',    label:'Filiação (1)',        value:resp[0] || '', ph:'Nome do pai/responsável' },
     { key:'mae',    label:'Filiação (2)',        value:resp[1] || '', ph:'Nome da mãe/responsável' },
-    { key:'serie',  label:'Ano/Série',           value:a.ano_ensino, ph:'ex: PN I' },
-    { key:'ensino', label:'Ensino',              value:ensino, ph:'ex: Educação Infantil' },
+    { key:'serie',  label:'Ano/Série', value:a.ano_ensino, opts:['CN I','CN II','PN I','PN II','1º','2º','3º','4º','5º','6º','7º','8º','9º'] },
+    { key:'ensino', label:'Ensino',    value:ensino,       opts:['Educação Infantil','Fundamental'] },
   ];
   const extra = {
     vaga: [
@@ -1033,8 +1035,19 @@ function renderCamposDecl() {
     '<div class="decl-campos-tit">Confira e complete os dados da declaração</div>'
     + '<div class="decl-campos-hint">O que o sistema já tem vem preenchido. Campos em branco você completa à mão.</div>'
     + '<div class="decl-campos-grid">'
-    + campos.map(c => `<div class="decl-campo${c.full ? ' full' : ''}"><label>${c.label}</label>`
-        + `<input id="dc_${c.key}" value="${String(c.value).replace(/"/g, '&quot;')}" placeholder="${c.ph}"></div>`).join('')
+    + campos.map(c => {
+        const val = String(c.value == null ? '' : c.value);
+        let control;
+        if (c.opts) {
+          const opts = c.opts.includes(val) || !val ? c.opts : [val].concat(c.opts);
+          control = `<select id="dc_${c.key}" class="decl-select">`
+            + opts.map(o => `<option value="${o.replace(/"/g,'&quot;')}"${o === val ? ' selected' : ''}>${o}</option>`).join('')
+            + `</select>`;
+        } else {
+          control = `<input id="dc_${c.key}" value="${val.replace(/"/g, '&quot;')}" placeholder="${c.ph || ''}">`;
+        }
+        return `<div class="decl-campo${c.full ? ' full' : ''}"><label>${c.label}</label>${control}</div>`;
+      }).join('')
     + '</div>';
 }
 
