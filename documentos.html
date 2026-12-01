@@ -63,11 +63,13 @@
     .modal-sub { font-size: 13px; color: #7A828F; margin-bottom: 16px; line-height: 1.5; }
     .modal-sub b { color: #12223A; }
     #modalDecl .modal { width: min(720px, 95vw); }
-    .tipo-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .tipo-opt { line-height: 1.25; }
+    .modal-title { display: flex; align-items: center; }
+    .modal-doc-ic { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #FDEEE8; color: #ED6939; margin-right: 9px; }
+    .modal-doc-ic svg { width: 17px; height: 17px; }
+    .tipo-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     @media (max-width: 680px) { .tipo-list { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 440px) { .tipo-list { grid-template-columns: 1fr; } }
-    .tipo-opt { display: flex; align-items: center; gap: 11px; border: 1.5px solid #E4E8EE; border-radius: 12px; padding: 12px 14px; cursor: pointer; font-size: 14px; color: #33404F; transition: .12s; }
+    @media (max-width: 440px) { .tipo-list { grid-template-columns: 1fr 1fr; } }
+    .tipo-opt { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 11px; border: 1.5px solid #E4E8EE; border-radius: 12px; padding: 16px 8px; cursor: pointer; font-size: 13px; font-weight: 600; color: #33404F; transition: .12s; text-align: center; line-height: 1.25; min-height: 96px; }
     .tipo-opt:hover { border-color: #c8ccd3; }
     .tipo-opt.sel { border-color: #ED6939; background: #FDEEE8; color: #C0531F; font-weight: 600; }
     .tipo-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #c9cdd4; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
@@ -76,14 +78,18 @@
     .modal-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid #EDEFF3; }
     .decl-campos-tit { font-size: 13px; font-weight: 700; color: #2A3A56; margin: 18px 0 4px; }
     .decl-campos-hint { font-size: 12px; color: #8A94A6; margin-bottom: 12px; }
-    .decl-campos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 14px; }
+    .decl-campos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 14px; margin-top: 18px; }
     .decl-campo { display: flex; flex-direction: column; gap: 5px; }
     .decl-campo.full { grid-column: 1 / -1; }
     .decl-campo label { font-size: 11px; color: #8A94A6; font-weight: 600; }
-    .decl-campo input { padding: 9px 11px; border: 1.5px solid #E4E8EE; border-radius: 9px; font-size: 13px; font-family: inherit; color: #1D1D1D; outline: none; transition: border-color .12s; }
+    .decl-inp { position: relative; }
+    .decl-inp .decl-ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: #9AA3B2; display: flex; pointer-events: none; }
+    .decl-inp .decl-ic svg { width: 15px; height: 15px; }
+    .decl-campo input, .decl-campo select.decl-select { padding-left: 35px; }
+    .decl-campo input { padding: 10px 11px; border: 1.5px solid #E4E8EE; border-radius: 10px; font-size: 13px; font-family: inherit; color: #1D1D1D; outline: none; transition: border-color .12s; width: 100%; box-sizing: border-box; }
     .decl-campo input:focus { border-color: #ED6939; }
     .decl-campo input::placeholder { color: #B6BDC8; }
-    .decl-campo select.decl-select { padding: 9px 11px; border: 1.5px solid #E4E8EE; border-radius: 9px; font-size: 13px; font-family: inherit; color: #1D1D1D; outline: none; background: #fff; cursor: pointer; transition: border-color .12s; }
+    .decl-campo select.decl-select { padding: 10px 11px 10px 35px; border: 1.5px solid #E4E8EE; border-radius: 10px; font-size: 13px; font-family: inherit; color: #1D1D1D; outline: none; background: #fff; cursor: pointer; transition: border-color .12s; width: 100%; box-sizing: border-box; }
     .decl-campo select.decl-select:focus { border-color: #ED6939; }
     .decl-campo input.ro, .decl-campo select.decl-select.ro { background: #F4F6FA; color: #6B7585; border-color: #ECEFF4; cursor: default; }
     .decl-campo input.ro:focus { border-color: #ECEFF4; }
@@ -166,11 +172,11 @@
 <div class="modal-overlay hidden" id="modalDecl" onclick="if(event.target===this)fecharDecl()">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">Emitir Declaração Geral</div>
+      <div class="modal-title"><span class="modal-doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span> Declaração escolar</div>
       <button class="modal-close" onclick="fecharDecl()">×</button>
     </div>
     <div class="modal-body">
-      <div class="modal-sub">Aluno: <b id="declAlunoNome"></b><br>Selecione o tipo da declaração:</div>
+      <b id="declAlunoNome" style="display:none"></b>
       <div class="tipo-list" id="tipoList"></div>
       <div id="declCampos"></div>
     </div>
@@ -1020,43 +1026,51 @@ function camposDecl(tipo) {
   const HOR = { Matutino:['07:00','11:00'], Vespertino:['13:00','17:00'], Integral:['07:30','17:30'], Noturno:['19:00','22:00'] };
   const hr = HOR[a.turno] || ['', ''];
   const comuns = [
-    { key:'nome',   label:'Nome do aluno',       value:a.nome, full:true, ro:true },
-    { key:'cpf',    label:'CPF',                 value:gerarCpf(a.nome), ro:true },
-    { key:'nasc',   label:'Data de nascimento',  value:a.nasc, ro:true },
-    { key:'resp',    label:'Responsável', value:resp0.nome, opts:declResp.map(r => r.nome) },
-    { key:'serie',  label:'Ano/Série', value:a.ano_ensino, ro:true },
-    { key:'ensino', label:'Ensino',    value:ensino, ro:true },
+    { key:'nome',   label:'Nome do aluno',       value:a.nome, full:true, ro:true, ic:'user' },
+    { key:'ensino', label:'Nível de ensino',     value:ensino, ro:true, ic:'cap' },
+    { key:'serie',  label:'Série',               value:a.ano_ensino, ro:true, ic:'book' },
+    { key:'cpf',    label:'CPF',                 value:gerarCpf(a.nome), ro:true, ic:'id' },
+    { key:'nasc',   label:'Data de nascimento',  value:a.nasc, ro:true, ic:'cal' },
+    { key:'resp',   label:'Responsável',         value:'', opts:declResp.map(r => r.nome), ph:'Selecione um responsável', full:true, ic:'group' },
   ];
   const extra = {
     vaga: [
-      { key:'prazo', label:'Prazo p/ apresentar documentação (dias)', value:'', ph:'nº de dias', full:true },
+      { key:'prazo', label:'Prazo para apresentar documentação (dias)', value:'', ph:'Digite o número de dias', full:true, ic:'cal' },
     ],
     transferencia: [
-      { key:'prazo', label:'Prazo p/ retirar histórico (dias)', value:'30', ph:'nº de dias', full:true },
+      { key:'prazo', label:'Prazo para retirar histórico (dias)', value:'30', ph:'Digite o número de dias', full:true, ic:'cal' },
     ],
     escolaridade: [
-      { key:'hini', label:'Horário de início',  value:hr[0], ph:'00:00' },
-      { key:'hfim', label:'Horário de término', value:hr[1], ph:'00:00' },
+      { key:'hini', label:'Horário de início',  value:hr[0], ph:'00:00', ic:'clock' },
+      { key:'hfim', label:'Horário de término', value:hr[1], ph:'00:00', ic:'clock' },
     ],
     conclusao: [
-      { key:'anoLetivo',  label:'Ano letivo concluído',          value:a.anoLetivo, ph:'aaaa' },
-      { key:'proxSerie',  label:'Deve matricular-se no ano/série', value:'', ph:'ex: 1º' },
-      { key:'proxEnsino', label:'Ensino (próxima etapa)',        value:'', opts:['Educação Infantil','Fundamental'], ph:'Selecionar ensino' },
-      { key:'prazo',      label:'Prazo p/ retirar histórico (dias)', value:'', ph:'nº de dias' },
+      { key:'anoLetivo',  label:'Ano letivo concluído',          value:a.anoLetivo, ph:'aaaa', ic:'cal' },
+      { key:'proxSerie',  label:'Deve matricular-se no ano/série', value:'', ph:'ex: 1º', ic:'book' },
+      { key:'proxEnsino', label:'Ensino (próxima etapa)',        value:'', opts:['Educação Infantil','Fundamental'], ph:'Selecionar ensino', ic:'cap' },
+      { key:'prazo',      label:'Prazo para retirar histórico (dias)', value:'', ph:'Digite o número de dias', ic:'cal' },
     ],
   };
   return comuns.concat(extra[tipo] || []);
 }
+const IC_DECL = {
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+  cap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  id:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  group:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+};
 function renderCamposDecl() {
   const box = document.getElementById('declCampos');
   if (!tipoSel) { box.innerHTML = ''; return; }
   const campos = camposDecl(tipoSel);
   box.innerHTML =
-    '<div class="decl-campos-tit">Confira e complete os dados da declaração</div>'
-    + '<div class="decl-campos-hint">O que o sistema já tem vem preenchido. Campos em branco você completa à mão.</div>'
-    + '<div class="decl-campos-grid">'
+    '<div class="decl-campos-grid">'
     + campos.map(c => {
         const val = String(c.value == null ? '' : c.value);
+        const icon = IC_DECL[c.ic] ? `<span class="decl-ic">${IC_DECL[c.ic]}</span>` : '';
         let control;
         if (c.opts) {
           const opts = c.opts.includes(val) || !val ? c.opts : [val].concat(c.opts);
@@ -1068,7 +1082,7 @@ function renderCamposDecl() {
         } else {
           control = `<input id="dc_${c.key}" class="${c.ro ? 'ro' : ''}" value="${val.replace(/"/g, '&quot;')}" placeholder="${c.ph || ''}"${c.ro ? ' readonly' : ''}>`;
         }
-        return `<div class="decl-campo${c.full ? ' full' : ''}"><label>${c.label}</label>${control}</div>`;
+        return `<div class="decl-campo${c.full ? ' full' : ''}"><label>${c.label}</label><div class="decl-inp">${icon}${control}</div></div>`;
       }).join('')
     + '</div>';
 }
