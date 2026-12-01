@@ -1042,7 +1042,7 @@ function camposDecl(tipo) {
     conclusao: [
       { key:'anoLetivo',  label:'Ano letivo concluído',          value:a.anoLetivo, ph:'aaaa' },
       { key:'proxSerie',  label:'Deve matricular-se no ano/série', value:'', ph:'ex: 1º' },
-      { key:'proxEnsino', label:'Ensino (próxima etapa)',        value:'', ph:'ex: Fundamental' },
+      { key:'proxEnsino', label:'Ensino (próxima etapa)',        value:'', opts:['Educação Infantil','Fundamental'], ph:'Selecionar ensino' },
       { key:'prazo',      label:'Prazo p/ retirar histórico (dias)', value:'', ph:'nº de dias' },
     ],
   };
@@ -1061,7 +1061,9 @@ function renderCamposDecl() {
         let control;
         if (c.opts) {
           const opts = c.opts.includes(val) || !val ? c.opts : [val].concat(c.opts);
+          const ph = (!val && !c.ro) ? `<option value="" disabled selected>${c.ph || 'Selecionar...'}</option>` : '';
           control = `<select id="dc_${c.key}" class="decl-select${c.ro ? ' ro' : ''}"${c.ro ? ' disabled' : ''}${c.onchange ? ` onchange="${c.onchange}"` : ''}>`
+            + ph
             + opts.map(o => `<option value="${o.replace(/"/g,'&quot;')}"${o === val ? ' selected' : ''}>${o}</option>`).join('')
             + `</select>`;
         } else {
