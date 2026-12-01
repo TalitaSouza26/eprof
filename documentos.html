@@ -1023,8 +1023,7 @@ function camposDecl(tipo) {
     { key:'nome',   label:'Nome do aluno',       value:a.nome, full:true, ro:true },
     { key:'cpf',    label:'CPF',                 value:gerarCpf(a.nome), ro:true },
     { key:'nasc',   label:'Data de nascimento',  value:a.nasc, ro:true },
-    { key:'resp',    label:'Responsável', value:resp0.nome, opts:declResp.map(r => r.nome), onchange:'atualizarCpfResp()' },
-    { key:'respCpf', label:'CPF do responsável',     value:resp0.cpf, ph:'CPF do responsável' },
+    { key:'resp',    label:'Responsável', value:resp0.nome, opts:declResp.map(r => r.nome) },
     { key:'serie',  label:'Ano/Série', value:a.ano_ensino, ro:true },
     { key:'ensino', label:'Ensino',    value:ensino, ro:true },
   ];
@@ -1124,7 +1123,7 @@ function declaracaoHTML() {
     <div class="data-top">DATA: ${V(dataEmissao)}</div>
     <h1>${TITULOS[t]}</h1>
     <div class="escola">Escola Municipal ${VB(escolaNome)}</div>
-    <p>Declaramos, para os devidos fins, que ${VB(d.nome)}, CPF nº ${VB(d.cpf,150)}, nascido(a) em ${VB(d.nasc,90)}, cujo responsável é ${VB(d.resp,150)}, CPF nº ${VB(d.respCpf,130)}, ${CORPO[t]}</p>
+    <p>Declaramos, para os devidos fins, que ${VB(d.nome)}, CPF nº ${VB(d.cpf,150)}, nascido(a) em ${VB(d.nasc,90)}, cujo responsável é ${VB(d.resp,150)}, ${CORPO[t]}</p>
     <div class="assin-wrap">
       <div class="assin-ln"></div>
       <div class="assin-cap">Assinatura e carimbo do(a) responsável pela emissão</div>
