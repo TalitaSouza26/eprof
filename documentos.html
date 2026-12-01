@@ -989,9 +989,28 @@ function renderTipos() {
 
 // Campos editáveis por tipo de declaração (pré-preenchidos com o que o sistema tem)
 let declDados = {};
+let declResp = []; // responsáveis do aluno atual: [{nome, cpf}]
+function gerarCpf(nome) {
+  let h = 0; for (let i = 0; i < nome.length; i++) h = (h * 31 + nome.charCodeAt(i)) >>> 0;
+  const d = String(h).padStart(11, '0').slice(0, 9);
+  const dv = String((h % 90) + 10).slice(0, 2);
+  return `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${dv}`;
+}
+function responsaveisDoAluno(a) {
+  return (a.filiacao || '').split(' e ').map(n => n.trim()).filter(Boolean)
+    .map(n => ({ nome: n, cpf: gerarCpf(n) }));
+}
+function atualizarCpfResp() {
+  const sel = document.getElementById('dc_resp');
+  const cpfEl = document.getElementById('dc_respCpf');
+  if (!sel || !cpfEl) return;
+  const r = declResp.find(x => x.nome === sel.value);
+  if (r) cpfEl.value = r.cpf;
+}
 function camposDecl(tipo) {
   const a = alunoAtual();
-  const resp = (a.filiacao || '').split(' e ');
+  declResp = responsaveisDoAluno(a);
+  const resp0 = declResp[0] || { nome: '', cpf: '' };
   const hoje = new Date();
   const p2 = n => String(n).padStart(2, '0');
   const rgVal = (a.rg && a.rg !== '--') ? a.rg : '';
@@ -1002,8 +1021,8 @@ function camposDecl(tipo) {
     { key:'nome',   label:'Nome do aluno',       value:a.nome, ph:'Nome completo', full:true },
     { key:'rg',     label:'RG (ou CPF se não tiver RG)', value:rgVal, ph:'RG ou CPF do aluno' },
     { key:'nasc',   label:'Data de nascimento',  value:a.nasc, ph:'dd/mm/aaaa' },
-    { key:'pai',    label:'Filiação (1)',        value:resp[0] || '', ph:'Nome do pai/responsável' },
-    { key:'mae',    label:'Filiação (2)',        value:resp[1] || '', ph:'Nome da mãe/responsável' },
+    { key:'resp',    label:'Responsável (apenas 1)', value:resp0.nome, opts:declResp.map(r => r.nome), onchange:'atualizarCpfResp()' },
+    { key:'respCpf', label:'CPF do responsável',     value:resp0.cpf, ph:'CPF do responsável' },
     { key:'serie',  label:'Ano/Série', value:a.ano_ensino, opts:['CN I','CN II','PN I','PN II','1º','2º','3º','4º','5º','6º','7º','8º','9º'] },
     { key:'ensino', label:'Ensino',    value:ensino,       opts:['Educação Infantil','Fundamental'] },
   ];
@@ -1040,7 +1059,7 @@ function renderCamposDecl() {
         let control;
         if (c.opts) {
           const opts = c.opts.includes(val) || !val ? c.opts : [val].concat(c.opts);
-          control = `<select id="dc_${c.key}" class="decl-select">`
+          control = `<select id="dc_${c.key}" class="decl-select"${c.onchange ? ` onchange="${c.onchange}"` : ''}>`
             + opts.map(o => `<option value="${o.replace(/"/g,'&quot;')}"${o === val ? ' selected' : ''}>${o}</option>`).join('')
             + `</select>`;
         } else {
@@ -1101,7 +1120,7 @@ function declaracaoHTML() {
     <div class="data-top">DATA: ${V(dataEmissao)}</div>
     <h1>${TITULOS[t]}</h1>
     <div class="escola">Escola Municipal ${VB(escolaNome)}</div>
-    <p>Declaramos, para os devidos fins, que ${VB(d.nome)}, RG nº ${VB(d.rg,150)}, nascido(a) em ${VB(d.nasc,90)}, filho(a) de ${VB(d.pai,120)} e de ${VB(d.mae,120)}, ${CORPO[t]}</p>
+    <p>Declaramos, para os devidos fins, que ${VB(d.nome)}, RG nº ${VB(d.rg,150)}, nascido(a) em ${VB(d.nasc,90)}, cujo responsável é ${VB(d.resp,150)}, CPF nº ${VB(d.respCpf,130)}, ${CORPO[t]}</p>
     <div class="assin-wrap">
       <div class="assin-ln"></div>
       <div class="assin-cap">Assinatura e carimbo do(a) responsável pela emissão</div>
