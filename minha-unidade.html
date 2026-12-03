@@ -135,6 +135,20 @@
     .rt-esp   { background: #FFF6E3; border-color: #F3E2B2; color: #B5790F; }
     .un-room.esp-room { width: auto; min-width: 60px; padding: 0 10px; }
     .un-room.esp-room .rn { font-size: 10px; }
+    .un-scene { border: 1px solid #E3E9F1; border-radius: 16px; overflow: hidden; background: #EEF8FF; }
+    .un-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .un-chip { display: flex; align-items: center; gap: 11px; background: #F7F9FC; border: 1px solid #EBEFF5; border-radius: 13px; padding: 10px 15px; }
+    .un-chip .ci { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .un-chip .ci svg { width: 19px; height: 19px; }
+    .un-chip .cv { font-size: 21px; font-weight: 800; color: #14223A; line-height: 1; }
+    .un-chip .cl { font-size: 12.5px; font-weight: 600; color: #8A94A6; }
+    .un-chip.c-salas .ci { background: #EAF1FA; color: #12509A; }
+    .un-chip.c-wc .ci { background: #E7F7DF; color: #2E8B00; }
+    .un-chip.c-adm .ci { background: #FDEEE8; color: #ED6939; }
+    .un-chip.c-apoio .ci { background: #F3ECFB; color: #7A4FC0; }
+    .un-chip.c-amb .ci { background: #FFF6E3; color: #B5790F; }
+    .un-chip.c-anexo .ci { background: #E4F7DC; color: #2E8B00; }
+    .un-chip.c-alunos .ci { background: #EAF1FA; color: #12509A; }
 
     /* ===== toast ===== */
     .un-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: #14223A; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 30px rgba(20,40,80,.3); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; display: flex; align-items: center; gap: 9px; z-index: 9000; }
@@ -231,14 +245,14 @@
           <div><div class="un-card-ttl">Dados gerais</div><div class="un-card-sub">Identificação e contato da unidade escolar.</div></div>
         </div>
         <div class="un-grid">
-          <div class="un-field col2"><label>Nome da unidade</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/></svg><input id="fNome" value="Escola Municipal CMEI Estrela do Mar" oninput="document.getElementById('unNome').value=this.value"></div></div>
+          <div class="un-field col2"><label>Nome da unidade</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/></svg><input id="fNome" value="Escola Municipal CMEI Estrela do Mar" oninput="document.getElementById('unNome').value=this.value;renderPlanta()"></div></div>
           <div class="un-field"><label>Código INEP</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg><input id="fInep" value="29012345" oninput="document.getElementById('unInepTag').textContent=this.value"></div></div>
           <div class="un-field"><label>Dependência administrativa</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg><select id="fDep"><option>Municipal</option><option>Estadual</option><option>Federal</option><option>Privada</option></select></div></div>
           <div class="un-field"><label>Diretor(a)</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><input id="fDiretor" value="Andreia Souza"></div></div>
           <div class="un-field"><label>Secretário(a)</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><input id="fSec" value="Talita Souza"></div></div>
           <div class="un-field"><label>Telefone</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.5-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg><input id="fTel" value="(73) 3288-0000"></div></div>
           <div class="un-field col2"><label>E-mail</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><input id="fEmail" value="estreladomar@educacao.portoseguro.ba.gov.br"></div></div>
-          <div class="un-field"><label>Nº de alunos</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg><input id="fAlunos" value="490"></div></div>
+          <div class="un-field"><label>Nº de alunos</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg><input id="fAlunos" value="490" oninput="renderPlanta()"></div></div>
           <div class="un-field col2"><label>Endereço</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><input id="fEnd" value="Rua Pero Vaz de Caminha, 68 — Centro"></div></div>
           <div class="un-field"><label>CEP</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><input id="fCep" value="45810-000"></div></div>
           <div class="un-field"><label>Cidade / UF</label><div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><input id="fCidade" value="Porto Seguro / BA"></div></div>
@@ -273,7 +287,7 @@
       <div class="un-card">
         <div class="un-card-head">
           <div class="un-card-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M3 15h18M9 9v12M15 9v12"/></svg></div>
-          <div><div class="un-card-ttl">Planta da unidade</div><div class="un-card-sub">Visão dos ambientes da escola — cada quadrinho é um ambiente e atualiza conforme as quantidades.</div></div>
+          <div><div class="un-card-ttl">Nossa escola</div><div class="un-card-sub">Ilustração da unidade e um resumo dos ambientes — atualiza conforme os dados.</div></div>
         </div>
         <div id="unPlanta"></div>
       </div>
@@ -359,88 +373,86 @@ function delAnexo(i){ ANEXOS.splice(i,1); renderAnexos(); renderPlanta(); }
 
 /* ===== Planta / mapa visual da unidade ===== */
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-const RC = {
-  sala:  { fill:'#E9F1FB', stroke:'#8FB0DA', text:'#12509A' },
-  wc:    { fill:'#E6F7DD', stroke:'#9FD086', text:'#2E8B00' },
-  adm:   { fill:'#FDEDE6', stroke:'#EBB196', text:'#C0531F' },
-  apoio: { fill:'#F2EBFB', stroke:'#C3A9E3', text:'#7A4FC0' },
-  esp:   { fill:'#FFF5E0', stroke:'#E6C97F', text:'#9A6A0E' },
-};
 const FT = "font-family:'Plus Jakarta Sans',sans-serif";
-/* Desenha a planta baixa de um prédio a partir das listas de ambientes */
-function buildFloorSVG(top, bottom){
-  const CW=124, CH=80, COLS=6, PAD=16, CORR=30;
-  const nTop=top.length, nBot=bottom.length;
-  const cols=Math.max(1, Math.min(COLS, Math.max(nTop, nBot)));
-  const rowsTop=Math.ceil(nTop/cols), rowsBot=Math.ceil(nBot/cols);
-  const hasCorr = nTop>0 && nBot>0;
-  const innerW=cols*CW;
-  const innerH=(rowsTop*CH + (hasCorr?CORR:0) + rowsBot*CH) || CH;
-  const W=innerW+PAD*2, H=innerH+PAD*2;
-  let s='';
-  s+='<rect x="1.5" y="1.5" width="'+(W-3)+'" height="'+(H-3)+'" rx="12" fill="#FBFDFF" stroke="#12509A" stroke-width="3"/>';
-  function room(r, x, y){
-    const c=RC[r.t]||RC.sala; const cx=x+CW/2, by=y+CH;
-    let o='<rect x="'+x+'" y="'+y+'" width="'+CW+'" height="'+CH+'" fill="'+c.fill+'" stroke="'+c.stroke+'" stroke-width="1.3"/>';
-    // porta (abertura na parede de baixo + folha + arco de abertura)
-    o+='<line x1="'+(cx-9)+'" y1="'+by+'" x2="'+(cx+9)+'" y2="'+by+'" stroke="'+c.fill+'" stroke-width="2.6"/>';
-    o+='<line x1="'+(cx-9)+'" y1="'+by+'" x2="'+(cx-9)+'" y2="'+(by-18)+'" stroke="'+c.stroke+'" stroke-width="1.1"/>';
-    o+='<path d="M '+(cx-9)+' '+(by-18)+' A 18 18 0 0 1 '+(cx+9)+' '+by+'" fill="none" stroke="'+c.stroke+'" stroke-width="0.9"/>';
-    o+='<text x="'+cx+'" y="'+(y+CH/2+4)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="'+c.text+'" style="'+FT+'">'+esc(r.l)+'</text>';
-    return o;
-  }
-  top.forEach((r,i)=>{ s+=room(r, PAD+(i%cols)*CW, PAD+Math.floor(i/cols)*CH); });
-  if(hasCorr){
-    const cy=PAD+rowsTop*CH;
-    s+='<rect x="'+PAD+'" y="'+cy+'" width="'+innerW+'" height="'+CORR+'" fill="#EDF1F7"/>';
-    s+='<line x1="'+(PAD+8)+'" y1="'+(cy+CORR/2)+'" x2="'+(PAD+innerW-8)+'" y2="'+(cy+CORR/2)+'" stroke="#C3CEDD" stroke-width="1.4" stroke-dasharray="7 6"/>';
-    s+='<text x="'+(PAD+10)+'" y="'+(cy+CORR/2+3.5)+'" font-size="9.5" font-weight="800" letter-spacing="1.5" fill="#9AA7B8" style="'+FT+'">CORREDOR</text>';
-  }
-  const yBot=PAD+rowsTop*CH+(hasCorr?CORR:0);
-  bottom.forEach((r,i)=>{ s+=room(r, PAD+(i%cols)*CW, yBot+Math.floor(i/cols)*CH); });
-  // entrada
-  const ex=W/2;
-  s+='<rect x="'+(ex-28)+'" y="'+(H-4)+'" width="56" height="8" rx="2.5" fill="#12509A"/>';
-  s+='<path d="M '+(ex-10)+' '+(H+12)+' L '+ex+' '+(H+3)+' L '+(ex+10)+' '+(H+12)+'" fill="none" stroke="#12509A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
-  s+='<text x="'+ex+'" y="'+(H+24)+'" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="1.5" fill="#12509A" style="'+FT+'">ENTRADA</text>';
-  // mastro + bandeira no telhado
-  s+='<line x1="20" y1="1.5" x2="20" y2="-18" stroke="#12509A" stroke-width="2.4"/>';
-  s+='<path d="M20 -18 L37 -12 L20 -6 Z" fill="#ED6939"/>';
-  const vbY=-24, vbH=H+24+30;
-  return '<svg viewBox="0 '+vbY+' '+W+' '+vbH+'" width="'+W+'" style="max-width:100%;height:auto;display:block;overflow:visible" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
-}
-function planBuilding(cls, nameHtml, metaHtml, top, bottom){
-  const empty=(top.length+bottom.length)===0;
-  const body = empty ? '<div class="un-empty" style="padding:8px 2px">Sem ambientes cadastrados</div>' : '<div style="overflow-x:auto;padding-top:6px">'+buildFloorSVG(top, bottom)+'</div>';
-  return '<div class="un-building '+cls+'"><div class="un-building-head"><div class="un-building-name">'+nameHtml+'</div><div class="un-building-meta">'+metaHtml+'</div></div>'+body+'</div>';
-}
+/* Ilustração (cena) da escola, montada a partir dos dados */
 function renderPlanta(){
   const get = k => { const c = COUNTS.find(x=>x.key===k); return c ? c.val : 0; };
   const salas=get('salas'), wc=get('wc'), adm=get('adm'), apoio=get('salasp');
-  const flag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>';
-  const home = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
-  // ambientes do prédio principal
-  const topRooms=[]; for(let i=1;i<=salas;i++) topRooms.push({t:'sala', l:'Sala '+i});
-  const botRooms=[];
-  for(let i=1;i<=wc;i++) botRooms.push({t:'wc', l:'WC '+i});
-  for(let i=1;i<=adm;i++) botRooms.push({t:'adm', l: i===1?'Secretaria':'Adm '+i});
-  for(let i=1;i<=apoio;i++) botRooms.push({t:'apoio', l:'Apoio '+i});
-  const FAC_CURTO = { biblio:'Biblioteca', lab:'Laboratório', quadra:'Quadra', patio:'Pátio', refeit:'Refeitório', profs:'Sala dos prof.', acess:'Acessível', enferm:'Enfermaria' };
-  FACS.filter(f=>f.on).forEach(f => botRooms.push({t:'esp', l: FAC_CURTO[f.key] || f.name.replace(/\s*\(.*\)/,'')}));
-  const legend = '<div class="un-legend">'
-    + '<div class="un-leg"><span class="sw rt-sala"></span>Salas de aula</div>'
-    + '<div class="un-leg"><span class="sw rt-wc"></span>Banheiros</div>'
-    + '<div class="un-leg"><span class="sw rt-adm"></span>Administrativo</div>'
-    + '<div class="un-leg"><span class="sw rt-apoio"></span>Apoio</div>'
-    + '<div class="un-leg"><span class="sw rt-esp"></span>Ambientes especiais</div>'
-    + '</div>';
-  let campus = planBuilding('main', flag+'Prédio principal', salas+' salas · '+wc+' banheiros · '+adm+' adm.', topRooms, botRooms);
-  ANEXOS.forEach(a => {
-    const ns = Math.max(0, parseInt(a.salas)||0);
-    const rooms=[]; for(let i=1;i<=ns;i++) rooms.push({t:'sala', l:'Sala '+i});
-    campus += planBuilding('anexo', home+esc(a.nome||'Anexo'), esc(a.tipo)+' · '+ns+' sala(s)', rooms, []);
-  });
-  document.getElementById('unPlanta').innerHTML = legend + '<div class="un-campus">'+campus+'</div>';
+  const amb = FACS.filter(f=>f.on).length;
+  const anexos = ANEXOS.length;
+  const alunos = (document.getElementById('fAlunos')||{}).value || '—';
+  let nome = (document.getElementById('unNome')||{}).value || 'Nossa Escola';
+
+  const win = (x,y) => { const w=46,h=54; return '<g>'
+    +'<rect x="'+(x-4)+'" y="'+(y+h-3)+'" width="'+(w+8)+'" height="7" rx="2" fill="#E7D3A8"/>'
+    +'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="#16548F"/>'
+    +'<rect x="'+(x+4)+'" y="'+(y+4)+'" width="'+(w-8)+'" height="'+(h-8)+'" rx="3" fill="#CFE8FF"/>'
+    +'<line x1="'+(x+w/2)+'" y1="'+(y+4)+'" x2="'+(x+w/2)+'" y2="'+(y+h-4)+'" stroke="#16548F" stroke-width="2.4"/>'
+    +'<line x1="'+(x+4)+'" y1="'+(y+h/2)+'" x2="'+(x+w-4)+'" y2="'+(y+h/2)+'" stroke="#16548F" stroke-width="2.4"/></g>'; };
+  const tree = (x,y,s) => '<g transform="translate('+x+','+y+') scale('+s+')"><rect x="-9" y="0" width="18" height="48" rx="6" fill="#9A6B3F"/><circle cx="0" cy="-20" r="40" fill="#5FB25A"/><circle cx="-28" cy="4" r="30" fill="#55A850"/><circle cx="28" cy="4" r="30" fill="#55A850"/><circle cx="0" cy="10" r="34" fill="#64BA5F"/></g>';
+  const bush = (x,y) => '<g><ellipse cx="'+x+'" cy="'+y+'" rx="36" ry="21" fill="#79C56F"/><ellipse cx="'+(x+28)+'" cy="'+(y+4)+'" rx="25" ry="15" fill="#6BBC62"/></g>';
+  const cloud = (x,y) => '<g fill="#fff"><ellipse cx="'+x+'" cy="'+y+'" rx="34" ry="22"/><ellipse cx="'+(x+34)+'" cy="'+(y+6)+'" rx="26" ry="18"/><ellipse cx="'+(x-30)+'" cy="'+(y+6)+'" rx="24" ry="16"/></g>';
+  const annex = (x,y,label) => '<g>'
+    +'<path d="M'+(x-12)+' '+(y+8)+' L'+(x+64)+' '+(y-22)+' L'+(x+140)+' '+(y+8)+' Z" fill="#ED6939"/>'
+    +'<rect x="'+x+'" y="'+(y+8)+'" width="128" height="80" rx="4" fill="#FFF2DC" stroke="#EBD6AF" stroke-width="2"/>'
+    +'<rect x="'+(x+50)+'" y="'+(y+46)+'" width="28" height="42" rx="3" fill="#16548F"/>'
+    +'<rect x="'+(x+15)+'" y="'+(y+30)+'" width="24" height="24" rx="3" fill="#CFE8FF" stroke="#16548F" stroke-width="2"/>'
+    +'<rect x="'+(x+89)+'" y="'+(y+30)+'" width="24" height="24" rx="3" fill="#CFE8FF" stroke="#16548F" stroke-width="2"/>'
+    +'<text x="'+(x+64)+'" y="'+(y+104)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4B5563" style="'+FT+'">'+esc(label)+'</text></g>';
+
+  let sc='';
+  sc+='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE9FF"/><stop offset="1" stop-color="#EEF8FF"/></linearGradient>'
+    +'<linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AEDD8C"/><stop offset="1" stop-color="#8FCB6A"/></linearGradient></defs>';
+  sc+='<rect width="1000" height="500" fill="url(#sky)"/>';
+  sc+='<g stroke="#FFD981" stroke-width="4" stroke-linecap="round">';
+  for(let a=0;a<12;a++){ const ang=a*Math.PI/6, cx=884,cy=72; sc+='<line x1="'+(cx+Math.cos(ang)*46)+'" y1="'+(cy+Math.sin(ang)*46)+'" x2="'+(cx+Math.cos(ang)*62)+'" y2="'+(cy+Math.sin(ang)*62)+'"/>'; }
+  sc+='</g><circle cx="884" cy="72" r="38" fill="#FFCE5C"/>';
+  sc+=cloud(170,86)+cloud(560,54);
+  sc+='<rect x="0" y="374" width="1000" height="126" fill="url(#lawn)"/>';
+  sc+='<path d="M0 374 Q 250 360 500 374 T 1000 374 L1000 384 L0 384 Z" fill="#B9E29B"/>';
+  sc+=tree(78,312,1.25)+tree(922,312,1.3);
+  sc+='<path d="M470 500 L486 410 L514 410 L530 500 Z" fill="#ECD9B4"/>';
+  // telhado
+  sc+='<path d="M266 208 L734 208 L690 150 L310 150 Z" fill="#ED6939"/>';
+  sc+='<path d="M266 208 L734 208 L726 216 L274 216 Z" fill="#D4531F"/>';
+  // frontão + sino/relógio + bandeira
+  sc+='<path d="M430 150 L570 150 L500 90 Z" fill="#ED6939"/>';
+  sc+='<line x1="500" y1="90" x2="500" y2="64" stroke="#16548F" stroke-width="3"/><path d="M500 64 L530 72 L500 82 Z" fill="#ED6939"/>';
+  sc+='<circle cx="500" cy="126" r="16" fill="#fff" stroke="#16548F" stroke-width="2.5"/><line x1="500" y1="126" x2="500" y2="116" stroke="#16548F" stroke-width="2"/><line x1="500" y1="126" x2="508" y2="129" stroke="#16548F" stroke-width="2"/>';
+  // corpo
+  sc+='<rect x="300" y="208" width="400" height="184" fill="#FFF2DC"/><rect x="300" y="374" width="400" height="18" fill="#F0DFBE"/>';
+  // faixa com o nome
+  if(nome.length>34) nome = nome.slice(0,32)+'…';
+  sc+='<rect x="334" y="212" width="332" height="34" rx="8" fill="#16548F"/><text x="500" y="235" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" style="'+FT+'">'+esc(nome)+'</text>';
+  // janelas
+  [330,392,454,546,608,670].forEach(x=> sc+=win(x,262));
+  [330,392,608,670].forEach(x=> sc+=win(x,322));
+  // porta
+  sc+='<path d="M462 392 L462 324 Q462 302 500 302 Q538 302 538 324 L538 392 Z" fill="#16548F"/>';
+  sc+='<path d="M470 324 Q470 312 500 312 Q530 312 530 324 Z" fill="#FFD36E"/>';
+  sc+='<line x1="500" y1="314" x2="500" y2="392" stroke="#0E3D6B" stroke-width="2"/><circle cx="491" cy="358" r="2.6" fill="#FFD36E"/><circle cx="509" cy="358" r="2.6" fill="#FFD36E"/>';
+  sc+='<rect x="452" y="392" width="96" height="8" fill="#E7D3A8"/><rect x="442" y="400" width="116" height="8" fill="#DCC79A"/>';
+  // anexos ilustrados (até 2)
+  if(anexos>=1) sc+=annex(150,322, (ANEXOS[0].nome||'Anexo').split('—')[0].trim().slice(0,16));
+  if(anexos>=2) sc+=annex(722,322, (ANEXOS[1].nome||'Anexo').split('—')[0].trim().slice(0,16));
+  sc+=bush(300,440)+bush(700,440)+bush(480,460);
+  if(anexos>2) sc+='<text x="500" y="492" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4B5563" style="'+FT+'">+ '+(anexos-2)+' anexo(s)</text>';
+
+  const svg='<div class="un-scene"><svg viewBox="0 0 1000 500" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">'+sc+'</svg></div>';
+
+  const IC={
+    salas:'<path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/>',
+    wc:'<path d="M8 2v5M16 2v5"/><path d="M5 7h14a6 6 0 01-6 6h-2a6 6 0 01-6-6z"/><path d="M12 13v8"/>',
+    adm:'<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    apoio:'<path d="M9 2v6l-5 9a2 2 0 002 3h12a2 2 0 002-3l-5-9V2"/>',
+    amb:'<path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.4L12 16.9 5.7 21l2.3-7.4-6-4.4h7.6z"/>',
+    anexo:'<path d="M3 10l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+    alunos:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/>',
+  };
+  const chips=[['c-salas',IC.salas,salas,'Salas de aula'],['c-wc',IC.wc,wc,'Banheiros'],['c-adm',IC.adm,adm,'Administrativas'],['c-apoio',IC.apoio,apoio,'Salas de apoio'],['c-amb',IC.amb,amb,'Ambientes'],['c-anexo',IC.anexo,anexos,'Anexos'],['c-alunos',IC.alunos,alunos,'Alunos']];
+  const chipsHtml='<div class="un-chips">'+chips.map(c=>'<div class="un-chip '+c[0]+'"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+c[1]+'</svg></span><span class="cv">'+c[2]+'</span><span class="cl">'+c[3]+'</span></div>').join('')+'</div>';
+
+  document.getElementById('unPlanta').innerHTML = svg + chipsHtml;
 }
 
 /* ===== Salvar (persistência local por visualizador) ===== */
