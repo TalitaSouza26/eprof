@@ -436,6 +436,25 @@
   .da-pts-num{width:26px;height:26px;border-radius:50%;background:#2A2A4A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;}
   .da-pts-ill{width:100%;max-width:230px;margin-top:8px;object-fit:contain;}
 
+  /* ===== Modal Dados da matrícula (CPF) ===== */
+  .mi-overlay{position:fixed;inset:0;background:rgba(20,30,50,.5);z-index:6000;display:none;align-items:center;justify-content:center;padding:20px;}
+  .mi-overlay.open{display:flex;}
+  .mi-modal{background:#fff;border-radius:16px;width:min(440px,94vw);max-height:90vh;overflow:auto;box-shadow:0 30px 70px rgba(20,40,80,.3);}
+  .mi-head{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid #EEF0F4;}
+  .mi-av{width:42px;height:42px;border-radius:50%;background:#5A6A8A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex-shrink:0;}
+  .mi-head-ttl{font-size:16px;font-weight:700;color:#1C2A42;}
+  .mi-head-sub{font-size:12px;color:#8A94A6;margin-top:1px;}
+  .mi-close{margin-left:auto;background:none;border:none;font-size:24px;color:#9AA3B2;cursor:pointer;line-height:1;}
+  .mi-body{padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:13px 16px;}
+  .mi-row{display:flex;flex-direction:column;gap:3px;}
+  .mi-row.full{grid-column:1 / -1;}
+  .mi-row .k{font-size:11px;color:#8A94A6;font-weight:600;}
+  .mi-row .v{font-size:14px;color:#1D2A3D;font-weight:600;}
+  .mi-cpf{display:flex;align-items:center;gap:10px;background:#F7F9FC;border:1px solid #E7EBF1;border-radius:10px;padding:9px 12px;}
+  .mi-cpf .num{font-size:16px;font-weight:700;color:#1C2A42;letter-spacing:.3px;user-select:all;}
+  .mi-copy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#FFF4EF;border:1px solid #F6D3C2;color:#ED6939;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  .mi-copy svg{width:14px;height:14px;}
+
   /* ===== Painel Relatório do aluno ===== */
   .rp-overlay{position:fixed;inset:0;background:rgba(20,30,50,.45);z-index:5000;display:none;}
   .rp-overlay.open{display:block;}
@@ -1079,7 +1098,7 @@ function abrirDetalheAluno(mat){
       + '</div>'
     + '</div>'
     + '<div class="da-actions">'
-      + '<button class="da-act mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Matrícula</button>'
+      + '<button class="da-act mat" onclick="abrirMatInfo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Matrícula</button>'
       + '<button class="da-act rel" onclick="abrirRelatorio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Relatórios</button>'
     + '</div>'
     + '<div class="da-freq-circ-wrap"><div class="da-freq-circ">' + freq + '</div><div class="da-freq-circ-label">Frequência média geral (%)</div></div>'
@@ -1116,6 +1135,50 @@ function abrirDetalheAluno(mat){
 function fecharDetalheAluno(){
   document.getElementById('daOverlay').classList.remove('open');
   document.body.style.overflow = '';
+}
+
+/* ===== Dados da matrícula (ver/copiar CPF) ===== */
+function cpfDoAluno(a){
+  if (a.cpf) return a.cpf;
+  let h = 0; const s = String(a.mat || a.nome);
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  const d = String(h).padStart(11, '0').slice(0, 9);
+  const dv = String((h % 90) + 10).slice(0, 2);
+  return d.slice(0,3) + '.' + d.slice(3,6) + '.' + d.slice(6,9) + '-' + dv;
+}
+const IC_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';
+function abrirMatInfo(){
+  const a = daAlunoAtual; if (!a) return;
+  const cpf = cpfDoAluno(a);
+  const turma = a.sem ? 'Sem turma' : a.turma;
+  document.getElementById('miAv').textContent = inicial(a.nome);
+  document.getElementById('miNome').textContent = a.nome;
+  const row = (k, v) => '<div class="mi-row"><div class="k">' + k + '</div><div class="v">' + esc(String(v)) + '</div></div>';
+  document.getElementById('miBody').innerHTML =
+    '<div class="mi-row full"><div class="k">CPF</div><div class="mi-cpf"><span class="num" id="miCpf">' + cpf + '</span>'
+      + '<button class="mi-copy" onclick="copiarCpf()">' + IC_COPY + ' Copiar</button></div></div>'
+    + row('Nº de matrícula', a.mat)
+    + row('Status', a.status)
+    + row('Nível de ensino', a.nivel)
+    + row('Série', a.serie)
+    + row('Turno', a.turno)
+    + row('Turma', turma)
+    + row('Documentação', a.doc);
+  document.getElementById('matInfoModal').classList.add('open');
+}
+function fecharMatInfo(){ document.getElementById('matInfoModal').classList.remove('open'); }
+function copiarCpf(){
+  const txt = document.getElementById('miCpf').textContent;
+  const btn = document.querySelector('#matInfoModal .mi-copy');
+  const done = () => { if (btn) { btn.innerHTML = '✓ Copiado'; setTimeout(() => { btn.innerHTML = IC_COPY + ' Copiar'; }, 1500); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(done);
+  } else {
+    const r = document.createRange(); r.selectNode(document.getElementById('miCpf'));
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    try { document.execCommand('copy'); } catch(e) {}
+    done();
+  }
 }
 
 /* ===== Painel Relatório do aluno ===== */
@@ -1484,6 +1547,18 @@ function imprimirFicha(){
       </button>
     </div>
     <div id="daContent"></div>
+  </div>
+</div>
+
+<!-- MODAL: DADOS DA MATRÍCULA (CPF) -->
+<div class="mi-overlay" id="matInfoModal" onclick="if(event.target===this)fecharMatInfo()">
+  <div class="mi-modal">
+    <div class="mi-head">
+      <div class="mi-av" id="miAv"></div>
+      <div><div class="mi-head-ttl" id="miNome"></div><div class="mi-head-sub">Dados da matrícula</div></div>
+      <button class="mi-close" onclick="fecharMatInfo()">×</button>
+    </div>
+    <div class="mi-body" id="miBody"></div>
   </div>
 </div>
 
