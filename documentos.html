@@ -1047,8 +1047,6 @@ function camposDecl(tipo) {
     ],
     conclusao: [
       { key:'anoLetivo',  label:'Ano letivo concluído',          value:a.anoLetivo, ph:'aaaa', ic:'cal' },
-      { key:'proxSerie',  label:'Deve matricular-se no ano/série', value:'', ph:'ex: 1º', ic:'book' },
-      { key:'proxEnsino', label:'Ensino (próxima etapa)',        value:'', opts:['Educação Infantil','Fundamental'], ph:'Selecionar ensino', ic:'cap' },
       { key:'prazo',      label:'Prazo para retirar histórico (dias)', value:'', ph:'Digite o número de dias', ic:'cal' },
     ],
   };
@@ -1106,7 +1104,7 @@ function declaracaoHTML() {
     vaga: `tem vaga reservada no ${VB(serie,60)} ano do Ensino ${VB(ensino,120)}, desde que apresente a documentação no prazo de ${VB(d.prazo,40)} dias a contar desta data.`,
     transferencia: `solicitou transferência nesta data, devendo retirar seu Histórico Escolar no prazo de ${VB(d.prazo,40)} dias a contar desta data. Tem direito a matricular-se no ${VB(serie,60)} ano do Ensino ${VB(ensino,120)}.`,
     escolaridade: `está regularmente matriculado(a) no ${VB(serie,60)} ano do Ensino ${VB(ensino,120)}, nesta unidade escolar, no horário das ${VB(d.hini,60)} às ${VB(d.hfim,60)}.`,
-    conclusao: `concluiu o ${VB(serie,60)} ano do Ensino ${VB(ensino,120)}, no ano letivo de ${VB(d.anoLetivo,60)}, devendo matricular-se no ${VB(d.proxSerie,40)} ano do Ensino ${VB(d.proxEnsino,150)}. Deverá retirar seu Histórico Escolar no prazo de ${VB(d.prazo,40)} dias a contar desta data.`,
+    conclusao: `concluiu o ${VB(serie,60)} ano do Ensino ${VB(ensino,120)}, no ano letivo de ${VB(d.anoLetivo,60)}. Deverá retirar seu Histórico Escolar no prazo de ${VB(d.prazo,40)} dias a contar desta data.`,
   };
   return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Declaração - ${esc(d.nome)}</title>
   <style>
