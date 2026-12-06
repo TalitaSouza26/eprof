@@ -141,6 +141,14 @@
     .chip-recebida { background: #D8F3CC; color: #2E8B00; }
     .vg-note { font-size: 13px; color: #5B7CA0; margin-top: 16px; line-height: 1.5; }
     .vg-note b { color: #12223A; }
+    .vg-ver { border: 1px solid #D9DEE7; background: #fff; color: #1D2A3D; border-radius: 9px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .vg-ver:hover { border-color: #ED6939; color: #ED6939; }
+    .vg-table tr.clik { cursor: pointer; }
+    .vg-table tr.clik:hover td { background: #FAFBFD; }
+    .vg-back { border: none; background: none; color: #12509A; font-weight: 600; font-size: 13px; cursor: pointer; padding: 0; margin-bottom: 14px; }
+    .vg-back:hover { text-decoration: underline; }
+    .vg-det-title { font-size: 18px; font-weight: 800; color: #12223A; margin-bottom: 4px; }
+    .vg-det-sub { font-size: 12.5px; color: #8A94A6; margin-bottom: 18px; }
     @media (max-width: 680px) { .vg-stats { grid-template-columns: repeat(2,1fr); } }
     .cell-txt { font-size: 13.5px; color: #33404F; }
     .cell-turma { font-size: 13.5px; font-weight: 600; color: #33404F; }
@@ -1444,8 +1452,27 @@ VG_SERIES.forEach(s => {
 const VG_SIT_CHIP = { 'Pré-transferido':'chip-pretransf', 'Rematriculado':'chip-rematriculado' };
 const IC_BUSCA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
 let vgTab = 'vagas';
-function abrirVagas(){ vgTab = 'vagas'; vgRenderAll(); document.getElementById('vgOverlay').classList.add('open'); document.addEventListener('keydown', escVagas); }
-function vgSetTab(t){ vgTab = t; vgRenderAll(); }
+let vgSerieDetalhe = null;
+function abrirVagas(){ vgTab = 'vagas'; vgSerieDetalhe = null; vgRenderAll(); document.getElementById('vgOverlay').classList.add('open'); document.addEventListener('keydown', escVagas); }
+function vgSetTab(t){ vgTab = t; vgSerieDetalhe = null; vgRenderAll(); }
+function vgVerSerie(si){ vgSerieDetalhe = si; vgRenderAll(); }
+function vgVoltarVagas(){ vgSerieDetalhe = null; vgRenderAll(); }
+function vgAlunosSerie(si){
+  const s = VG_SERIES[si]; const out = [];
+  for (let k = 0; k < s.remat; k++) out.push({ aluno: vgNome(si * 137 + k), tag: 'Pré-rematriculado', cls: 'chip-rematriculado' });
+  for (let k = 0; k < s.transf; k++) out.push({ aluno: vgNome(si * 137 + 70 + k), tag: 'Pré-transferido', cls: 'chip-pretransf' });
+  return out;
+}
+function vgSerieDetalheHTML(si){
+  const s = VG_SERIES[si];
+  const alunos = vgAlunosSerie(si);
+  return '<button class="vg-back" onclick="vgVoltarVagas()">‹ Voltar para vagas</button>'
+    + '<div class="vg-det-title">' + s.serie + ' · 2027</div>'
+    + '<div class="vg-det-sub">' + s.remat + ' pré-rematriculado(s) · ' + s.transf + ' pré-transferido(s)</div>'
+    + '<table class="vg-table"><thead><tr><th>Aluno</th><th class="r">Situação</th></tr></thead><tbody>'
+    + alunos.map(a => '<tr><td>' + a.aluno + '</td><td class="r"><span class="vg-chip ' + a.cls + '">' + a.tag + '</span></td></tr>').join('')
+    + '</tbody></table>';
+}
 function vgRenderAll(){
   const abas = [['vagas','Vagas',''], ['remat','Rematrículas',REMAT_ALUNOS.length], ['transf','Transferências',TRANSF_ALUNOS.length]];
   const bar = '<div class="vg-tabbar">' + abas.map(([id,lbl,n]) =>
@@ -1453,6 +1480,10 @@ function vgRenderAll(){
   ).join('') + '</div>';
   document.getElementById('vgTabbarHost').innerHTML = bar;
   let html;
+  if (vgTab === 'vagas' && vgSerieDetalhe !== null) {
+    document.getElementById('vgBody').innerHTML = vgSerieDetalheHTML(vgSerieDetalhe);
+    return;
+  }
   if (vgTab === 'vagas') {
     let vagas=0;
     VG_SERIES.forEach(s => { vagas += s.vagas; });
@@ -1470,8 +1501,8 @@ function vgRenderAll(){
       + vgStat(IC_TRANSF, transf, 'Transferências solicitadas')
       + vgStat(IC_LAYERS, disp, 'Vagas disponíveis')
       + '</div>'
-      + '<table class="vg-table"><thead><tr><th>Ano / Série</th><th>Vagas</th><th>Rematrículas</th><th>Transferências</th><th class="r">Disponíveis</th></tr></thead><tbody>'
-      + VG_SERIES.map(s => { const d = s.vagas - (s.remat + s.transf); const cell = d <= 0 ? '<span class="vg-lotado">0 · lotado</span>' : '<span class="vg-disp">' + d + '</span>'; return '<tr><td>' + s.serie + '</td><td class="num">' + s.vagas + '</td><td class="num">' + s.remat + '</td><td class="num">' + s.transf + '</td><td class="r">' + cell + '</td></tr>'; }).join('')
+      + '<table class="vg-table"><thead><tr><th>Ano / Série</th><th>Vagas</th><th>Rematrículas</th><th>Transferências</th><th class="r">Disponíveis</th><th class="r">Detalhes</th></tr></thead><tbody>'
+      + VG_SERIES.map((s, si) => { const d = s.vagas - (s.remat + s.transf); const cell = d <= 0 ? '<span class="vg-lotado">0 · lotado</span>' : '<span class="vg-disp">' + d + '</span>'; return '<tr class="clik" onclick="vgVerSerie(' + si + ')"><td>' + s.serie + '</td><td class="num">' + s.vagas + '</td><td class="num">' + s.remat + '</td><td class="num">' + s.transf + '</td><td class="r">' + cell + '</td><td class="r"><button class="vg-ver" onclick="event.stopPropagation();vgVerSerie(' + si + ')">Ver detalhes</button></td></tr>'; }).join('')
       + '</tbody></table>';
   } else {
     const ph = vgTab === 'remat' ? 'Buscar aluno rematriculado...' : 'Buscar aluno transferido...';
