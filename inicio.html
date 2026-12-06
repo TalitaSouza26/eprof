@@ -729,26 +729,6 @@
           <div class="wz-cpf-label" style="margin-top:4px">Selecione o tipo de matrícula:</div>
           <div class="wz-tipos" id="wzTiposBox"></div>
           <div class="wz-msg" id="wzMsgTipo"></div>
-          <div id="wzTransfAcao" style="display:none">
-            <div class="tr-panel">
-              <div class="tr-dest-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg> Para qual série o aluno vai em <span id="trAno"></span>?</div>
-              <div class="tr-field">
-                <span class="tr-k">Série em <span class="tr-ano2"></span></span>
-                <select class="rm-select" id="trSerie" onchange="document.getElementById('trErr').textContent=''">
-                  <option value="" disabled selected>Selecionar série...</option>
-                </select>
-              </div>
-              <div class="tr-aviso">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                <span>A escola de origem será <b>notificada</b> da transferência. É necessário que o responsável apresente a <b>transferência em papel</b> emitida por ela.</span>
-              </div>
-            </div>
-            <div class="wz-msg err" id="trErr" style="text-align:center"></div>
-            <div class="tr-actions">
-              <button class="rm-confirm-btn" style="max-width:320px" onclick="solicitarTransferencia()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg> Solicitar transferência</button>
-              <button class="enc-btn-cancel" onclick="limparTipo()">Cancelar</button>
-            </div>
-          </div>
           <button class="wz-linkback" onclick="mostrarEtapa('cpf')">‹ Alterar CPF</button>
         </div>
 
@@ -810,6 +790,44 @@
           <div class="wz-ola" style="font-weight:800">Rematrícula confirmada!</div>
           <div class="wz-sub" id="rmOkTxt" style="margin-top:12px"></div>
           <button class="rm-confirm-btn" style="max-width:260px;margin-top:24px" onclick="fecharMatricula()">Concluir</button>
+        </div>
+
+        <!-- ETAPA: transferência (dados do aluno + série em 2027) -->
+        <div class="wz-stage" id="wzTransf" style="display:none">
+          <div class="rm-wrap">
+            <div class="rm-maintitle">Dados do aluno</div>
+            <div class="rm-card">
+              <div class="rm-card-head">
+                <div class="rm-head-info">
+                  <div class="rm-nome" id="trNome"></div>
+                  <div class="rm-sub" id="trSub"></div>
+                </div>
+              </div>
+              <div class="rm-body">
+                <div class="rm-cols">
+                  <div class="rm-photo"><img src="aluno-remat.webp" alt="Foto do aluno"></div>
+                  <div class="rm-col" id="trDados"></div>
+                  <div class="rm-col" id="trResp"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tr-panel" style="max-width:none">
+              <div class="tr-dest-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg> Série em <span class="tr-ano2"></span></div>
+              <div class="tr-field">
+                <select class="rm-select" id="trSerie" onchange="document.getElementById('trErr').textContent=''">
+                  <option value="" disabled selected>Selecionar série...</option>
+                </select>
+              </div>
+              <div class="tr-aviso">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>A escola de origem será <b>notificada</b> da transferência. É necessário que o responsável apresente a <b>transferência em papel</b> emitida por ela.</span>
+              </div>
+            </div>
+            <div class="wz-msg err" id="trErr" style="text-align:center"></div>
+            <button class="rm-confirm-btn" onclick="solicitarTransferencia()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg> Solicitar transferência</button>
+            <div style="text-align:center"><button class="wz-linkback" onclick="mostrarEtapa('tipo')">‹ Voltar</button></div>
+          </div>
         </div>
 
         <!-- ETAPA: transferência solicitada -->
@@ -1329,10 +1347,10 @@ function abrirMatricula(){
 }
 function fecharMatricula(){ document.getElementById('matWizard').classList.add('hidden'); }
 
-const STAGES = { cpf:'wzCpfSec', tipo:'wzTipo', remat:'wzRemat', sucesso:'wzSucesso', transfok:'wzTransfOk', nivel:'wzNivel' };
+const STAGES = { cpf:'wzCpfSec', tipo:'wzTipo', remat:'wzRemat', transf:'wzTransf', sucesso:'wzSucesso', transfok:'wzTransfOk', nivel:'wzNivel' };
 function mostrarEtapa(e){
   for (const k in STAGES) document.getElementById(STAGES[k]).style.display = (k === e) ? '' : 'none';
-  document.getElementById('wzHeader').style.display = (e === 'tipo' || e === 'remat' || e === 'sucesso' || e === 'transfok' || e === 'nivel') ? 'none' : '';
+  document.getElementById('wzHeader').style.display = (e === 'tipo' || e === 'remat' || e === 'transf' || e === 'sucesso' || e === 'transfok' || e === 'nivel') ? 'none' : '';
   // passo 2 "Selecionar série e turno" fica ativo só na matrícula (nível); nos demais fica opaco
   const steps = document.querySelectorAll('#matWizard .wz-step');
   if (steps[1]) steps[1].classList.toggle('active', e === 'nivel');
@@ -1424,28 +1442,36 @@ function renderTipos(jaRemat){
 }
 function limparTipo(){
   document.querySelectorAll('.wz-tipo').forEach(c => c.classList.remove('sel'));
-  document.getElementById('wzTransfAcao').style.display = 'none';
-  const sel = document.getElementById('trSerie'); if (sel) sel.selectedIndex = 0;
-  const err = document.getElementById('trErr'); if (err) err.textContent = '';
   const m = document.getElementById('wzMsgTipo'); m.textContent = ''; m.className = 'wz-msg';
 }
 function selecionarTipo(id, el){
   document.querySelectorAll('.wz-tipo').forEach(c => c.classList.remove('sel'));
   el.classList.add('sel');
-  document.getElementById('wzTransfAcao').style.display = 'none';
   const m = document.getElementById('wzMsgTipo'); m.textContent = ''; m.className = 'wz-msg';
-  if (id === 'rematricula') { setTimeout(abrirRematricula, 140); return; }
-  if (id === 'transferencia') {
-    document.getElementById('trAno').textContent = anoSel;
-    document.querySelectorAll('#wzTransfAcao .tr-ano2').forEach(s => s.textContent = anoSel);
-    document.getElementById('trSerie').innerHTML = '<option value="" disabled selected>Selecionar série...</option>' +
-      TURMAS_ESCOLA.map(t => '<option value="' + t + '">' + t + '</option>').join('');
-    document.getElementById('trErr').textContent = '';
-    document.getElementById('wzTransfAcao').style.display = '';
-    return;
-  }
+  if (id === 'rematricula')   { setTimeout(abrirRematricula, 140); return; }
+  if (id === 'transferencia') { setTimeout(abrirTransferencia, 140); return; }
   m.textContent = TIPOS_MAT.find(t => t.id === id).nome + ' — fluxo em construção.';
   m.className = 'wz-msg ok';
+}
+function abrirTransferencia(){
+  const a = ALUNO_REMAT;
+  const cpf = document.getElementById('encCpf').textContent || document.getElementById('wzCpf').value;
+  const mat = document.getElementById('encMat').textContent;
+  document.getElementById('trNome').textContent = a.nome;
+  document.getElementById('trSub').textContent = 'Matrícula ' + mat + ' · CPF ' + cpf;
+  document.getElementById('trDados').innerHTML = [
+    ['id','CPF', cpf], ['user','Sexo', a.sexo], ['cal','Data de nascimento', a.nasc],
+  ].map(([ic,k,v]) => '<div class="rm-tile"><div class="rm-tile-ic">' + RM_IC[ic] + '</div><div><div class="k">' + k + '</div><div class="v">' + v + '</div></div></div>').join('');
+  document.getElementById('trResp').innerHTML = a.responsaveis.map((r, i) =>
+    '<div class="rm-resp-row"><div class="rm-resp-num">' + (i + 1) + '</div>'
+    + '<div class="rm-resp-info"><div class="rm-resp-nome">' + r.nome + '</div>'
+    + '<div class="rm-resp-parent">' + IC_GRUPO + '<span>' + r.parentesco + '</span></div></div></div>'
+  ).join('');
+  document.querySelectorAll('#wzTransf .tr-ano2').forEach(s => s.textContent = anoSel);
+  document.getElementById('trSerie').innerHTML = '<option value="" disabled selected>Selecionar série...</option>' +
+    TURMAS_ESCOLA.map(t => '<option value="' + t + '">' + t + '</option>').join('');
+  document.getElementById('trErr').textContent = '';
+  mostrarEtapa('transf');
 }
 function solicitarTransferencia(){
   const serie = document.getElementById('trSerie').value;
