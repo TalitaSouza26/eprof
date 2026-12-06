@@ -18,47 +18,70 @@
     .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
     .topbar { display: flex; align-items: center; justify-content: space-between; }
     .topbar-left { display: flex; align-items: center; gap: 10px; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
-    .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 12px; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .trophy { color: #B9C0CC; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px; }
+    .avatar svg { width: 22px; height: 22px; }
     .user-info { text-align: right; }
     .view-wrap { flex: 1; overflow-y: auto; overflow-x: hidden; background: var(--branco); }
-    .content { padding: 24px 34px 40px; }
+    .content { padding: 22px 34px 44px; }
 
-    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    .fbtn { border: 1px solid var(--borda); background: var(--branco); border-radius: 20px; padding: 7px 15px; font-family: var(--font-display); font-size: 12.5px; font-weight: 600; color: var(--texto-suave); cursor: pointer; }
-    .fbtn:hover { border-color: var(--azul); color: var(--azul); }
-    .fbtn.active { background: var(--azul); border-color: var(--azul); color: #fff; }
-    .new-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--laranja); border: none; border-radius: 10px; padding: 10px 18px; font-family: var(--font-display); font-size: 13.5px; font-weight: 600; color: #fff; cursor: pointer; }
-    .new-btn:hover { background: var(--laranja-escuro); }
-    .new-btn svg { width: 16px; height: 16px; }
+    /* ----- barra de abas (caixa de entrada) ----- */
+    .mtabs { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .mtab { display: inline-flex; align-items: center; gap: 9px; border: 1.5px solid var(--borda); background: var(--branco); border-radius: 26px; padding: 11px 20px; font-family: var(--font-display); font-size: 13.5px; font-weight: 600; color: var(--texto-suave); cursor: pointer; transition: .15s; white-space: nowrap; }
+    .mtab svg { width: 16px; height: 16px; }
+    .mtab:hover { border-color: var(--laranja); color: var(--laranja-escuro); }
+    .mtab.active { background: var(--laranja); border-color: var(--laranja); color: #fff; box-shadow: 0 6px 16px rgba(237,105,57,.22); }
+    .mtab .cnt { background: rgba(0,0,0,.08); color: inherit; font-size: 11px; font-weight: 800; border-radius: 20px; padding: 1px 8px; }
+    .mtab.active .cnt { background: rgba(255,255,255,.25); }
+    .mtabs-spacer { flex: 1; }
+    .new-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--azul); border: none; border-radius: 10px; padding: 12px 20px; font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; white-space: nowrap; }
+    .new-btn:hover { background: var(--azul-escuro); }
+    .new-btn svg { width: 17px; height: 17px; }
 
+    /* ----- aviso do topo da aba transferências ----- */
+    .tab-note { display: flex; align-items: flex-start; gap: 10px; background: var(--azul-claro); border: 1px solid #CFE0F2; color: #244A74; border-radius: 12px; padding: 13px 16px; font-size: 13px; line-height: 1.5; margin-bottom: 18px; }
+    .tab-note svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; color: var(--azul); }
+
+    /* ----- lista de mensagens ----- */
     .list { display: flex; flex-direction: column; gap: 14px; }
-    .msg { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 18px 20px; display: flex; gap: 16px; }
-    .msg.urgente { border-left: 4px solid var(--vermelho); }
-    .msg-ic { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .msg-ic svg { width: 21px; height: 21px; }
-    .ic-rede { background: var(--azul-claro); color: var(--azul); }
-    .ic-escola { background: var(--laranja-bg); color: var(--laranja-escuro); }
-    .ic-pessoa { background: var(--verde-bg); color: #2E8B00; }
-    .msg-body { flex: 1; min-width: 0; }
-    .msg-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
-    .msg-title { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--texto); }
-    .dest { border-radius: 20px; font-family: var(--font-display); font-weight: 600; font-size: 10.5px; padding: 3px 10px; text-transform: uppercase; letter-spacing: .03em; }
-    .dest-rede { background: var(--azul-claro); color: var(--azul); }
-    .dest-escola { background: var(--laranja-bg); color: var(--laranja-escuro); }
-    .dest-pessoa { background: var(--verde-bg); color: #2E8B00; }
-    .tag-urg { background: #FDE9E9; color: var(--vermelho); border-radius: 20px; font-family: var(--font-display); font-weight: 700; font-size: 10.5px; padding: 3px 10px; text-transform: uppercase; }
-    .msg-dest-txt { font-size: 12px; color: var(--texto-suave); margin-bottom: 8px; }
-    .msg-text { font-size: 13.5px; color: var(--texto); line-height: 1.55; }
-    .msg-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
-    .msg-date { font-size: 12px; color: var(--texto-suave); display: flex; align-items: center; gap: 6px; }
-    .msg-date svg { width: 13px; height: 13px; }
-    .conf { display: flex; align-items: center; gap: 10px; min-width: 220px; }
-    .conf-track { height: 7px; border-radius: 4px; background: #EEF1F5; overflow: hidden; flex: 1; }
-    .conf-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--verde), #2E8B00); }
-    .conf-txt { font-size: 11.5px; color: var(--texto-suave); white-space: nowrap; }
+    .mitem { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 18px 20px; display: flex; gap: 16px; transition: box-shadow .15s, border-color .15s; }
+    .mitem:hover { border-color: #D8DEE8; box-shadow: 0 6px 18px rgba(20,40,80,.06); }
+    .mitem.unread { border-left: 4px solid var(--azul); }
+    .mitem-av { width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .mitem-av svg { width: 22px; height: 22px; }
+    .av-rede { background: var(--laranja-bg); color: var(--laranja-escuro); }
+    .av-pessoa { background: var(--verde-bg); color: #2E8B00; }
+    .av-transf { background: var(--azul-claro); color: var(--azul); }
+    .mitem-body { flex: 1; min-width: 0; }
+    .mitem-top { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; flex-wrap: wrap; }
+    .mitem-title { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--texto); }
+    .mitem-clip { display: inline-flex; align-items: center; gap: 4px; color: #AEB5C0; font-size: 12px; }
+    .mitem-clip svg { width: 14px; height: 14px; }
+    .tag-urg { background: #FDE9E9; color: var(--vermelho); border-radius: 20px; font-weight: 700; font-size: 10.5px; padding: 3px 10px; text-transform: uppercase; }
+    .mitem-from { font-size: 12.5px; color: var(--texto-suave); margin-bottom: 7px; }
+    .mitem-from b { color: var(--texto); font-weight: 700; }
+    .mitem-prev { font-size: 13px; color: var(--texto-suave); line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mitem-prev.multi { white-space: normal; }
+    .mitem-date { font-size: 12px; color: #9AA1AB; margin-top: 10px; display: flex; align-items: center; gap: 6px; }
+    .mitem-date svg { width: 13px; height: 13px; }
+    .mitem-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; flex-shrink: 0; gap: 12px; }
+    .mitem-actions { display: flex; gap: 8px; }
+    .act-btn { border: none; background: none; cursor: pointer; color: var(--azul); padding: 4px; border-radius: 7px; display: flex; }
+    .act-btn:hover { background: var(--azul-claro); }
+    .act-btn.del { color: var(--vermelho); }
+    .act-btn.del:hover { background: #FDE9E9; }
+    .act-btn svg { width: 17px; height: 17px; }
+    .mitem-status { font-size: 12px; color: var(--texto-suave); font-weight: 600; }
+    .mitem-status.unreadlbl { color: var(--azul); }
+    .tag-st { border-radius: 20px; font-weight: 700; font-size: 11px; padding: 4px 12px; white-space: nowrap; }
+    .st-pretransf { background: #FCEFD8; color: var(--ambar-escuro); }
+    .st-recebida { background: var(--verde-bg); color: #2E8B00; }
+    .empty { text-align: center; padding: 60px 20px; color: var(--texto-suave); }
+    .empty svg { width: 54px; height: 54px; color: #C7CDD4; margin-bottom: 14px; }
+    .empty-t { font-size: 15px; font-weight: 700; color: var(--texto); margin-bottom: 4px; }
 
+    /* ----- modal nova mensagem ----- */
     .overlay { position: fixed; inset: 0; background: rgba(15,23,32,.5); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 24px; }
     .overlay.open { opacity: 1; pointer-events: auto; }
     .modal { background: var(--branco); border-radius: var(--raio); width: 560px; max-width: 100%; max-height: 92vh; overflow: hidden; display: flex; flex-direction: column; transform: translateY(12px) scale(.98); transition: transform .2s; box-shadow: 0 24px 60px rgba(15,23,32,.28); }
@@ -71,9 +94,6 @@
     .modal-body { padding: 22px; overflow-y: auto; }
     .fld { margin-bottom: 16px; }
     .fld label { display: block; font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--texto); margin-bottom: 7px; }
-    .seg { display: flex; gap: 8px; }
-    .seg button { flex: 1; border: 1px solid var(--borda); background: var(--branco); border-radius: 10px; padding: 10px; font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--texto-suave); cursor: pointer; }
-    .seg button.active { border-color: var(--laranja); background: var(--laranja-bg); color: var(--laranja-escuro); }
     .inp, select.inp, textarea.inp { width: 100%; border: 1px solid var(--borda); border-radius: 10px; padding: 10px 12px; font-family: var(--font-body); font-size: 13.5px; color: var(--texto); background: var(--branco); outline: none; }
     .inp:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(18,80,154,.10); }
     textarea.inp { resize: vertical; min-height: 96px; }
@@ -84,7 +104,6 @@
     .btn-primary { border: none; background: var(--laranja); border-radius: 10px; padding: 10px 20px; font-family: var(--font-display); font-size: 13.5px; font-weight: 600; color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
     .btn-primary:hover { background: var(--laranja-escuro); }
     .btn-primary svg { width: 15px; height: 15px; }
-    .help-btn { position: fixed; bottom: 20px; right: 20px; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
   </style>
   <link rel="stylesheet" href="theme.css" />
@@ -103,7 +122,7 @@
     <a href="horario.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="8" y1="10" x2="8" y2="20"/><line x1="16" y1="10" x2="16" y2="20"/></svg> Gerir horário</a>
     <a href="minha-unidade.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/></svg> Minha unidade</a>
     <a href="planejamento2.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Planejamento</a>
-    <a href="comunicacao.html" class="nav-item active" style="opacity:.45;pointer-events:none;cursor:default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Comunicação</a>
+    <a href="comunicacao.html" class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Comunicação</a>
     <div class="nav-item" style="opacity:.45;pointer-events:none;cursor:default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Acervo digital</div>
     <a href="secretario.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Mudar acesso</a>
     <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M5.34 5.34L3.93 6.75M21 12h-2M5 12H3M19.07 19.07l-1.41-1.41M5.34 18.66l-1.41 1.41M12 19v2M12 3V1"/></svg> Configurações</div>
@@ -116,27 +135,20 @@
 <div class="main">
   <div class="topbar">
     <div class="topbar-left">
-      <svg class="page-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f26522" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-      <div><div class="topbar-title">Comunicação</div><div class="topbar-sub">Comunicados da Secretaria · Município de Porto Seguro</div></div>
+      <svg class="page-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f26522" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <div><div class="topbar-title">Comunicação</div><div class="topbar-sub">ESCOLA EPROF EDUCATION</div></div>
     </div>
     <div class="topbar-right">
-      <div class="user-info"><div class="user-name">Yuri Derevtsoff</div><div class="user-role">Professor</div></div>
-      <div class="avatar">YD</div>
+      <svg class="trophy" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>
+      <div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0112 0v1"/></svg></div>
+      <div class="user-info"><div class="user-name">Andreia Souza</div><div class="user-role">Secretário(a)</div></div>
     </div>
   </div>
 
   <div class="view-wrap">
     <div class="content">
-      <div class="toolbar">
-        <div class="filters">
-          <button class="fbtn active" data-f="" onclick="setFiltro(this,'')">Todas</button>
-          <button class="fbtn" data-f="rede" onclick="setFiltro(this,'rede')">Rede</button>
-          <button class="fbtn" data-f="escola" onclick="setFiltro(this,'escola')">Escola</button>
-          <button class="fbtn" data-f="pessoa" onclick="setFiltro(this,'pessoa')">Servidor</button>
-        </div>
-        <button class="new-btn" onclick="abrirNova()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nova mensagem</button>
-      </div>
+      <div class="mtabs" id="mtabs"></div>
+      <div id="tabNote"></div>
       <div class="list" id="list"></div>
     </div>
   </div>
@@ -147,21 +159,7 @@
     <div class="modal-head"><div class="t" id="mtitle">Nova mensagem</div>
       <button class="modal-close" onclick="fecharNova()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
     <div class="modal-body">
-      <div class="fld">
-        <label>Destinatário</label>
-        <div class="seg">
-          <button id="segEscola" class="active" onclick="setDestino('escola')">Escola inteira</button>
-          <button id="segPessoa" onclick="setDestino('pessoa')">Um servidor</button>
-        </div>
-      </div>
-      <div class="fld">
-        <label>Escola</label>
-        <select class="inp" id="fEscola" onchange="popularServidores()"></select>
-      </div>
-      <div class="fld" id="fldServidor" style="display:none">
-        <label>Servidor</label>
-        <select class="inp" id="fServidor"></select>
-      </div>
+      <div class="fld"><label>Destinatário</label><input class="inp" id="fDest" placeholder="Ex.: Pedagógico (SME), E.M. Cidade Alta..." /></div>
       <div class="fld"><label>Título</label><input class="inp" id="fTitulo" placeholder="Ex.: Reunião pedagógica" /></div>
       <div class="fld"><label>Mensagem</label><textarea class="inp" id="fMsg" placeholder="Escreva a mensagem..."></textarea></div>
       <div class="fld"><label class="chk"><input type="checkbox" id="fUrg" /> Marcar como urgente</label></div>
@@ -174,98 +172,142 @@
 </div>
 
 <script>
-const svgP = (p,c=21) => `<svg viewBox="0 0 24 24" width="${c}" height="${c}" fill="none" stroke="currentColor" stroke-width="2">${p}</svg>`;
-const NOMES_ESC = [
-'E.M. Cidade Alta','E.M. Baianão','E.M. Frei Calixto','CMEI Estrela do Mar',"E.M. Arraial d'Ajuda",'E.M. Trancoso','E.M. Vera Cruz','E.M. Pindorama','CMEI Primeiros Passos','E.M. Coroa Vermelha',
-'E.M. Caraíva','E.M. Vale do Jequitibá','E.M. Mundaí','E.M. Taperapuã','E.M. Cambolo','CMEI Girassol','E.M. Juçara','E.M. Mirante','E.M. Itaquena','E.M. Guaiú',
-'E.M. Nova Brasília','E.M. Parque Ecológico','CMEI Pequeno Príncipe','E.M. Fontana','E.M. Alto do Mercado','E.M. Gruta Azul','E.M. Ponta Grande','E.M. Rio da Prata','E.M. Vale Verde','CMEI Semente do Saber',
-'E.M. Monte Pascoal','E.M. Pataxó','E.M. Aldeia Jaqueira','E.M. Barra Velha','E.M. Corumbau','E.M. Km 40','E.M. Santo André','E.M. Santa Cruz','E.M. Outeiro','E.M. Recife de Fora',
-'CMEI Arco-Íris','E.M. Vila de Trancoso','E.M. Nova Aliança','E.M. José de Anchieta','E.M. Pero Vaz','E.M. Tancredo Neves','E.M. Paulo Freire','E.M. Anísio Teixeira','CMEI Mundo Encantado','E.M. Castro Alves',
-'E.M. Rui Barbosa','E.M. Cecília Meireles','E.M. Monteiro Lobato','E.M. Darcy Ribeiro','E.M. Zumbi dos Palmares','E.M. Chico Mendes','CMEI Vovó Maria','E.M. Nova Alegria','E.M. Boa Esperança','E.M. Campo Verde'
+const svg = (p,c=20) => `<svg viewBox="0 0 24 24" width="${c}" height="${c}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC = {
+  entrada:  '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/>',
+  enviadas: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+  arquivadas:'<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>',
+  lixeira:  '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>',
+  comunicados:'<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>',
+  transferencias:'<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/>',
+  rede:   '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/>',
+  pessoa: '<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  clip:   '<path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>',
+  arch:   '<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>',
+  trash:  '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>',
+  cal:    '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  info:   '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+};
+
+const DATA = {
+  entrada: [
+    { av:'rede', from:'Pedagógico (SME) · Cleber eProf', titulo:'URGENTE DEMAIS', prev:'1 a 10: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 · 1 a 10: 1, 2, 3, 4, 5, 6, 7, 8, 9...', data:'27 de outubro de 2026 às 12:05', status:'Lida', anexos:0, urgente:true },
+    { av:'pessoa', from:'Pedagógico (SME) · Cleber eProf', titulo:'URGENTEEEEEE', prev:'1 a 10: 1, 2, 3, 4, 5, 6, 7, 8, 9...', data:'27 de outubro de 2026 às 12:05', status:'Lida', anexos:0 },
+    { av:'pessoa', from:'Pedagógico (SME) · Cleber eProf', titulo:'URGENTE', prev:'1 a 10: 1, 2, 3, 4, 5, 6, 7, 8, 9...', data:'27 de outubro de 2026 às 12:05', status:'Lida', anexos:0 },
+    { av:'pessoa', from:'Pedagógico (SME) · Cleber eProf', titulo:'URGENTE', prev:'1 a 10: 1, 2, 3, 4, 5, 6, 7, 8, 9...', data:'27 de outubro de 2026 às 12:04', status:'Não lida', anexos:0, unread:true },
+  ],
+  enviadas: [
+    { av:'rede', from:'Para: E.M. Cidade Alta', titulo:'Confirmação de matrícula', prev:'Prezados, segue a confirmação das matrículas processadas nesta semana.', data:'26 de outubro de 2026 às 09:30', status:'Enviada', anexos:1 },
+  ],
+  arquivadas: [],
+  lixeira: [],
+  comunicados: [
+    { av:'rede', from:'Secretaria Municipal de Educação', titulo:'Recesso escolar de setembro', prev:'Informamos que o recesso letivo ocorrerá conforme o calendário oficial. As unidades devem organizar a reposição de aulas quando aplicável.', data:'25 de agosto de 2026 às 08:00', status:'Publicado', anexos:0, multi:true },
+    { av:'rede', from:'Secretaria Municipal de Educação', titulo:'Prazo para lançamento de notas', prev:'O lançamento das notas do 2º bimestre deve ser concluído até 18/08. Coordenadores, acompanhem os professores de suas unidades.', data:'20 de agosto de 2026 às 10:15', status:'Publicado', anexos:0, multi:true },
+  ],
+  transferencias: [
+    { av:'transf', from:'<b>E.M. Cidade Alta</b> solicitou a transferência', titulo:'Transferência solicitada — João Pedro Alves', prev:'A E.M. Cidade Alta solicitou a transferência de João Pedro Alves (matrícula 41882310), matriculado nesta unidade, para o ano letivo de 2027. Nenhuma ação é necessária.', data:'06 de dezembro de 2026 às 09:14', tag:'st-pretransf', tagtxt:'Pré-transferido', anexos:0, multi:true },
+    { av:'transf', from:'<b>CMEI Estrela do Mar</b> solicitou a transferência', titulo:'Transferência solicitada — Helena Rocha Lima', prev:'A CMEI Estrela do Mar solicitou a transferência de Helena Rocha Lima (matrícula 50231744), matriculada nesta unidade, para o ano letivo de 2027. Nenhuma ação é necessária.', data:'05 de dezembro de 2026 às 16:40', tag:'st-pretransf', tagtxt:'Pré-transferido', anexos:0, multi:true },
+    { av:'transf', from:'Solicitada por esta escola', titulo:'Transferência recebida — Maria Antonella Ferreira', prev:'Transferência de Maria Antonella Ferreira (matrícula 23276473) solicitada por esta escola para o 4º ano em 2027. Aguardando a virada do ano letivo para efetivação.', data:'06 de dezembro de 2026 às 10:02', tag:'st-recebida', tagtxt:'Transferência recebida', anexos:0, multi:true },
+  ],
+};
+
+const TABS = [
+  { id:'entrada',        label:'Entrada' },
+  { id:'enviadas',       label:'Enviadas' },
+  { id:'arquivadas',     label:'Arquivadas' },
+  { id:'lixeira',        label:'Lixeira' },
+  { id:'comunicados',    label:'Comunicados' },
+  { id:'transferencias', label:'Transferências' },
 ];
-const FIRST = ['Ana','Bruno','Carla','Diego','Elaine','Fábio','Gisele','Hugo','Iara','João','Karla','Luís','Marta','Nara','Otávio','Paula','Rafael','Sônia','Tiago','Vera'];
-const LAST = ['Silva','Souza','Oliveira','Santos','Rocha','Fontes','Melo','Prado','Carvalho','Barros','Nunes','Alves','Farias','Menezes','Ribeiro'];
-const CARGOS = ['Diretor(a)','Coordenador(a) pedagógico(a)','Professor(a)','Professor(a)','Professor(a)','Secretário(a) escolar'];
-function servidoresDe(nomeEsc){
-  const base = NOMES_ESC.indexOf(nomeEsc)+3;
-  const rr = k => ((base*9301 + k*49297) % 233280)/233280;
-  const n = 6 + Math.floor(rr(1)*6);
-  return Array.from({length:n},(_,i)=>({ nome: FIRST[Math.floor(rr(i*2+2)*FIRST.length)]+' '+LAST[Math.floor(rr(i*2+3)*LAST.length)], cargo: CARGOS[Math.floor(rr(i*2+4)*CARGOS.length)] }));
+let aba = 'entrada';
+
+function renderTabs(){
+  const box = document.getElementById('mtabs');
+  box.innerHTML = TABS.map(t => {
+    const n = (DATA[t.id] || []).length;
+    const badge = (t.id === 'transferencias' && n) ? `<span class="cnt">${n}</span>` : '';
+    return `<button class="mtab ${aba===t.id?'active':''}" onclick="setAba('${t.id}')">${svg(IC[t.id],16)} ${t.label}${badge}</button>`;
+  }).join('') + `<span class="mtabs-spacer"></span>
+    <button class="new-btn" onclick="abrirNova()">${svg('<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',17)} Nova mensagem</button>`;
 }
-
-let COMUNICADOS = [
-  { dest:'rede', destTxt:'Toda a rede municipal', titulo:'Recesso escolar de setembro', texto:'Informamos que o recesso letivo ocorrerá conforme o calendário oficial. As unidades devem organizar a reposição de aulas quando aplicável.', data:'25/08/2026', urgente:false, alvo:1070, conf:812 },
-  { dest:'escola', destTxt:'E.M. Cidade Alta', titulo:'Manutenção elétrica na quadra', texto:'A quadra poliesportiva ficará interditada nesta semana para manutenção elétrica. As aulas de Educação Física serão remanejadas.', data:'24/08/2026', urgente:true, alvo:38, conf:29 },
-  { dest:'rede', destTxt:'Toda a rede municipal', titulo:'Prazo para lançamento de notas', texto:'O lançamento das notas do 2º bimestre deve ser concluído até 18/08. Coordenadores, acompanhem os professores de suas unidades.', data:'20/08/2026', urgente:false, alvo:1070, conf:1004 },
-  { dest:'pessoa', destTxt:'Carla Menezes · E.M. Trancoso', titulo:'Solicitação de relatório', texto:'Prezada Carla, favor encaminhar o relatório de acompanhamento pedagógico da turma 5º ANO A até sexta-feira.', data:'19/08/2026', urgente:false, alvo:1, conf:1 },
-  { dest:'escola', destTxt:'E.M. Monte Pascoal', titulo:'Conselho de classe', texto:'O conselho de classe do 2º bimestre está confirmado para 28/08 às 14h. A participação de todos os professores é obrigatória.', data:'18/08/2026', urgente:false, alvo:42, conf:31 },
-];
-
-let filtro = '';
-function setFiltro(btn,f){ filtro=f; document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); render(); }
+function setAba(id){ aba = id; renderTabs(); render(); }
 
 function render(){
-  const lista = COMUNICADOS.filter(c=> !filtro || c.dest===filtro);
-  const ic = { rede:['ic-rede','<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/>'], escola:['ic-escola','<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/>'], pessoa:['ic-pessoa','<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'] };
-  const destLbl = { rede:'Rede', escola:'Escola', pessoa:'Servidor' };
-  document.getElementById('list').innerHTML = lista.map(c=>{
-    const pct = Math.round(c.conf/c.alvo*100);
-    const unidade = c.dest==='pessoa' ? (c.conf?'Lida':'Não lida') : `${c.conf} de ${c.alvo} confirmaram leitura`;
-    return `<div class="msg ${c.urgente?'urgente':''}">
-      <div class="msg-ic ${ic[c.dest][0]}">${svgP(ic[c.dest][1])}</div>
-      <div class="msg-body">
-        <div class="msg-top">
-          <span class="msg-title">${c.titulo}</span>
-          <span class="dest dest-${c.dest}">${destLbl[c.dest]}</span>
-          ${c.urgente?'<span class="tag-urg">Urgente</span>':''}
+  const note = document.getElementById('tabNote');
+  note.innerHTML = (aba === 'transferencias')
+    ? `<div class="tab-note">${svg(IC.info,18)}<span>Avisos <b>informativos</b>. A escola de origem é apenas notificada — <b>não há aprovação</b>. A transferência é efetivada automaticamente na virada para 2027.</span></div>`
+    : '';
+
+  const lista = DATA[aba] || [];
+  const vazios = {
+    entrada:['Caixa de entrada vazia','Você não tem mensagens recebidas.'],
+    enviadas:['Nenhuma mensagem enviada','As mensagens que você enviar aparecem aqui.'],
+    arquivadas:['Nada arquivado','Mensagens arquivadas aparecem aqui.'],
+    lixeira:['Lixeira vazia','Mensagens excluídas ficam aqui por 30 dias.'],
+    comunicados:['Sem comunicados','Os comunicados da rede aparecem aqui.'],
+    transferencias:['Sem transferências','Solicitações de transferência que envolvem esta escola aparecem aqui.'],
+  };
+  if (!lista.length) {
+    const [t,s] = vazios[aba];
+    document.getElementById('list').innerHTML = `<div class="empty">${svg(IC[aba],54)}<div class="empty-t">${t}</div><div>${s}</div></div>`;
+    return;
+  }
+  document.getElementById('list').innerHTML = lista.map((m,i) => {
+    const status = m.tag
+      ? `<span class="tag-st ${m.tag}">${m.tagtxt}</span>`
+      : `<span class="mitem-status ${m.unread?'unreadlbl':''}">${m.status || ''}</span>`;
+    const clip = `<span class="mitem-clip">${svg(IC.clip,14)} ${m.anexos||0}</span>`;
+    return `<div class="mitem ${m.unread?'unread':''}">
+      <div class="mitem-av av-${m.av}">${svg(IC[m.av==='transf'?'transferencias':m.av],22)}</div>
+      <div class="mitem-body">
+        <div class="mitem-top">
+          <span class="mitem-title">${m.titulo}</span>
+          ${clip}
+          ${m.urgente?'<span class="tag-urg">Urgente</span>':''}
         </div>
-        <div class="msg-dest-txt">Para: ${c.destTxt}</div>
-        <div class="msg-text">${c.texto}</div>
-        <div class="msg-foot">
-          <span class="msg-date">${svgP('<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>',13)} ${c.data}</span>
-          <span class="conf"><span class="conf-track"><span class="conf-fill" style="width:${pct}%"></span></span><span class="conf-txt">${unidade}</span></span>
+        <div class="mitem-from">${m.from}</div>
+        <div class="mitem-prev ${m.multi?'multi':''}">${m.prev}</div>
+        <div class="mitem-date">${svg(IC.cal,13)} ${m.data}</div>
+      </div>
+      <div class="mitem-side">
+        <div class="mitem-actions">
+          <button class="act-btn" title="Arquivar" onclick="arquivar('${aba}',${i})">${svg(IC.arch,17)}</button>
+          <button class="act-btn del" title="Excluir" onclick="excluir('${aba}',${i})">${svg(IC.trash,17)}</button>
         </div>
+        ${status}
       </div>
     </div>`;
-  }).join('') || `<div style="text-align:center;padding:40px;color:var(--texto-suave)">Nenhum comunicado neste filtro.</div>`;
+  }).join('');
 }
 
-(function(){ document.getElementById('fEscola').innerHTML = NOMES_ESC.map(n=>`<option>${n}</option>`).join(''); })();
-let destino = 'escola';
-function setDestino(d){
-  destino = d;
-  document.getElementById('segEscola').classList.toggle('active', d==='escola');
-  document.getElementById('segPessoa').classList.toggle('active', d==='pessoa');
-  document.getElementById('fldServidor').style.display = d==='pessoa' ? 'block' : 'none';
-  if(d==='pessoa') popularServidores();
+function arquivar(ab,i){
+  if (ab==='arquivadas'||ab==='lixeira') return;
+  const m = DATA[ab].splice(i,1)[0];
+  DATA.arquivadas.unshift(m);
+  renderTabs(); render();
 }
-function popularServidores(){
-  const esc = document.getElementById('fEscola').value;
-  const sv = servidoresDe(esc);
-  document.getElementById('fServidor').innerHTML = sv.map(s=>`<option>${s.nome} — ${s.cargo}</option>`).join('');
+function excluir(ab,i){
+  const m = DATA[ab].splice(i,1)[0];
+  if (ab!=='lixeira') DATA.lixeira.unshift(m);
+  renderTabs(); render();
 }
+
 function abrirNova(){ document.getElementById('overlay').classList.add('open'); document.addEventListener('keydown',escH); }
 function fecharNova(){ document.getElementById('overlay').classList.remove('open'); document.removeEventListener('keydown',escH); }
 function escH(e){ if(e.key==='Escape') fecharNova(); }
 function enviar(){
+  const dest = document.getElementById('fDest').value.trim() || '(sem destinatário)';
   const titulo = document.getElementById('fTitulo').value.trim() || '(sem título)';
   const texto = document.getElementById('fMsg').value.trim() || '(sem conteúdo)';
   const urgente = document.getElementById('fUrg').checked;
-  const esc = document.getElementById('fEscola').value;
-  let novo;
-  if(destino==='escola'){
-    const alvo = servidoresDe(esc).length;
-    novo = { dest:'escola', destTxt: esc, titulo, texto, data:'26/08/2026', urgente, alvo, conf:0 };
-  } else {
-    const serv = document.getElementById('fServidor').value.split(' — ')[0];
-    novo = { dest:'pessoa', destTxt:`${serv} · ${esc}`, titulo, texto, data:'26/08/2026', urgente, alvo:1, conf:0 };
-  }
-  COMUNICADOS.unshift(novo);
+  DATA.enviadas.unshift({ av:'rede', from:'Para: '+dest, titulo, prev:texto, data:'Agora', status:'Enviada', anexos:0, urgente, multi:true });
+  document.getElementById('fDest').value=''; document.getElementById('fTitulo').value=''; document.getElementById('fMsg').value=''; document.getElementById('fUrg').checked=false;
   fecharNova();
-  document.getElementById('fTitulo').value=''; document.getElementById('fMsg').value=''; document.getElementById('fUrg').checked=false;
-  render();
+  setAba('enviadas');
 }
 
+renderTabs();
 render();
 </script>
 
