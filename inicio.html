@@ -100,19 +100,26 @@
     /* ===== Modal Vagas 2027 (bottom sheet, largura total) ===== */
     .vg-overlay { position: fixed; inset: 0; background: rgba(15,23,32,.5); display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
     .vg-overlay.open { opacity: 1; pointer-events: auto; }
-    .vg-sheet { width: 100%; max-width: 100%; max-height: 92vh; background: #F4F6FA; border-radius: 22px 22px 0 0; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .32s cubic-bezier(.22,1,.36,1); box-shadow: 0 -16px 50px rgba(15,23,32,.25); }
+    .vg-sheet { width: 100%; max-width: 100%; max-height: 92vh; background: #fff; border-radius: 22px 22px 0 0; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .32s cubic-bezier(.22,1,.36,1); box-shadow: 0 -16px 50px rgba(15,23,32,.25); }
     .vg-overlay.open .vg-sheet { transform: none; }
     .vg-sheet-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 30px; border-bottom: 1px solid #E4E8EE; background: #fff; border-radius: 22px 22px 0 0; }
     .vg-sheet-ttl { font-size: 17px; font-weight: 800; color: #12223A; }
     .vg-close { border: 1px solid #E4E8EE; background: #fff; border-radius: 8px; width: 34px; height: 34px; cursor: pointer; color: #8A94A6; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .vg-close:hover { border-color: #12509A; color: #12509A; }
     .vg-close svg { width: 17px; height: 17px; }
-    .vg-body { padding: 24px 30px 34px; overflow-y: auto; }
-    .vg-panel { background: #fff; border: 1px solid #E4E8EE; border-radius: 16px; overflow: hidden; margin-bottom: 24px; }
-    .vg-panel:last-child { margin-bottom: 0; }
-    .vg-panel-head { background: var(--azul); color: #fff; padding: 15px 22px; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
-    .vg-panel-body { padding: 20px 22px; }
-    .vg-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
+    .vg-tabbar { display: flex; gap: 10px; padding: 16px 30px 0; flex-wrap: wrap; border-bottom: 1px solid #EDEFF3; }
+    .vg-tab { border: none; background: none; padding: 10px 6px 14px; margin-bottom: -1px; font-size: 14.5px; font-weight: 600; color: #8A94A6; cursor: pointer; border-bottom: 3px solid transparent; display: inline-flex; align-items: center; gap: 8px; font-family: inherit; }
+    .vg-tab:hover { color: #12223A; }
+    .vg-tab.active { color: #ED6939; border-bottom-color: #ED6939; font-weight: 800; }
+    .vg-tabn { background: #EEF1F6; color: #6B7482; border-radius: 20px; font-size: 11px; font-weight: 800; padding: 1px 8px; }
+    .vg-tab.active .vg-tabn { background: #FDEEE8; color: #D4531F; }
+    .vg-body { padding: 22px 30px 34px; overflow-y: auto; }
+    .vg-search { position: relative; margin-bottom: 16px; max-width: 420px; }
+    .vg-search input { width: 100%; border: 1px solid #E4E8EE; border-radius: 10px; padding: 11px 14px 11px 40px; font-size: 13.5px; font-family: inherit; color: #1D2A3D; outline: none; }
+    .vg-search input:focus { border-color: #12509A; box-shadow: 0 0 0 3px rgba(18,80,154,.10); }
+    .vg-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: #9AA1AB; }
+    .vg-empty { text-align: center; padding: 34px; color: #8A94A6; font-size: 14px; }
+    .vg-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 22px; }
     .vg-stat { border: 1px solid #EDEFF3; border-radius: 14px; padding: 16px 18px; background: #F7F9FC; }
     .vg-stat .v { font-size: 30px; font-weight: 800; color: #12223A; line-height: 1; }
     .vg-stat .k { font-size: 12px; color: #8A94A6; margin-top: 7px; font-weight: 600; }
@@ -1110,6 +1117,7 @@
       <div class="vg-sheet-ttl">Vagas e transferências · 2027</div>
       <button class="vg-close" onclick="fecharVagas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
+    <div id="vgTabbarHost"></div>
     <div class="vg-body" id="vgBody"></div>
   </div>
 </div>
@@ -1410,42 +1418,70 @@ const VG_SERIES = [
   { serie:'2º ano', vagas:60, remat:52, transf:8 },
   { serie:'3º ano', vagas:60, remat:45, transf:5 },
 ];
-const RT_2027 = [
-  { aluno:'Aluno Exemplo 1', tipo:'Transferência', pd:'Para Escola B', sit:'Pré-transferido' },
-  { aluno:'Aluno Exemplo 2', tipo:'Transferência', pd:'Para Escola C', sit:'Pré-transferido' },
-  { aluno:'Aluno Exemplo 3', tipo:'Rematrícula',   pd:'—',            sit:'Rematriculado' },
+const REMAT_ALUNOS = [
+  { aluno:'Bernardo Teles Rocha',  atual:'2º ano', nova:'3º ano' },
+  { aluno:'Caio Lopes Ferreira',   atual:'3º ano', nova:'4º ano' },
+  { aluno:'Letícia Marques',       atual:'PN II',  nova:'1º ano' },
+  { aluno:'Joana Mendes',          atual:'PN II',  nova:'1º ano' },
+  { aluno:'Alef do Anjos',         atual:'PN II',  nova:'1º ano' },
+  { aluno:'Ana Carolina Araújo',   atual:'PN II',  nova:'1º ano' },
+  { aluno:'Alice Soares',          atual:'CN II',  nova:'CN III' },
 ];
-const VG_TIPO_CHIP = { 'Transferência':'chip-transf', 'Rematrícula':'chip-remat' };
-const VG_SIT_CHIP  = { 'Pré-transferido':'chip-pretransf', 'Rematriculado':'chip-rematriculado', 'Transferência recebida':'chip-recebida' };
-function abrirVagas(){
-  let vagas = 0, remat = 0, transf = 0;
-  VG_SERIES.forEach(s => { vagas += s.vagas; remat += s.remat; transf += s.transf; });
-  const disp = vagas - (remat + transf);
-  const painelVagas =
-      '<div class="vg-panel"><div class="vg-panel-head"><span>Vagas 2027 · Escola B</span></div><div class="vg-panel-body">'
-    + '<div class="vg-stats">'
-    + '<div class="vg-stat"><div class="v">' + vagas + '</div><div class="k">Vagas (igual a 2026)</div></div>'
-    + '<div class="vg-stat"><div class="v">' + remat + '</div><div class="k">Rematrículas</div></div>'
-    + '<div class="vg-stat"><div class="v">' + transf + '</div><div class="k">Transferências solicitadas</div></div>'
-    + '<div class="vg-stat disp"><div class="v">' + disp + '</div><div class="k">Vagas disponíveis</div></div>'
-    + '</div>'
-    + '<table class="vg-table"><thead><tr><th>Ano / Série</th><th>Vagas</th><th>Rematrículas</th><th>Transferências</th><th class="r">Disponíveis</th></tr></thead><tbody>'
-    + VG_SERIES.map(s => {
-        const d = s.vagas - (s.remat + s.transf);
-        const cell = d <= 0 ? '<span class="vg-lotado">0 · lotado</span>' : '<span class="vg-disp">' + d + '</span>';
-        return '<tr><td>' + s.serie + '</td><td class="num">' + s.vagas + '</td><td class="num">' + s.remat + '</td><td class="num">' + s.transf + '</td><td class="r">' + cell + '</td></tr>';
-      }).join('')
-    + '</tbody></table></div></div>';
-  const painelRT =
-      '<div class="vg-panel"><div class="vg-panel-head"><span>Rematrículas e transferências 2027 · Escola A</span></div><div class="vg-panel-body">'
-    + '<table class="vg-table"><thead><tr><th>Aluno</th><th>Tipo</th><th>Para / De</th><th>Situação</th></tr></thead><tbody>'
-    + RT_2027.map(r => '<tr><td>' + r.aluno + '</td><td><span class="vg-chip ' + (VG_TIPO_CHIP[r.tipo] || '') + '">' + r.tipo + '</span></td><td>' + r.pd + '</td><td><span class="vg-chip ' + (VG_SIT_CHIP[r.sit] || '') + '">' + r.sit + '</span></td></tr>').join('')
+const TRANSF_ALUNOS = [
+  { aluno:'João Pedro Alves',        pd:'Para E.M. Cidade Alta',    sit:'Pré-transferido' },
+  { aluno:'Helena Rocha Lima',       pd:'Para CMEI Estrela do Mar', sit:'Pré-transferido' },
+  { aluno:'Aluno Exemplo 1',         pd:'Para Escola B',            sit:'Pré-transferido' },
+  { aluno:'Aluno Exemplo 2',         pd:'Para Escola C',            sit:'Pré-transferido' },
+  { aluno:'Maria Antonella Ferreira',pd:'Recebida da Escola A',     sit:'Transferência recebida' },
+];
+const VG_SIT_CHIP = { 'Pré-transferido':'chip-pretransf', 'Rematriculado':'chip-rematriculado', 'Transferência recebida':'chip-recebida' };
+const IC_BUSCA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
+let vgTab = 'vagas';
+function abrirVagas(){ vgTab = 'vagas'; vgRenderAll(); document.getElementById('vgOverlay').classList.add('open'); document.addEventListener('keydown', escVagas); }
+function vgSetTab(t){ vgTab = t; vgRenderAll(); }
+function vgRenderAll(){
+  const abas = [['vagas','Vagas',''], ['remat','Rematrículas',REMAT_ALUNOS.length], ['transf','Transferências',TRANSF_ALUNOS.length]];
+  const bar = '<div class="vg-tabbar">' + abas.map(([id,lbl,n]) =>
+    '<button class="vg-tab ' + (vgTab===id?'active':'') + '" onclick="vgSetTab(\'' + id + '\')">' + lbl + (n!=='' ? ' <span class="vg-tabn">' + n + '</span>' : '') + '</button>'
+  ).join('') + '</div>';
+  document.getElementById('vgTabbarHost').innerHTML = bar;
+  let html;
+  if (vgTab === 'vagas') {
+    let vagas=0, remat=0, transf=0;
+    VG_SERIES.forEach(s => { vagas += s.vagas; remat += s.remat; transf += s.transf; });
+    const disp = vagas - (remat + transf);
+    html = '<div class="vg-stats">'
+      + '<div class="vg-stat"><div class="v">' + vagas + '</div><div class="k">Vagas (igual a 2026)</div></div>'
+      + '<div class="vg-stat"><div class="v">' + remat + '</div><div class="k">Rematrículas</div></div>'
+      + '<div class="vg-stat"><div class="v">' + transf + '</div><div class="k">Transferências solicitadas</div></div>'
+      + '<div class="vg-stat disp"><div class="v">' + disp + '</div><div class="k">Vagas disponíveis</div></div>'
+      + '</div>'
+      + '<table class="vg-table"><thead><tr><th>Ano / Série</th><th>Vagas</th><th>Rematrículas</th><th>Transferências</th><th class="r">Disponíveis</th></tr></thead><tbody>'
+      + VG_SERIES.map(s => { const d = s.vagas - (s.remat + s.transf); const cell = d <= 0 ? '<span class="vg-lotado">0 · lotado</span>' : '<span class="vg-disp">' + d + '</span>'; return '<tr><td>' + s.serie + '</td><td class="num">' + s.vagas + '</td><td class="num">' + s.remat + '</td><td class="num">' + s.transf + '</td><td class="r">' + cell + '</td></tr>'; }).join('')
+      + '</tbody></table>';
+  } else {
+    const ph = vgTab === 'remat' ? 'Buscar aluno rematriculado...' : 'Buscar aluno transferido...';
+    html = '<div class="vg-search">' + IC_BUSCA + '<input type="text" placeholder="' + ph + '" oninput="vgBuscar(this.value)"></div>'
+      + '<div id="vgList">' + vgListHTML('') + '</div>';
+  }
+  document.getElementById('vgBody').innerHTML = html;
+}
+function vgBuscar(q){ document.getElementById('vgList').innerHTML = vgListHTML(q); }
+function vgListHTML(q){
+  q = (q || '').trim().toLowerCase();
+  if (vgTab === 'remat') {
+    const rows = REMAT_ALUNOS.filter(r => r.aluno.toLowerCase().includes(q));
+    if (!rows.length) return '<div class="vg-empty">Nenhum aluno encontrado.</div>';
+    return '<table class="vg-table"><thead><tr><th>Aluno</th><th>Série atual</th><th>Nova série · 2027</th><th>Situação</th></tr></thead><tbody>'
+      + rows.map(r => '<tr><td>' + r.aluno + '</td><td>' + r.atual + '</td><td>' + r.nova + '</td><td><span class="vg-chip chip-rematriculado">Rematriculado</span></td></tr>').join('')
+      + '</tbody></table>';
+  }
+  const rows = TRANSF_ALUNOS.filter(r => r.aluno.toLowerCase().includes(q));
+  if (!rows.length) return '<div class="vg-empty">Nenhum aluno encontrado.</div>';
+  return '<table class="vg-table"><thead><tr><th>Aluno</th><th>Para / De</th><th>Situação</th></tr></thead><tbody>'
+    + rows.map(r => '<tr><td>' + r.aluno + '</td><td>' + r.pd + '</td><td><span class="vg-chip ' + (VG_SIT_CHIP[r.sit] || '') + '">' + r.sit + '</span></td></tr>').join('')
     + '</tbody></table>'
-    + '<div class="vg-note">Na <b>Escola B</b>, a mesma linha aparece como <b>Transferência recebida da Escola A</b>, com a série escolhida para 2027.</div>'
-    + '</div></div>';
-  document.getElementById('vgBody').innerHTML = painelVagas + painelRT;
-  document.getElementById('vgOverlay').classList.add('open');
-  document.addEventListener('keydown', escVagas);
+    + '<div class="vg-note">Na <b>Escola B</b>, uma transferência de saída aparece como <b>Transferência recebida da Escola A</b>, com a série escolhida para 2027.</div>';
 }
 function fecharVagas(){ document.getElementById('vgOverlay').classList.remove('open'); document.removeEventListener('keydown', escVagas); }
 function escVagas(e){ if (e.key === 'Escape') fecharVagas(); }
