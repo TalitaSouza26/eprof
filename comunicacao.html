@@ -297,7 +297,7 @@ function render(){
   }
   document.getElementById('list').innerHTML = lista.map((m,i) => {
     const status = m.tag
-      ? `<span class="tag-st ${m.tag}">${m.tagtxt}</span>`
+      ? ''
       : `<span class="mitem-status ${m.unread?'unreadlbl':''}">${m.status || ''}</span>`;
     const clip = `<span class="mitem-clip">${svg(IC.clip,14)} ${m.anexos||0}</span>`;
     return `<div class="mitem ${m.unread?'unread':''}" style="cursor:pointer" onclick="abrirMsg('${aba}',${i})">
