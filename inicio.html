@@ -814,11 +814,16 @@
             </div>
 
             <div class="tr-panel" style="max-width:none">
-              <div class="tr-dest-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg> Série em <span class="tr-ano2"></span></div>
-              <div class="tr-field">
-                <select class="rm-select" id="trSerie" onchange="document.getElementById('trErr').textContent=''">
-                  <option value="" disabled selected>Selecionar série...</option>
-                </select>
+              <div class="tr-dest-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg> Para qual série o aluno vai em <span class="tr-ano2"></span>?</div>
+              <div class="rm-dest-flow">
+                <div class="rm-dest-from"><span class="k">Série atual</span><span class="v" id="trAtual"></span></div>
+                <svg class="rm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="rm-dest-to">
+                  <span class="k">Série em <span class="tr-ano2"></span></span>
+                  <select class="rm-select" id="trSerie" onchange="document.getElementById('trErr').textContent=''">
+                    <option value="" disabled selected>Selecionar série...</option>
+                  </select>
+                </div>
               </div>
               <div class="tr-aviso">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -1470,10 +1475,16 @@ function abrirTransferencia(){
     + '<div class="rm-resp-parent">' + IC_GRUPO + '<span>' + r.parentesco + '</span></div></div></div>'
   ).join('');
   document.querySelectorAll('#wzTransf .tr-ano2').forEach(s => s.textContent = anoSel);
-  document.getElementById('trSerie').innerHTML = '<option value="" disabled selected>Selecionar série...</option>' +
-    TURMAS_ESCOLA.map(t => '<option value="' + t + '">' + t + '</option>').join('');
+  document.getElementById('trAtual').textContent = a.serie;
+  const prox = proximaSerie(a.serie);
+  document.getElementById('trSerie').innerHTML = '<option value="" disabled>Selecionar série...</option>' +
+    TURMAS_ESCOLA.map(t => '<option value="' + t + '"' + (t === prox ? ' selected' : '') + '>' + t + '</option>').join('');
   document.getElementById('trErr').textContent = '';
   mostrarEtapa('transf');
+}
+function proximaSerie(atual){
+  const i = TURMAS_ESCOLA.indexOf(atual);
+  return (i >= 0 && i < TURMAS_ESCOLA.length - 1) ? TURMAS_ESCOLA[i + 1] : atual;
 }
 function solicitarTransferencia(){
   const serie = document.getElementById('trSerie').value;
