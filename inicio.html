@@ -1574,14 +1574,15 @@ function renderTipos(jaRemat, soTransf){
   const msg = document.getElementById('wzMsgTipo');
   // aluno já matriculado: sem o card Matrícula; Rematrícula e Transferência disponíveis.
   // se jaRemat (já tem rematrícula p/ o ano): ambas bloqueadas — precisa apagar a rematrícula antes.
-  // se soTransf: apenas o card Transferência é exibido.
+  // se soTransf: Transferência ativa e Rematrícula exibida porém inativa.
   let tipos = TIPOS_MAT.filter(t => t.id !== 'matricula');
-  if (soTransf) tipos = tipos.filter(t => t.id === 'transferencia');
   box.innerHTML = tipos.map(t => {
-    const bloq = jaRemat;
+    let bloq = jaRemat;
+    if (soTransf && t.id === 'rematricula') bloq = true;
     let desc = t.desc;
     if (jaRemat && t.id === 'rematricula') desc = 'Aluno já rematriculado';
     if (jaRemat && t.id === 'transferencia') desc = 'Bloqueada — já rematriculado';
+    if (soTransf && t.id === 'rematricula') desc = 'Indisponível';
     return '<div class="wz-tipo ' + (bloq ? 'lock' : '') + '" '
       + (bloq ? '' : 'onclick="selecionarTipo(\'' + t.id + '\',this)"') + '>'
       + '<div class="wz-tipo-ic">' + t.ic + '</div>'
