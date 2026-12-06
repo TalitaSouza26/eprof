@@ -1435,12 +1435,13 @@ const REMAT_ALUNOS = [];
 const TRANSF_ALUNOS = [];
 VG_SERIES.forEach(s => {
   for (let k = 0; k < s.remat; k++) REMAT_ALUNOS.push({ aluno: vgNome(REMAT_ALUNOS.length), atual: s.serie, nova: vgProx(s.serie) });
-  for (let k = 0; k < s.transf; k++) TRANSF_ALUNOS.push({ aluno: vgNome(500 + TRANSF_ALUNOS.length), pd: 'Para ' + VG_ESCOLAS[TRANSF_ALUNOS.length % VG_ESCOLAS.length], sit: 'Pré-transferido' });
+  for (let k = 0; k < s.transf; k++) TRANSF_ALUNOS.push({ aluno: vgNome(500 + TRANSF_ALUNOS.length), pd: 'Para ' + VG_ESCOLAS[TRANSF_ALUNOS.length % VG_ESCOLAS.length], serie: vgProx(s.serie), sit: 'Pré-transferido' });
 });
-['Da E.M. Cidade Alta','Da CMEI Estrela do Mar','Da E.M. Trancoso','Da E.M. Baianão'].forEach((o, i) => {
-  TRANSF_ALUNOS.push({ aluno: vgNome(900 + i), pd: o, sit: 'Transferência recebida' });
+['E.M. Cidade Alta','CMEI Estrela do Mar','E.M. Trancoso','E.M. Baianão'].forEach((o, i) => {
+  const base = VG_ORDEM[(i * 2 + 3) % VG_ORDEM.length];
+  TRANSF_ALUNOS.push({ aluno: vgNome(900 + i), pd: 'Da ' + o, serie: vgProx(base), sit: 'Transferência recebida da ' + o });
 });
-const VG_SIT_CHIP = { 'Pré-transferido':'chip-pretransf', 'Rematriculado':'chip-rematriculado', 'Transferência recebida':'chip-recebida' };
+const VG_SIT_CHIP = { 'Pré-transferido':'chip-pretransf', 'Rematriculado':'chip-rematriculado' };
 const IC_BUSCA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
 let vgTab = 'vagas';
 function abrirVagas(){ vgTab = 'vagas'; vgRenderAll(); document.getElementById('vgOverlay').classList.add('open'); document.addEventListener('keydown', escVagas); }
@@ -1486,10 +1487,10 @@ function vgListHTML(q){
   }
   const rows = TRANSF_ALUNOS.filter(r => r.aluno.toLowerCase().includes(q));
   if (!rows.length) return '<div class="vg-empty">Nenhum aluno encontrado.</div>';
-  return '<table class="vg-table"><thead><tr><th>Aluno</th><th>Para / De</th><th>Situação</th></tr></thead><tbody>'
-    + rows.map(r => '<tr><td>' + r.aluno + '</td><td>' + r.pd + '</td><td><span class="vg-chip ' + (VG_SIT_CHIP[r.sit] || '') + '">' + r.sit + '</span></td></tr>').join('')
+  return '<table class="vg-table"><thead><tr><th>Aluno</th><th>Para / De</th><th>Série · 2027</th><th>Situação</th></tr></thead><tbody>'
+    + rows.map(r => { const rec = r.sit.indexOf('recebida') !== -1; const cls = rec ? 'chip-recebida' : (VG_SIT_CHIP[r.sit] || ''); return '<tr><td>' + r.aluno + '</td><td>' + r.pd + '</td><td>' + (r.serie || '—') + '</td><td><span class="vg-chip ' + cls + '">' + r.sit + '</span></td></tr>'; }).join('')
     + '</tbody></table>'
-    + '<div class="vg-note">Na <b>Escola B</b>, uma transferência de saída aparece como <b>Transferência recebida da Escola A</b>, com a série escolhida para 2027.</div>';
+    + '<div class="vg-note">Quando a escola <b>recebe</b> um aluno pré-transferido, a linha aparece como <b>Transferência recebida da escola de origem</b>, com a série escolhida para 2027.</div>';
 }
 function fecharVagas(){ document.getElementById('vgOverlay').classList.remove('open'); document.removeEventListener('keydown', escVagas); }
 function escVagas(e){ if (e.key === 'Escape') fecharVagas(); }
