@@ -97,41 +97,43 @@
     .mat-nome { font-size: 14px; font-weight: 700; color: #12223A; line-height: 1.2; }
     .mat-sub { font-size: 12px; color: #9AA1AB; margin-top: 2px; }
     .mat-tag { color: #ED6939; font-weight: 700; margin-left: 10px; }
-    /* ===== Modal Vagas 2027 ===== */
-    .vg-overlay { position: fixed; inset: 0; background: rgba(15,23,32,.5); display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
+    /* ===== Modal Vagas 2027 (bottom sheet, largura total) ===== */
+    .vg-overlay { position: fixed; inset: 0; background: rgba(15,23,32,.5); display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; }
     .vg-overlay.open { opacity: 1; pointer-events: auto; }
-    .vg-modal { background: #fff; border-radius: 18px; width: min(900px,96vw); max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(15,23,32,.28); overflow: hidden; }
-    .vg-head { display: flex; align-items: flex-start; justify-content: space-between; padding: 22px 26px; border-bottom: 1px solid #EDEFF3; }
-    .vg-title { font-size: 20px; font-weight: 800; color: #12223A; }
-    .vg-sub { font-size: 12.5px; color: #8A94A6; margin-top: 3px; }
+    .vg-sheet { width: 100%; max-width: 100%; max-height: 92vh; background: #F4F6FA; border-radius: 22px 22px 0 0; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .32s cubic-bezier(.22,1,.36,1); box-shadow: 0 -16px 50px rgba(15,23,32,.25); }
+    .vg-overlay.open .vg-sheet { transform: none; }
+    .vg-sheet-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 30px; border-bottom: 1px solid #E4E8EE; background: #fff; border-radius: 22px 22px 0 0; }
+    .vg-sheet-ttl { font-size: 17px; font-weight: 800; color: #12223A; }
     .vg-close { border: 1px solid #E4E8EE; background: #fff; border-radius: 8px; width: 34px; height: 34px; cursor: pointer; color: #8A94A6; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .vg-close:hover { border-color: #12509A; color: #12509A; }
     .vg-close svg { width: 17px; height: 17px; }
-    .vg-body { padding: 22px 26px; overflow-y: auto; }
-    .vg-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 24px; }
-    .vg-stat { border: 1px solid #EDEFF3; border-radius: 14px; padding: 14px 16px; background: #FBFCFD; }
-    .vg-stat .k { font-size: 11px; color: #8A94A6; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
-    .vg-stat .v { font-size: 26px; font-weight: 800; margin-top: 4px; }
-    .vg-stat.vagas .v { color: #12509A; }
-    .vg-stat.remat .v { color: #12223A; }
-    .vg-stat.transf .v { color: #ED6939; }
-    .vg-stat.saldo .v { color: #2E8B00; }
-    .vg-sectitle { font-size: 13px; font-weight: 800; color: #12223A; margin: 6px 0 12px; display: flex; align-items: center; gap: 8px; }
-    .vg-sectitle svg { width: 16px; height: 16px; color: #ED6939; }
-    .vg-table { width: 100%; border-collapse: collapse; margin-bottom: 26px; }
-    .vg-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #8A94A6; font-weight: 700; padding: 8px 10px; border-bottom: 1px solid #EDEFF3; }
-    .vg-table td { font-size: 13.5px; color: #1D2A3D; padding: 10px; border-bottom: 1px solid #F2F4F7; }
-    .vg-table td.num { font-weight: 700; }
-    .vg-table .saldo-ok { color: #2E8B00; font-weight: 700; }
-    .vg-table .saldo-0 { color: #C0392B; font-weight: 700; }
-    .vg-tipo { font-weight: 700; }
-    .vg-chip { border-radius: 20px; font-weight: 700; font-size: 11px; padding: 4px 11px; white-space: nowrap; }
+    .vg-body { padding: 24px 30px 34px; overflow-y: auto; }
+    .vg-panel { background: #fff; border: 1px solid #E4E8EE; border-radius: 16px; overflow: hidden; margin-bottom: 24px; }
+    .vg-panel:last-child { margin-bottom: 0; }
+    .vg-panel-head { background: var(--azul); color: #fff; padding: 15px 22px; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
+    .vg-panel-body { padding: 20px 22px; }
+    .vg-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
+    .vg-stat { border: 1px solid #EDEFF3; border-radius: 14px; padding: 16px 18px; background: #F7F9FC; }
+    .vg-stat .v { font-size: 30px; font-weight: 800; color: #12223A; line-height: 1; }
+    .vg-stat .k { font-size: 12px; color: #8A94A6; margin-top: 7px; font-weight: 600; }
+    .vg-stat.disp { background: #FFF3EC; border-color: #F6DECE; }
+    .vg-stat.disp .v { color: #ED6939; }
+    .vg-table { width: 100%; border-collapse: collapse; }
+    .vg-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #8A94A6; font-weight: 700; padding: 10px; border-bottom: 1px solid #EDEFF3; }
+    .vg-table td { font-size: 14px; color: #1D2A3D; padding: 13px 10px; border-bottom: 1px solid #F2F4F7; }
+    .vg-table tr:last-child td { border-bottom: none; }
+    .vg-table td.num { font-weight: 600; }
+    .vg-table th.r, .vg-table td.r { text-align: right; }
+    .vg-disp { color: #12509A; font-weight: 800; }
+    .vg-lotado { background: #ED6939; color: #fff; border-radius: 20px; font-weight: 700; font-size: 11px; padding: 4px 11px; white-space: nowrap; }
+    .vg-chip { border-radius: 20px; font-weight: 700; font-size: 11.5px; padding: 4px 12px; white-space: nowrap; }
+    .chip-transf { background: #FDEEE8; color: #D4531F; }
+    .chip-remat { background: #EAF1FA; color: #12509A; }
     .chip-pretransf { background: #FCEFD8; color: #B5790F; }
+    .chip-rematriculado { background: #EAF1FA; color: #12509A; }
     .chip-recebida { background: #D8F3CC; color: #2E8B00; }
-    .chip-confirmada { background: #EAF1FA; color: #12509A; }
-    .vg-foot { padding: 14px 26px; border-top: 1px solid #EDEFF3; display: flex; justify-content: flex-end; }
-    .vg-closebtn { border: 1px solid #E4E8EE; background: #fff; border-radius: 10px; padding: 11px 24px; font-weight: 600; color: #616161; cursor: pointer; font-family: inherit; }
-    .vg-closebtn:hover { border-color: #12509A; color: #12509A; }
+    .vg-note { font-size: 13px; color: #5B7CA0; margin-top: 16px; line-height: 1.5; }
+    .vg-note b { color: #12223A; }
     @media (max-width: 680px) { .vg-stats { grid-template-columns: repeat(2,1fr); } }
     .cell-txt { font-size: 13.5px; color: #33404F; }
     .cell-turma { font-size: 13.5px; font-weight: 600; color: #33404F; }
@@ -1103,16 +1105,12 @@
 </div>
 
 <div class="vg-overlay" id="vgOverlay" onclick="if(event.target===this)fecharVagas()">
-  <div class="vg-modal" role="dialog" aria-modal="true">
-    <div class="vg-head">
-      <div>
-        <div class="vg-title">Vagas e matrículas 2027</div>
-        <div class="vg-sub">As vagas de 2027 são as mesmas de 2026 · ESCOLA EPROF EDUCATION</div>
-      </div>
+  <div class="vg-sheet" role="dialog" aria-modal="true">
+    <div class="vg-sheet-top">
+      <div class="vg-sheet-ttl">Vagas e transferências · 2027</div>
       <button class="vg-close" onclick="fecharVagas()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div class="vg-body" id="vgBody"></div>
-    <div class="vg-foot"><button class="vg-closebtn" onclick="fecharVagas()">Fechar</button></div>
   </div>
 </div>
 
@@ -1408,52 +1406,44 @@ function fecharMatricula(){ document.getElementById('matWizard').classList.add('
 
 /* ===== Modal Vagas 2027 ===== */
 const VG_SERIES = [
-  { serie:'CN I',   vagas:45, remat:10, transf:1 },
-  { serie:'CN II',  vagas:45, remat:14, transf:0 },
-  { serie:'CN III', vagas:45, remat:9,  transf:2 },
-  { serie:'PN I',   vagas:50, remat:16, transf:1 },
-  { serie:'PN II',  vagas:50, remat:20, transf:1 },
-  { serie:'1º ano', vagas:50, remat:22, transf:0 },
-  { serie:'2º ano', vagas:50, remat:19, transf:1 },
-  { serie:'3º ano', vagas:50, remat:21, transf:0 },
-  { serie:'4º ano', vagas:50, remat:18, transf:1 },
-  { serie:'5º ano', vagas:55, remat:17, transf:0 },
+  { serie:'1º ano', vagas:60, remat:45, transf:8 },
+  { serie:'2º ano', vagas:60, remat:52, transf:8 },
+  { serie:'3º ano', vagas:60, remat:45, transf:5 },
 ];
 const RT_2027 = [
-  { aluno:'Bernardo Teles Rocha', tipo:'Rematrícula',   pd:'2º ano → 3º ano',             sit:'Confirmada' },
-  { aluno:'Caio Lopes Ferreira',  tipo:'Rematrícula',   pd:'3º ano → 4º ano',             sit:'Confirmada' },
-  { aluno:'João Pedro Alves',     tipo:'Transferência', pd:'Para E.M. Cidade Alta',       sit:'Pré-transferido' },
-  { aluno:'Helena Rocha Lima',    tipo:'Transferência', pd:'Para CMEI Estrela do Mar',    sit:'Pré-transferido' },
+  { aluno:'Aluno Exemplo 1', tipo:'Transferência', pd:'Para Escola B', sit:'Pré-transferido' },
+  { aluno:'Aluno Exemplo 2', tipo:'Transferência', pd:'Para Escola C', sit:'Pré-transferido' },
+  { aluno:'Aluno Exemplo 3', tipo:'Rematrícula',   pd:'—',            sit:'Rematriculado' },
 ];
-const VG_CHIP = { 'Pré-transferido':'chip-pretransf', 'Transferência recebida':'chip-recebida', 'Confirmada':'chip-confirmada' };
-const IC_SEAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V5a2 2 0 012-2h14a2 2 0 012 2v4"/><path d="M3 11a2 2 0 012 2v2h14v-2a2 2 0 012-2 2 2 0 00-2-2h-3a2 2 0 00-2 2H10a2 2 0 00-2-2H5a2 2 0 00-2 2z"/><path d="M5 18v2M19 18v2"/></svg>';
-const IC_LISTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
+const VG_TIPO_CHIP = { 'Transferência':'chip-transf', 'Rematrícula':'chip-remat' };
+const VG_SIT_CHIP  = { 'Pré-transferido':'chip-pretransf', 'Rematriculado':'chip-rematriculado', 'Transferência recebida':'chip-recebida' };
 function abrirVagas(){
-  let dyn = [];
-  try {
-    const arr = JSON.parse(localStorage.getItem('eprof_transf_notifs') || '[]');
-    dyn = arr.filter(n => n.aluno).map(n => ({ aluno:n.aluno, tipo:'Transferência', pd:'De outra escola (recebida)', sit:'Transferência recebida' }));
-  } catch(e){}
-  const lista = dyn.concat(RT_2027);
   let vagas = 0, remat = 0, transf = 0;
   VG_SERIES.forEach(s => { vagas += s.vagas; remat += s.remat; transf += s.transf; });
-  transf += dyn.length;
-  const saldo = vagas - (remat + transf);
-  document.getElementById('vgBody').innerHTML =
-      '<div class="vg-stats">'
-    + '<div class="vg-stat vagas"><div class="k">Vagas 2027</div><div class="v">' + vagas + '</div></div>'
-    + '<div class="vg-stat remat"><div class="k">Rematrículas</div><div class="v">' + remat + '</div></div>'
-    + '<div class="vg-stat transf"><div class="k">Transferências</div><div class="v">' + transf + '</div></div>'
-    + '<div class="vg-stat saldo"><div class="k">Saldo disponível</div><div class="v">' + saldo + '</div></div>'
+  const disp = vagas - (remat + transf);
+  const painelVagas =
+      '<div class="vg-panel"><div class="vg-panel-head"><span>Vagas 2027 · Escola B</span></div><div class="vg-panel-body">'
+    + '<div class="vg-stats">'
+    + '<div class="vg-stat"><div class="v">' + vagas + '</div><div class="k">Vagas (igual a 2026)</div></div>'
+    + '<div class="vg-stat"><div class="v">' + remat + '</div><div class="k">Rematrículas</div></div>'
+    + '<div class="vg-stat"><div class="v">' + transf + '</div><div class="k">Transferências solicitadas</div></div>'
+    + '<div class="vg-stat disp"><div class="v">' + disp + '</div><div class="k">Vagas disponíveis</div></div>'
     + '</div>'
-    + '<div class="vg-sectitle">' + IC_SEAT + ' Vagas por série</div>'
-    + '<table class="vg-table"><thead><tr><th>Série</th><th>Vagas</th><th>Rematrículas</th><th>Transferências</th><th>Saldo</th></tr></thead><tbody>'
-    + VG_SERIES.map(s => { const sal = s.vagas - (s.remat + s.transf); return '<tr><td>' + s.serie + '</td><td class="num">' + s.vagas + '</td><td class="num">' + s.remat + '</td><td class="num">' + s.transf + '</td><td class="' + (sal > 0 ? 'saldo-ok' : 'saldo-0') + '">' + sal + '</td></tr>'; }).join('')
-    + '</tbody></table>'
-    + '<div class="vg-sectitle">' + IC_LISTA + ' Rematrículas e transferências 2027</div>'
+    + '<table class="vg-table"><thead><tr><th>Ano / Série</th><th>Vagas</th><th>Rematrículas</th><th>Transferências</th><th class="r">Disponíveis</th></tr></thead><tbody>'
+    + VG_SERIES.map(s => {
+        const d = s.vagas - (s.remat + s.transf);
+        const cell = d <= 0 ? '<span class="vg-lotado">0 · lotado</span>' : '<span class="vg-disp">' + d + '</span>';
+        return '<tr><td>' + s.serie + '</td><td class="num">' + s.vagas + '</td><td class="num">' + s.remat + '</td><td class="num">' + s.transf + '</td><td class="r">' + cell + '</td></tr>';
+      }).join('')
+    + '</tbody></table></div></div>';
+  const painelRT =
+      '<div class="vg-panel"><div class="vg-panel-head"><span>Rematrículas e transferências 2027 · Escola A</span></div><div class="vg-panel-body">'
     + '<table class="vg-table"><thead><tr><th>Aluno</th><th>Tipo</th><th>Para / De</th><th>Situação</th></tr></thead><tbody>'
-    + lista.map(r => '<tr><td>' + r.aluno + '</td><td class="vg-tipo">' + r.tipo + '</td><td>' + r.pd + '</td><td><span class="vg-chip ' + (VG_CHIP[r.sit] || '') + '">' + r.sit + '</span></td></tr>').join('')
-    + '</tbody></table>';
+    + RT_2027.map(r => '<tr><td>' + r.aluno + '</td><td><span class="vg-chip ' + (VG_TIPO_CHIP[r.tipo] || '') + '">' + r.tipo + '</span></td><td>' + r.pd + '</td><td><span class="vg-chip ' + (VG_SIT_CHIP[r.sit] || '') + '">' + r.sit + '</span></td></tr>').join('')
+    + '</tbody></table>'
+    + '<div class="vg-note">Na <b>Escola B</b>, a mesma linha aparece como <b>Transferência recebida da Escola A</b>, com a série escolhida para 2027.</div>'
+    + '</div></div>';
+  document.getElementById('vgBody').innerHTML = painelVagas + painelRT;
   document.getElementById('vgOverlay').classList.add('open');
   document.addEventListener('keydown', escVagas);
 }
