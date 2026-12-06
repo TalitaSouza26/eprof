@@ -882,6 +882,14 @@
                   </select>
                 </div>
               </div>
+              <div class="rm-dest-flow" style="margin-top:14px">
+                <div class="rm-dest-from"><span class="k">Turno atual</span><span class="v" id="trTurnoAtual"></span></div>
+                <svg class="rm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="rm-dest-to">
+                  <span class="k">Novo turno</span>
+                  <select class="rm-select" id="trTurno"><option value="Matutino">Matutino</option><option value="Vespertino">Vespertino</option></select>
+                </div>
+              </div>
               <div class="tr-aviso">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <span>A escola de origem será <b>notificada</b> da transferência. É necessário que o responsável apresente a <b>transferência em papel</b> emitida por ela.</span>
@@ -1686,6 +1694,8 @@ function abrirTransferencia(){
   ).join('');
   document.querySelectorAll('#wzTransf .tr-ano2').forEach(s => s.textContent = anoSel);
   document.getElementById('trAtual').textContent = a.serie;
+  document.getElementById('trTurnoAtual').textContent = a.turno;
+  document.getElementById('trTurno').value = a.turno;
   const prox = proximaSerie(a.serie);
   const opcoes = [...new Set([a.serie, prox])];
   document.getElementById('trSerie').innerHTML =
