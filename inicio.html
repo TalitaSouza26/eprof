@@ -1494,8 +1494,7 @@ function vgListHTML(q){
   if (!rows.length) return '<div class="vg-empty">Nenhum aluno encontrado.</div>';
   return '<table class="vg-table"><thead><tr><th>Aluno</th><th>Série · 2027</th><th>Situação</th></tr></thead><tbody>'
     + rows.map(r => { const cls = r.sit.indexOf('recebida') !== -1 ? 'chip-recebida' : 'chip-pretransf'; return '<tr><td>' + r.aluno + '</td><td>' + (r.serie || '—') + '</td><td><span class="vg-chip ' + cls + '">' + r.sit + '</span></td></tr>'; }).join('')
-    + '</tbody></table>'
-    + '<div class="vg-note">A situação mostra <b>Transferência solicitada a [escola]</b> quando esta escola envia o aluno, e <b>Transferência recebida da [escola]</b> quando o recebe, com a série escolhida para 2027.</div>';
+    + '</tbody></table>';
 }
 function fecharVagas(){ document.getElementById('vgOverlay').classList.remove('open'); document.removeEventListener('keydown', escVagas); }
 function escVagas(e){ if (e.key === 'Escape') fecharVagas(); }
