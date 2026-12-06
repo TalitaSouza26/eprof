@@ -1476,8 +1476,9 @@ function abrirTransferencia(){
   document.querySelectorAll('#wzTransf .tr-ano2').forEach(s => s.textContent = anoSel);
   document.getElementById('trAtual').textContent = a.serie;
   const prox = proximaSerie(a.serie);
-  document.getElementById('trSerie').innerHTML = '<option value="" disabled>Selecionar série...</option>' +
-    TURMAS_ESCOLA.map(t => '<option value="' + t + '"' + (t === prox ? ' selected' : '') + '>' + t + '</option>').join('');
+  const opcoes = [...new Set([a.serie, prox])];
+  document.getElementById('trSerie').innerHTML =
+    opcoes.map(t => '<option value="' + t + '"' + (t === prox ? ' selected' : '') + '>' + t + '</option>').join('');
   document.getElementById('trErr').textContent = '';
   mostrarEtapa('transf');
 }
