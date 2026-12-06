@@ -893,16 +893,6 @@
           </div>
         </div>
 
-        <!-- ETAPA: transferência solicitada -->
-        <div class="wz-stage" id="wzTransfOk" style="display:none">
-          <div class="tr-ok-card">
-            <div class="rm-ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
-            <div class="wz-ola" style="font-weight:800">Transferência solicitada!</div>
-            <div class="wz-sub" id="trOkTxt" style="margin-top:12px"></div>
-            <button class="rm-confirm-btn" style="max-width:260px;margin-top:24px" onclick="fecharMatricula()">Concluir</button>
-          </div>
-        </div>
-
         <!-- ETAPA: matrícula - seleção de nível de ensino (aluno não encontrado) -->
         <div class="wz-stage" id="wzNivel" style="display:none">
           <div class="nv-head">
@@ -1011,6 +1001,18 @@
       <div class="rm-confirm-actions">
         <button class="btn-imprimir" onclick="imprimirFicha()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimir ficha</button>
         <button class="btn-confirmar" onclick="fecharSucesso()">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de sucesso da transferência -->
+  <div class="rm-confirm hidden" id="trSucesso">
+    <div class="rm-confirm-box">
+      <div class="rm-ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3 style="color:#ED6939">Transferência solicitada!</h3>
+      <p id="trOkTxt"></p>
+      <div class="rm-confirm-actions">
+        <button class="btn-confirmar" onclick="fecharTransfSucesso()">Concluir</button>
       </div>
     </div>
   </div>
@@ -1548,14 +1550,14 @@ function vgListHTML(q){
 function fecharVagas(){ document.getElementById('vgOverlay').classList.remove('open'); document.removeEventListener('keydown', escVagas); }
 function escVagas(e){ if (e.key === 'Escape') fecharVagas(); }
 
-const STAGES = { cpf:'wzCpfSec', tipo:'wzTipo', remat:'wzRemat', transf:'wzTransf', sucesso:'wzSucesso', transfok:'wzTransfOk', nivel:'wzNivel' };
+const STAGES = { cpf:'wzCpfSec', tipo:'wzTipo', remat:'wzRemat', transf:'wzTransf', sucesso:'wzSucesso', nivel:'wzNivel' };
 function mostrarEtapa(e){
   for (const k in STAGES) document.getElementById(STAGES[k]).style.display = (k === e) ? '' : 'none';
-  document.getElementById('wzHeader').style.display = (e === 'tipo' || e === 'remat' || e === 'transf' || e === 'sucesso' || e === 'transfok' || e === 'nivel') ? 'none' : '';
+  document.getElementById('wzHeader').style.display = (e === 'tipo' || e === 'remat' || e === 'transf' || e === 'sucesso' || e === 'nivel') ? 'none' : '';
   const modeEl = document.getElementById('wzMode');
   if (modeEl) {
     if (e === 'remat' || e === 'sucesso') modeEl.textContent = 'Rematrícula · ' + anoSel;
-    else if (e === 'transf' || e === 'transfok') modeEl.textContent = 'Transferência · ' + anoSel;
+    else if (e === 'transf') modeEl.textContent = 'Transferência · ' + anoSel;
     else modeEl.textContent = '';
   }
   // passo 2 "Selecionar série e turno" fica ativo só na matrícula (nível); nos demais fica opaco
@@ -1711,8 +1713,9 @@ function finalizarTransferencia(){
   document.getElementById('trOkTxt').innerHTML =
     'A transferência de <b>' + nome + '</b> (matrícula <b>' + mat + '</b>) para a série <b>' + serie + '</b> foi solicitada no ano letivo <b>' + anoSel + '</b>.'
     + '<br><br>O aluno ficará com a etiqueta <b>Pré-transferido</b> e a <b>escola de origem será notificada</b>. A transferência será efetivada automaticamente na virada para ' + anoSel + '.';
-  mostrarEtapa('transfok');
+  document.getElementById('trSucesso').classList.remove('hidden');
 }
+function fecharTransfSucesso(){ document.getElementById('trSucesso').classList.add('hidden'); fecharMatricula(); }
 function dataAgora(){
   const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   const d = new Date();
