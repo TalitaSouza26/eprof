@@ -60,6 +60,8 @@
     .qc-left { flex: 1; min-width: 0; position: relative; z-index: 1; }
     .qc-ic { width: 34px; height: 34px; border-radius: 10px; background: #FBE0D3; color: #ED6939; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
     .qc-ic svg { width: 19px; height: 19px; }
+    .qc-ic.photo { background: transparent; }
+    .qc-ic.photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .qc-title { font-size: 16px; font-weight: 800; color: #1A1A1A; line-height: 1.15; margin-bottom: 5px; }
     .qc-desc { font-size: 12px; color: #565F6B; line-height: 1.4; }
     .qc-ill { flex-shrink: 0; width: 86px; }
@@ -683,7 +685,7 @@
 
       <div class="qcard" onclick="location.href='vagas-2027.html'">
         <div class="qc-left">
-          <div class="qc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V5a2 2 0 012-2h14a2 2 0 012 2v4"/><path d="M3 11a2 2 0 012 2v2h14v-2a2 2 0 012-2 2 2 0 00-2-2h-3a2 2 0 00-2 2H10a2 2 0 00-2-2H5a2 2 0 00-2 2z"/><path d="M5 18v2M19 18v2"/></svg></div>
+          <div class="qc-ic photo"><img src="qc-ic-vagas.png" alt=""></div>
           <div class="qc-title">Vagas 2027</div>
           <div class="qc-desc">Veja vagas, saldo e as rematrículas e transferências de 2027</div>
         </div>
