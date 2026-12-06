@@ -96,6 +96,7 @@
     .mat-av { width: 36px; height: 36px; border-radius: 50%; background: #EEF1F6; color: #5B6472; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0; }
     .mat-nome { font-size: 14px; font-weight: 700; color: #12223A; line-height: 1.2; }
     .mat-sub { font-size: 12px; color: #9AA1AB; margin-top: 2px; }
+    .mat-tag { color: #ED6939; font-weight: 700; margin-left: 10px; }
     .cell-txt { font-size: 13.5px; color: #33404F; }
     .cell-turma { font-size: 13.5px; font-weight: 600; color: #33404F; }
     .cell-turma.sem { color: #B4BAC4; font-weight: 500; }
@@ -107,7 +108,6 @@
     .badge.completa   { background: #DAF3CE; color: #2E8B00; }
     .badge.ativo      { background: #DEF4D2; color: #2E8B00; }
     .badge.inativo    { background: #EEF0F4; color: #8A94A6; }
-    .badge.pretransf  { background: #FCEFD8; color: #B5790F; }
     .ver-btn { display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid #E4E8EE; background: #fff; border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; color: #33404F; cursor: pointer; font-family: inherit; white-space: nowrap; }
     .ver-btn:hover { border-color: #ED6939; color: #ED6939; }
     .ver-btn svg { width: 13px; height: 13px; }
@@ -1061,9 +1061,9 @@
 
 <script>
 const MATRICULAS = [
-  { nome:'Matheus Valério Souto Monteiro', mat:'65181799', nivel:'Fundamental II', cls:'fund2',     serie:'8° ano', turno:'Matutino',   doc:'Incompleta', docCls:'incompleta', status:'Pré-transferido', turma:'Sem turma',     sem:true  },
-  { nome:'Maria Antonella Ferreira',       mat:'23276473', nivel:'Ed. Infantil',   cls:'infantil',  serie:'CN II',  turno:'Matutino',   doc:'Incompleta', docCls:'incompleta', status:'Pré-transferido', turma:'Sem turma',     sem:true  },
-  { nome:'Alice Soares',                   mat:'55971701', nivel:'Ed. Infantil',   cls:'infantil',  serie:'CN II',  turno:'Matutino',   doc:'Incompleta', docCls:'incompleta', status:'Pré-transferido', turma:'CNII'                     },
+  { nome:'Matheus Valério Souto Monteiro', mat:'65181799', nivel:'Fundamental II', cls:'fund2',     serie:'8° ano', turno:'Matutino',   doc:'Incompleta', docCls:'incompleta', status:'Ativo', turma:'Sem turma',     sem:true, tag:'Pré-transferido' },
+  { nome:'Maria Antonella Ferreira',       mat:'23276473', nivel:'Ed. Infantil',   cls:'infantil',  serie:'CN II',  turno:'Matutino',   doc:'Incompleta', docCls:'incompleta', status:'Ativo', turma:'Sem turma',     sem:true, tag:'Pré-transferido' },
+  { nome:'Alice Soares',                   mat:'55971701', nivel:'Ed. Infantil',   cls:'infantil',  serie:'CN II',  turno:'Matutino',   doc:'Incompleta', docCls:'incompleta', status:'Ativo', turma:'CNII', tag:'Pré-transferido' },
   { nome:'Letícia Marques',                mat:'26259488', nivel:'Ed. Infantil',   cls:'infantil',  serie:'PN II',  turno:'Vespertino', doc:'Incompleta', docCls:'incompleta', status:'Ativo', turma:'PN II'                    },
   { nome:'Joana Mendes',                   mat:'24551566', nivel:'Ed. Infantil',   cls:'infantil',  serie:'PN II',  turno:'Vespertino', doc:'Incompleta', docCls:'incompleta', status:'Ativo', turma:'PN II'                    },
   { nome:'Alef do Anjos',                  mat:'35231098', nivel:'Ed. Infantil',   cls:'infantil',  serie:'PN II',  turno:'Integral',   doc:'Incompleta', docCls:'incompleta', status:'Ativo', turma:'Turminha PNII'            },
@@ -1073,13 +1073,13 @@ const MATRICULAS = [
   { nome:'Caio Lopes Ferreira',            mat:'21112334', nivel:'Fundamental I',  cls:'fund1',     serie:'3° ano', turno:'Matutino',   doc:'Incompleta', docCls:'incompleta', status:'Ativo', turma:'3º ano A'                 },
 ];
 
-const ST_CLS = { 'Ativo':'ativo', 'Inativo':'inativo', 'Pré-transferido':'pretransf' };
+const ST_CLS = { 'Ativo':'ativo', 'Inativo':'inativo' };
 function inicial(nome){ return (nome.trim()[0] || '?').toUpperCase(); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 function rowHTML(a){
   return '<div class="mat-rowitem"><div class="mat-grid">'
-    + '<div class="mat-aluno"><div class="mat-av">' + inicial(a.nome) + '</div><div><div class="mat-nome">' + esc(a.nome) + '</div><div class="mat-sub">Matrícula ' + a.mat + '</div></div></div>'
+    + '<div class="mat-aluno"><div class="mat-av">' + inicial(a.nome) + '</div><div><div class="mat-nome">' + esc(a.nome) + '</div><div class="mat-sub">Matrícula ' + a.mat + (a.tag ? '<span class="mat-tag">' + a.tag + '</span>' : '') + '</div></div></div>'
     + '<div><span class="badge ' + a.cls + '">' + a.nivel + '</span></div>'
     + '<div class="cell-txt">' + a.serie + '</div>'
     + '<div class="cell-txt">' + a.turno + '</div>'
