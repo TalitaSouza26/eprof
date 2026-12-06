@@ -427,6 +427,9 @@
     .btn-cancelar:hover { border-color: #c8ccd3; }
     .btn-confirmar { background: #ED6939; border: none; color: #fff; }
     .btn-confirmar:hover { background: #D4531F; }
+    .rm-cfield { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+    .rm-cfield .lbl { width: 56px; flex: none; text-align: left; color: #8A94A6; font-size: 14px; font-weight: 600; }
+    .rm-cfield .val { flex: 1; background: #fff; border: 1.5px solid #F2DDD0; border-radius: 10px; padding: 11px 16px; color: #ED6939; font-weight: 800; font-size: 14px; text-align: center; }
     .btn-imprimir { background: #fff; border: 1.5px solid #F6D3C2; color: #ED6939; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
     .btn-imprimir:hover { border-color: #ED6939; background: #FFF4EF; }
     .btn-imprimir svg { width: 16px; height: 16px; }
@@ -981,6 +984,20 @@
       <div class="rm-confirm-actions">
         <button class="btn-cancelar" onclick="cancelarConfirm()">Cancelar</button>
         <button class="btn-confirmar" onclick="finalizarRematricula()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmação de transferência -->
+  <div class="rm-confirm hidden" id="trConfirm" onclick="if(event.target===this)cancelarTransfConfirm()">
+    <div class="rm-confirm-box">
+      <div class="rm-confirm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+      <h3>Confirmar transferência</h3>
+      <p id="trConfirmTxt"></p>
+      <div class="rm-cfield"><span class="lbl">Série</span><span class="val" id="trConfirmSerie"></span></div>
+      <div class="rm-confirm-actions">
+        <button class="btn-cancelar" onclick="cancelarTransfConfirm()">Cancelar</button>
+        <button class="btn-confirmar" onclick="finalizarTransferencia()">Confirmar</button>
       </div>
     </div>
   </div>
@@ -1679,6 +1696,15 @@ function proximaSerie(atual){
 function solicitarTransferencia(){
   const serie = document.getElementById('trSerie').value;
   if (!serie) { document.getElementById('trErr').textContent = 'Selecione a série em ' + anoSel + '.'; return; }
+  document.getElementById('trConfirmTxt').innerHTML =
+    'Deseja confirmar a transferência de <b>' + ALUNO_REMAT.nome + '</b> no ano letivo de <b>' + anoSel + '</b>?';
+  document.getElementById('trConfirmSerie').textContent = serie;
+  document.getElementById('trConfirm').classList.remove('hidden');
+}
+function cancelarTransfConfirm(){ document.getElementById('trConfirm').classList.add('hidden'); }
+function finalizarTransferencia(){
+  document.getElementById('trConfirm').classList.add('hidden');
+  const serie = document.getElementById('trSerie').value;
   const mat = document.getElementById('encMat').textContent;
   const nome = ALUNO_REMAT.nome;
   registrarNotifTransferencia(nome, mat, serie);
