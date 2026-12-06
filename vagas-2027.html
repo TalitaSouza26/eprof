@@ -281,6 +281,7 @@ function vgListHTML(q){
     + rows.map(r => { const cls = r.sit.indexOf('recebida') !== -1 ? 'chip-recebida' : 'chip-pretransf'; return '<tr><td>' + r.aluno + '</td><td>' + (r.serie || '—') + '</td><td><span class="vg-chip ' + cls + '">' + r.sit + '</span></td></tr>'; }).join('')
     + '</tbody></table>';
 }
+if (location.hash === '#notif') vgTab = 'notif';
 vgRenderAll();
 </script>
 
