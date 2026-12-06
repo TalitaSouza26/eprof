@@ -119,12 +119,12 @@
     .vg-search input:focus { border-color: #12509A; box-shadow: 0 0 0 3px rgba(18,80,154,.10); }
     .vg-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: #9AA1AB; }
     .vg-empty { text-align: center; padding: 34px; color: #8A94A6; font-size: 14px; }
-    .vg-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 22px; }
-    .vg-stat { border: 1px solid #EDEFF3; border-radius: 14px; padding: 16px 18px; background: #F7F9FC; }
-    .vg-stat .v { font-size: 30px; font-weight: 800; color: #12223A; line-height: 1; }
-    .vg-stat .k { font-size: 12px; color: #8A94A6; margin-top: 7px; font-weight: 600; }
-    .vg-stat.disp { background: #FFF3EC; border-color: #F6DECE; }
-    .vg-stat.disp .v { color: #ED6939; }
+    .vg-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 22px; }
+    .vg-stat { display: flex; align-items: center; gap: 14px; border: 1px solid #EDEFF3; border-radius: 16px; padding: 16px 18px; background: #fff; box-shadow: 0 1px 2px rgba(16,34,58,.04); }
+    .vg-stat-ic { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #F0F2F6; display: flex; align-items: center; justify-content: center; color: #9AA3B2; }
+    .vg-stat-ic svg { width: 22px; height: 22px; }
+    .vg-stat .k { flex: 1; font-size: 13px; color: #6B7482; font-weight: 600; line-height: 1.25; }
+    .vg-stat .v { font-size: 30px; font-weight: 800; color: #ED6939; line-height: 1; margin-left: 8px; }
     .vg-table { width: 100%; border-collapse: collapse; }
     .vg-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #8A94A6; font-weight: 700; padding: 10px; border-bottom: 1px solid #EDEFF3; }
     .vg-table td { font-size: 14px; color: #1D2A3D; padding: 13px 10px; border-bottom: 1px solid #F2F4F7; }
@@ -1459,11 +1459,16 @@ function vgRenderAll(){
     const remat = REMAT_ALUNOS.length;
     const transf = TRANSF_ALUNOS.length;
     const disp = vagas - (remat + transf);
+    const vgStat = (ic, val, lbl) => '<div class="vg-stat"><div class="vg-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg></div><div class="k">' + lbl + '</div><div class="v">' + val + '</div></div>';
+    const IC_USERS = '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>';
+    const IC_CHECK = '<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>';
+    const IC_TRANSF = '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>';
+    const IC_LAYERS = '<path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>';
     html = '<div class="vg-stats">'
-      + '<div class="vg-stat"><div class="v">' + vagas + '</div><div class="k">Vagas (igual a 2026)</div></div>'
-      + '<div class="vg-stat"><div class="v">' + remat + '</div><div class="k">Rematrículas</div></div>'
-      + '<div class="vg-stat"><div class="v">' + transf + '</div><div class="k">Transferências solicitadas</div></div>'
-      + '<div class="vg-stat disp"><div class="v">' + disp + '</div><div class="k">Vagas disponíveis</div></div>'
+      + vgStat(IC_USERS, vagas, 'Vagas (igual a 2026)')
+      + vgStat(IC_CHECK, remat, 'Rematrículas')
+      + vgStat(IC_TRANSF, transf, 'Transferências solicitadas')
+      + vgStat(IC_LAYERS, disp, 'Vagas disponíveis')
       + '</div>'
       + '<table class="vg-table"><thead><tr><th>Ano / Série</th><th>Vagas</th><th>Rematrículas</th><th>Transferências</th><th class="r">Disponíveis</th></tr></thead><tbody>'
       + VG_SERIES.map(s => { const d = s.vagas - (s.remat + s.transf); const cell = d <= 0 ? '<span class="vg-lotado">0 · lotado</span>' : '<span class="vg-disp">' + d + '</span>'; return '<tr><td>' + s.serie + '</td><td class="num">' + s.vagas + '</td><td class="num">' + s.remat + '</td><td class="num">' + s.transf + '</td><td class="r">' + cell + '</td></tr>'; }).join('')
