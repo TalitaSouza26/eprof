@@ -246,9 +246,8 @@ function vgRenderAll(){
   } else if (vgTab === 'notif') {
     html = vgNotifHTML();
   } else {
-    const ph = vgTab === 'remat' ? 'Buscar aluno rematriculado...' : 'Buscar aluno transferido...';
-    html = '<div class="vg-search">' + IC_BUSCA + '<input type="text" placeholder="' + ph + '" oninput="vgBuscar(this.value)"></div>'
-      + '<div id="vgList">' + vgListHTML('') + '</div>';
+    const busca = vgTab === 'remat' ? '' : '<div class="vg-search">' + IC_BUSCA + '<input type="text" placeholder="Buscar aluno transferido..." oninput="vgBuscar(this.value)"></div>';
+    html = busca + '<div id="vgList">' + vgListHTML('') + '</div>';
   }
   document.getElementById('vgBody').innerHTML = html;
 }
