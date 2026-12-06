@@ -192,6 +192,8 @@
     .wz-close { position: absolute; top: 22px; left: 22px; width: 38px; height: 38px; border-radius: 50%; background: #ED6939; color: #fff; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; }
     .wz-close:hover { background: #D4531F; }
     .wz-close svg { width: 18px; height: 18px; }
+    .wz-mode { position: absolute; top: 28px; right: 28px; color: #ED6939; font-weight: 800; font-size: 20px; z-index: 3; }
+    .wz-mode:empty { display: none; }
 
     .wz-main { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 50px 40px; text-align: center; }
     .wz-mag { color: #3A4150; margin-bottom: 16px; }
@@ -750,6 +752,7 @@
   <div class="wz-wrap">
     <div class="wz-card">
       <button class="wz-close" onclick="fecharMatricula()" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="wz-mode" id="wzMode"></div>
 
       <div class="wz-main">
         <div id="wzHeader">
@@ -790,7 +793,6 @@
         <!-- ETAPA: rematrícula (dados do aluno + turma de destino) -->
         <div class="wz-stage" id="wzRemat" style="display:none">
           <div class="rm-wrap">
-            <div class="rm-maintitle">Confirme os dados do aluno</div>
 
             <div class="rm-card" id="rmCard">
               <div class="rm-card-head">
@@ -850,7 +852,6 @@
         <!-- ETAPA: transferência (dados do aluno + série em 2027) -->
         <div class="wz-stage" id="wzTransf" style="display:none">
           <div class="rm-wrap">
-            <div class="rm-maintitle">Dados do aluno</div>
             <div class="rm-card">
               <div class="rm-card-head">
                 <div class="rm-head-info">
@@ -1534,6 +1535,12 @@ const STAGES = { cpf:'wzCpfSec', tipo:'wzTipo', remat:'wzRemat', transf:'wzTrans
 function mostrarEtapa(e){
   for (const k in STAGES) document.getElementById(STAGES[k]).style.display = (k === e) ? '' : 'none';
   document.getElementById('wzHeader').style.display = (e === 'tipo' || e === 'remat' || e === 'transf' || e === 'sucesso' || e === 'transfok' || e === 'nivel') ? 'none' : '';
+  const modeEl = document.getElementById('wzMode');
+  if (modeEl) {
+    if (e === 'remat' || e === 'sucesso') modeEl.textContent = 'Rematrícula · ' + anoSel;
+    else if (e === 'transf' || e === 'transfok') modeEl.textContent = 'Transferência · ' + anoSel;
+    else modeEl.textContent = '';
+  }
   // passo 2 "Selecionar série e turno" fica ativo só na matrícula (nível); nos demais fica opaco
   const steps = document.querySelectorAll('#matWizard .wz-step');
   if (steps[1]) steps[1].classList.toggle('active', e === 'nivel');
