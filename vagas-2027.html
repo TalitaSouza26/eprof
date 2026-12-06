@@ -210,7 +210,7 @@ function vgPanelHTML(si){
     + '</aside>';
 }
 function vgRenderAll(){
-  const abas = [['vagas','Vagas',''], ['remat','Rematrículas',REMAT_ALUNOS.length], ['transf','Transferências',TRANSF_ALUNOS.length]];
+  const abas = [['vagas','Vagas',''], ['remat','Rematrículas',''], ['transf','Transferências',TRANSF_ALUNOS.length]];
   const bar = '<div class="vg-tabbar">' + abas.map(([id,lbl,n]) =>
     '<button class="vg-tab ' + (vgTab===id?'active':'') + '" onclick="vgSetTab(\'' + id + '\')">' + lbl + (n!=='' ? ' <span class="vg-tabn">' + n + '</span>' : '') + '</button>'
   ).join('') + '</div>';
