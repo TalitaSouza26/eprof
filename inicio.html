@@ -53,7 +53,7 @@
 
     /* ---- atalhos (4 cards) ---- */
     .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
-    .qcard { position: relative; display: flex; align-items: center; gap: 6px; background: #E8E8E9; border-radius: 16px; padding: 18px 16px; min-height: 142px; cursor: pointer; text-decoration: none; color: inherit; transition: .18s; overflow: hidden; }
+    .qcard { position: relative; display: flex; align-items: center; gap: 6px; background: #E9E9E9; border-radius: 16px; padding: 18px 16px; min-height: 142px; cursor: pointer; text-decoration: none; color: inherit; transition: .18s; overflow: hidden; }
     .qcard:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(20,40,80,.12); }
     .qcard.soon { cursor: default; }
     .qcard.soon:hover { transform: none; box-shadow: none; }
@@ -64,7 +64,8 @@
     .qc-ic.photo img { width: 165%; height: 165%; object-fit: contain; display: block; }
     .qc-title { font-size: 16px; font-weight: 800; color: #1A1A1A; line-height: 1.15; margin-bottom: 5px; }
     .qc-desc { font-size: 12px; color: #565F6B; line-height: 1.4; }
-    .qc-ill { flex-shrink: 0; width: 86px; }
+    .qc-ill { flex-shrink: 0; width: 112px; }
+    .qc-ill.lg { width: 140px; }
     .qc-ill img { width: 100%; height: auto; display: block; }
     .qc-ill svg { width: 66px; height: 66px; margin: 0 auto; display: block; }
     .qc-badge { position: absolute; top: 12px; right: 12px; background: #D4F0C9; color: #2E8B00; font-size: 10px; font-weight: 800; letter-spacing: .04em; padding: 3px 9px; border-radius: 20px; z-index: 2; }
@@ -686,9 +687,9 @@
         <div class="qc-left">
           <div class="qc-ic photo"><img src="qc-ic-vagas.png" alt=""></div>
           <div class="qc-title">Vagas 2027</div>
-          <div class="qc-desc">Veja vagas, saldo e as rematrículas e transferências de 2027</div>
+          <div class="qc-desc">Confira vagas disponíveis e acompanhe rematrículas e transferências.</div>
         </div>
-        <div class="qc-ill"><img src="qc-ill-vagas-estudo.webp" alt=""></div>
+        <div class="qc-ill lg"><img src="qc-ill-vagas-mochila.png" alt=""></div>
       </div>
 
       <div class="qcard" onclick="abrirMatricula()">
@@ -697,7 +698,7 @@
           <div class="qc-title">Matrículas</div>
           <div class="qc-desc">Matricule um novo aluno ou realize uma transferência</div>
         </div>
-        <div class="qc-ill"><svg viewBox="0 0 80 80" fill="none"><rect x="16" y="14" width="34" height="46" rx="4" fill="#D3D8DF"/><line x1="23" y1="26" x2="43" y2="26" stroke="#AEB7C4" stroke-width="3"/><line x1="23" y1="34" x2="43" y2="34" stroke="#AEB7C4" stroke-width="3"/><line x1="23" y1="42" x2="36" y2="42" stroke="#AEB7C4" stroke-width="3"/><circle cx="54" cy="52" r="15" fill="#ED6939"/><path d="M48 52l4 4 8-8" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="qc-ill"><img src="qc-ill-matriculas.webp" alt=""></div>
       </div>
     </div>
 
