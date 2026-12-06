@@ -307,6 +307,12 @@ function enviar(){
   setAba('enviadas');
 }
 
+// notificações de transferência registradas na solicitação (inicio.html)
+try {
+  const extra = JSON.parse(localStorage.getItem('eprof_transf_notifs') || '[]');
+  if (Array.isArray(extra) && extra.length) DATA.transferencias = extra.concat(DATA.transferencias);
+} catch(e){}
+
 renderTabs();
 render();
 </script>
