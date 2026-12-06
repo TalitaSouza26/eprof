@@ -276,6 +276,7 @@
     .tr-aviso svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; color: #ED6939; }
     .tr-actions { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
     .tr-actions .rm-confirm-btn { margin-top: 0; width: auto; padding: 14px 26px; }
+    .tr-ok-card { background: #fff; border: 1px solid #EDEFF3; border-radius: 20px; box-shadow: 0 14px 40px rgba(20,40,80,.08); padding: 40px 38px 36px; max-width: 580px; margin: 10px auto 0; text-align: center; }
 
     /* --- rematrícula --- */
     .rm-wrap { width: 100%; max-width: 660px; margin: 0 auto; text-align: left; }
@@ -873,10 +874,12 @@
 
         <!-- ETAPA: transferência solicitada -->
         <div class="wz-stage" id="wzTransfOk" style="display:none">
-          <div class="rm-ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
-          <div class="wz-ola" style="font-weight:800">Transferência solicitada!</div>
-          <div class="wz-sub" id="trOkTxt" style="margin-top:12px"></div>
-          <button class="rm-confirm-btn" style="max-width:260px;margin-top:24px" onclick="fecharMatricula()">Concluir</button>
+          <div class="tr-ok-card">
+            <div class="rm-ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <div class="wz-ola" style="font-weight:800">Transferência solicitada!</div>
+            <div class="wz-sub" id="trOkTxt" style="margin-top:12px"></div>
+            <button class="rm-confirm-btn" style="max-width:260px;margin-top:24px" onclick="fecharMatricula()">Concluir</button>
+          </div>
         </div>
 
         <!-- ETAPA: matrícula - seleção de nível de ensino (aluno não encontrado) -->
@@ -1598,8 +1601,7 @@ function solicitarTransferencia(){
   registrarNotifTransferencia(nome, mat, serie);
   document.getElementById('trOkTxt').innerHTML =
     'A transferência de <b>' + nome + '</b> (matrícula <b>' + mat + '</b>) para a série <b>' + serie + '</b> foi solicitada no ano letivo <b>' + anoSel + '</b>.'
-    + '<br><br>O aluno ficará com a etiqueta <b>Pré-transferido</b> e a <b>escola de origem será notificada</b>. A transferência será efetivada automaticamente na virada para ' + anoSel + '.'
-    + '<br><br>Uma notificação foi registrada em <b>Comunicação › Transferências</b>.';
+    + '<br><br>O aluno ficará com a etiqueta <b>Pré-transferido</b> e a <b>escola de origem será notificada</b>. A transferência será efetivada automaticamente na virada para ' + anoSel + '.';
   mostrarEtapa('transfok');
 }
 function dataAgora(){
