@@ -160,7 +160,7 @@ function vgProx(serie){ const i = VG_ORDEM.indexOf(serie); return (i >= 0 && i <
 const REMAT_ALUNOS = [];
 const TRANSF_ALUNOS = [];
 VG_SERIES.forEach(s => {
-  for (let k = 0; k < s.remat; k++) REMAT_ALUNOS.push({ aluno: vgNome(REMAT_ALUNOS.length), atual: s.serie, nova: vgProx(s.serie) });
+  for (let k = 0; k < s.remat; k++) REMAT_ALUNOS.push({ aluno: vgNome(REMAT_ALUNOS.length), atual: s.serie, nova: vgProx(s.serie), turno: ['Matutino','Vespertino'][REMAT_ALUNOS.length % 2] });
   for (let k = 0; k < s.transf; k++) { const esc = VG_ESCOLAS[TRANSF_ALUNOS.length % VG_ESCOLAS.length]; TRANSF_ALUNOS.push({ aluno: vgNome(500 + TRANSF_ALUNOS.length), serie: vgProx(s.serie), sit: 'Transferência solicitada a ' + esc }); }
 });
 ['E.M. Cidade Alta','CMEI Estrela do Mar','E.M. Trancoso','E.M. Baianão'].forEach((o, i) => {
@@ -270,8 +270,8 @@ function vgListHTML(q){
   if (vgTab === 'remat') {
     const rows = REMAT_ALUNOS.filter(r => r.aluno.toLowerCase().includes(q));
     if (!rows.length) return '<div class="vg-empty">Nenhum aluno encontrado.</div>';
-    return '<table class="vg-table"><thead><tr><th>Aluno</th><th>Série atual</th><th>Nova série · 2027</th><th>Situação</th></tr></thead><tbody>'
-      + rows.map(r => '<tr><td>' + r.aluno + '</td><td>' + r.atual + '</td><td>' + r.nova + '</td><td><span class="vg-chip chip-rematriculado">Rematriculado</span></td></tr>').join('')
+    return '<table class="vg-table"><thead><tr><th>Aluno</th><th>Série · 2027</th><th>Turno</th><th>Situação</th></tr></thead><tbody>'
+      + rows.map(r => '<tr><td>' + r.aluno + '</td><td>' + r.nova + '</td><td>' + r.turno + '</td><td><span class="vg-chip chip-rematriculado">Rematriculado</span></td></tr>').join('')
       + '</tbody></table>';
   }
   const rows = TRANSF_ALUNOS.filter(r => r.aluno.toLowerCase().includes(q));
