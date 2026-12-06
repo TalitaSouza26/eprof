@@ -230,6 +230,15 @@
     .enc-soon { color: #3DC200; font-size: 12.5px; font-weight: 600; margin-left: 4px; }
     .enc-btn-cancel { background: #FBE0D3; color: #ED6939; border: none; border-radius: 12px; padding: 14px 30px; font-size: 14.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
     .enc-btn-cancel:hover { background: #f7d2c0; }
+    /* --- transferência (solicitação) --- */
+    .tr-panel { width: 100%; max-width: 460px; margin: 18px auto 0; border: 1px solid #F6DECE; background: linear-gradient(135deg,#FFFAF7,#FFF5F0); border-radius: 16px; padding: 18px 20px; text-align: left; }
+    .tr-dest-title { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 800; color: #C0531F; margin-bottom: 14px; letter-spacing: .01em; }
+    .tr-dest-title svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .tr-field .tr-k { display: block; font-size: 10px; color: #BFA596; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; font-weight: 700; }
+    .tr-aviso { display: flex; align-items: flex-start; gap: 9px; margin-top: 14px; font-size: 12.5px; line-height: 1.5; color: #5B7CA0; }
+    .tr-aviso svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; color: #ED6939; }
+    .tr-actions { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+    .tr-actions .rm-confirm-btn { margin-top: 0; width: auto; padding: 14px 26px; }
 
     /* --- rematrícula --- */
     .rm-wrap { width: 100%; max-width: 660px; margin: 0 auto; text-align: left; }
@@ -721,12 +730,22 @@
           <div class="wz-tipos" id="wzTiposBox"></div>
           <div class="wz-msg" id="wzMsgTipo"></div>
           <div id="wzTransfAcao" style="display:none">
-            <div class="enc-msg">Para prosseguir, é necessário solicitar a transferência e comunicar a atual instituição de ensino do aluno.</div>
-            <div class="enc-actions">
-              <div class="enc-main-col">
-                <button class="enc-btn-main" disabled>Solicitar transferência</button>
-                <div class="enc-soon">Disponível nos próximos dias</div>
+            <div class="tr-panel">
+              <div class="tr-dest-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg> Para qual série o aluno vai em <span id="trAno"></span>?</div>
+              <div class="tr-field">
+                <span class="tr-k">Série em <span class="tr-ano2"></span></span>
+                <select class="rm-select" id="trSerie" onchange="document.getElementById('trErr').textContent=''">
+                  <option value="" disabled selected>Selecionar série...</option>
+                </select>
               </div>
+              <div class="tr-aviso">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>A escola de origem será <b>notificada</b> da transferência. É necessário que o responsável apresente a <b>transferência em papel</b> emitida por ela.</span>
+              </div>
+            </div>
+            <div class="wz-msg err" id="trErr" style="text-align:center"></div>
+            <div class="tr-actions">
+              <button class="rm-confirm-btn" style="max-width:320px" onclick="solicitarTransferencia()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg> Solicitar transferência</button>
               <button class="enc-btn-cancel" onclick="limparTipo()">Cancelar</button>
             </div>
           </div>
@@ -790,6 +809,14 @@
           <div class="rm-ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
           <div class="wz-ola" style="font-weight:800">Rematrícula confirmada!</div>
           <div class="wz-sub" id="rmOkTxt" style="margin-top:12px"></div>
+          <button class="rm-confirm-btn" style="max-width:260px;margin-top:24px" onclick="fecharMatricula()">Concluir</button>
+        </div>
+
+        <!-- ETAPA: transferência solicitada -->
+        <div class="wz-stage" id="wzTransfOk" style="display:none">
+          <div class="rm-ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="wz-ola" style="font-weight:800">Transferência solicitada!</div>
+          <div class="wz-sub" id="trOkTxt" style="margin-top:12px"></div>
           <button class="rm-confirm-btn" style="max-width:260px;margin-top:24px" onclick="fecharMatricula()">Concluir</button>
         </div>
 
@@ -1302,10 +1329,10 @@ function abrirMatricula(){
 }
 function fecharMatricula(){ document.getElementById('matWizard').classList.add('hidden'); }
 
-const STAGES = { cpf:'wzCpfSec', tipo:'wzTipo', remat:'wzRemat', sucesso:'wzSucesso', nivel:'wzNivel' };
+const STAGES = { cpf:'wzCpfSec', tipo:'wzTipo', remat:'wzRemat', sucesso:'wzSucesso', transfok:'wzTransfOk', nivel:'wzNivel' };
 function mostrarEtapa(e){
   for (const k in STAGES) document.getElementById(STAGES[k]).style.display = (k === e) ? '' : 'none';
-  document.getElementById('wzHeader').style.display = (e === 'tipo' || e === 'remat' || e === 'sucesso' || e === 'nivel') ? 'none' : '';
+  document.getElementById('wzHeader').style.display = (e === 'tipo' || e === 'remat' || e === 'sucesso' || e === 'transfok' || e === 'nivel') ? 'none' : '';
   // passo 2 "Selecionar série e turno" fica ativo só na matrícula (nível); nos demais fica opaco
   const steps = document.querySelectorAll('#matWizard .wz-step');
   if (steps[1]) steps[1].classList.toggle('active', e === 'nivel');
@@ -1373,11 +1400,13 @@ const TIPOS_MAT = [
 function renderTipos(jaRemat){
   const box = document.getElementById('wzTiposBox');
   const msg = document.getElementById('wzMsgTipo');
-  // aluno já matriculado: sem o card Matrícula; só Rematrícula ativa, Transferência opaca.
-  // se jaRemat: Rematrícula também fica bloqueada (aluno já rematriculado).
+  // aluno já matriculado: sem o card Matrícula; Rematrícula e Transferência disponíveis.
+  // se jaRemat (já tem rematrícula p/ o ano): ambas bloqueadas — precisa apagar a rematrícula antes.
   box.innerHTML = TIPOS_MAT.filter(t => t.id !== 'matricula').map(t => {
-    const bloq = t.id !== 'rematricula' || jaRemat;
-    const desc = (t.id === 'rematricula' && jaRemat) ? 'Aluno já rematriculado' : t.desc;
+    const bloq = jaRemat;
+    let desc = t.desc;
+    if (jaRemat && t.id === 'rematricula') desc = 'Aluno já rematriculado';
+    if (jaRemat && t.id === 'transferencia') desc = 'Bloqueada — já rematriculado';
     return '<div class="wz-tipo ' + (bloq ? 'lock' : '') + '" '
       + (bloq ? '' : 'onclick="selecionarTipo(\'' + t.id + '\',this)"') + '>'
       + '<div class="wz-tipo-ic">' + t.ic + '</div>'
@@ -1386,8 +1415,8 @@ function renderTipos(jaRemat){
       + '</div>';
   }).join('');
   if (jaRemat) {
-    msg.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;vertical-align:-3px;margin-right:6px"><path d="M20 6L9 17l-5-5"/></svg>Este aluno já está rematriculado para ' + anoSel + '.';
-    msg.className = 'wz-msg ok';
+    msg.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;vertical-align:-3px;margin-right:6px"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Este aluno já tem rematrícula para ' + anoSel + '. Apague a rematrícula antes de solicitar a transferência.';
+    msg.className = 'wz-msg err';
   } else {
     msg.textContent = '';
     msg.className = 'wz-msg';
@@ -1396,6 +1425,8 @@ function renderTipos(jaRemat){
 function limparTipo(){
   document.querySelectorAll('.wz-tipo').forEach(c => c.classList.remove('sel'));
   document.getElementById('wzTransfAcao').style.display = 'none';
+  const sel = document.getElementById('trSerie'); if (sel) sel.selectedIndex = 0;
+  const err = document.getElementById('trErr'); if (err) err.textContent = '';
   const m = document.getElementById('wzMsgTipo'); m.textContent = ''; m.className = 'wz-msg';
 }
 function selecionarTipo(id, el){
@@ -1405,11 +1436,25 @@ function selecionarTipo(id, el){
   const m = document.getElementById('wzMsgTipo'); m.textContent = ''; m.className = 'wz-msg';
   if (id === 'rematricula') { setTimeout(abrirRematricula, 140); return; }
   if (id === 'transferencia') {
+    document.getElementById('trAno').textContent = anoSel;
+    document.querySelectorAll('#wzTransfAcao .tr-ano2').forEach(s => s.textContent = anoSel);
+    document.getElementById('trSerie').innerHTML = '<option value="" disabled selected>Selecionar série...</option>' +
+      TURMAS_ESCOLA.map(t => '<option value="' + t + '">' + t + '</option>').join('');
+    document.getElementById('trErr').textContent = '';
     document.getElementById('wzTransfAcao').style.display = '';
     return;
   }
   m.textContent = TIPOS_MAT.find(t => t.id === id).nome + ' — fluxo em construção.';
   m.className = 'wz-msg ok';
+}
+function solicitarTransferencia(){
+  const serie = document.getElementById('trSerie').value;
+  if (!serie) { document.getElementById('trErr').textContent = 'Selecione a série em ' + anoSel + '.'; return; }
+  const mat = document.getElementById('encMat').textContent;
+  document.getElementById('trOkTxt').innerHTML =
+    'A transferência (matrícula <b>' + mat + '</b>) para a série <b>' + serie + '</b> foi solicitada no ano letivo <b>' + anoSel + '</b>.'
+    + '<br><br>O aluno ficará com a etiqueta <b>Pré-transferido</b> e a <b>escola de origem será notificada</b>. A transferência será efetivada automaticamente na virada para ' + anoSel + '.';
+  mostrarEtapa('transfok');
 }
 
 
