@@ -229,10 +229,10 @@ function vgRenderAll(){
     const IC_TRANSF = '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>';
     const IC_LAYERS = '<path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>';
     const statsHTML = '<div class="vg-stats">'
-      + vgStat(IC_USERS, vagas, 'Vagas (igual a 2026)')
+      + vgStat(IC_LAYERS, vagas, 'Vagas (igual a 2026)')
       + vgStat(IC_CHECK, remat, 'Rematrículas')
       + vgStat(IC_TRANSF, transf, 'Transferências solicitadas')
-      + vgStat(IC_LAYERS, disp, 'Vagas disponíveis')
+      + vgStat(IC_USERS, disp, 'Vagas disponíveis')
       + '</div>';
     const showDet = (det === null);
     const tableHTML = '<table class="vg-table"><thead><tr><th>Ano / Série</th><th>Vagas</th><th>Rematrículas</th><th>Transferências</th><th class="r">Disponíveis</th>' + (showDet ? '<th class="r">Detalhes</th>' : '') + '</tr></thead><tbody>'
