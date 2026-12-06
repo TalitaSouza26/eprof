@@ -995,6 +995,7 @@
       <h3>Confirmar transferência</h3>
       <p id="trConfirmTxt"></p>
       <div class="rm-cfield"><span class="lbl">Série</span><span class="val" id="trConfirmSerie"></span></div>
+      <div class="rm-cfield"><span class="lbl">Turno</span><span class="val" id="trConfirmTurno"></span></div>
       <div class="rm-confirm-actions">
         <button class="btn-cancelar" onclick="cancelarTransfConfirm()">Cancelar</button>
         <button class="btn-confirmar" onclick="finalizarTransferencia()">Confirmar</button>
@@ -1713,6 +1714,7 @@ function solicitarTransferencia(){
   document.getElementById('trConfirmTxt').innerHTML =
     'Deseja confirmar a solicitação de transferência de <b>' + ALUNO_REMAT.nome + '</b> no ano letivo de <b>' + anoSel + '</b>?';
   document.getElementById('trConfirmSerie').textContent = serie;
+  document.getElementById('trConfirmTurno').textContent = document.getElementById('trTurno').value;
   document.getElementById('trConfirm').classList.remove('hidden');
 }
 function cancelarTransfConfirm(){ document.getElementById('trConfirm').classList.add('hidden'); }
