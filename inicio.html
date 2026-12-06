@@ -1701,7 +1701,7 @@ function solicitarTransferencia(){
   const serie = document.getElementById('trSerie').value;
   if (!serie) { document.getElementById('trErr').textContent = 'Selecione a série em ' + anoSel + '.'; return; }
   document.getElementById('trConfirmTxt').innerHTML =
-    'Deseja confirmar a transferência de <b>' + ALUNO_REMAT.nome + '</b> no ano letivo de <b>' + anoSel + '</b>?';
+    'Deseja confirmar a solicitação de transferência de <b>' + ALUNO_REMAT.nome + '</b> no ano letivo de <b>' + anoSel + '</b>?';
   document.getElementById('trConfirmSerie').textContent = serie;
   document.getElementById('trConfirm').classList.remove('hidden');
 }
