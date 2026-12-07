@@ -906,6 +906,67 @@
           </div>
         </div>
 
+        <!-- ETAPA: solicitar vaga (aluno da escola -> vaga em outra escola) -->
+        <div class="wz-stage" id="wzVaga" style="display:none">
+          <div class="rm-wrap">
+            <div class="rm-card">
+              <div class="rm-card-head">
+                <div class="rm-head-info">
+                  <div class="rm-nome" id="svNome"></div>
+                  <div class="rm-sub" id="svSub"></div>
+                </div>
+              </div>
+              <div class="rm-body">
+                <div class="rm-cols">
+                  <div class="rm-photo"><img src="aluno-remat.webp" alt="Foto do aluno"></div>
+                  <div class="rm-col" id="svDados"></div>
+                  <div class="rm-col" id="svResp"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tr-panel" style="max-width:none">
+              <div class="rm-dest-flow">
+                <div class="rm-dest-from"><span class="k">Série atual</span><span class="v" id="svAtual"></span></div>
+                <svg class="rm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="rm-dest-to">
+                  <span class="k">Série desejada · <span class="sv-ano2"></span></span>
+                  <select class="rm-select" id="svSerie" onchange="document.getElementById('svErr').textContent=''">
+                    <option value="" disabled selected>Selecionar série...</option>
+                  </select>
+                </div>
+              </div>
+              <div class="rm-dest-flow" style="margin-top:14px">
+                <div class="rm-dest-from"><span class="k">Turno atual</span><span class="v" id="svTurnoAtual"></span></div>
+                <svg class="rm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="rm-dest-to">
+                  <span class="k">Turno desejado</span>
+                  <select class="rm-select" id="svTurno"><option value="Matutino">Matutino</option><option value="Vespertino">Vespertino</option></select>
+                </div>
+              </div>
+              <div class="rm-dest-flow" style="margin-top:14px">
+                <div class="rm-dest-from"><span class="k">Escola atual</span><span class="v">ESCOLA EPROF EDUCATION</span></div>
+                <svg class="rm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="rm-dest-to">
+                  <span class="k">Escola desejada</span>
+                  <select class="rm-select" id="svEscola" onchange="document.getElementById('svErr').textContent=''">
+                    <option value="" disabled selected>Selecionar escola...</option>
+                  </select>
+                </div>
+              </div>
+              <div class="tr-aviso">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>A <b>escola desejada será notificada</b> da solicitação de vaga. A vaga fica reservada conforme a disponibilidade da unidade de destino.</span>
+              </div>
+            </div>
+            <div class="wz-msg err" id="svErr" style="text-align:center"></div>
+            <div class="tr-actions">
+              <button class="wz-linkback" onclick="mostrarEtapa('tipo')" style="margin-top:0">‹ Voltar</button>
+              <button class="rm-confirm-btn" onclick="solicitarVaga()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Solicitar vaga</button>
+            </div>
+          </div>
+        </div>
+
         <!-- ETAPA: matrícula - seleção de nível de ensino (aluno não encontrado) -->
         <div class="wz-stage" id="wzNivel" style="display:none">
           <div class="nv-head">
@@ -1027,6 +1088,34 @@
       <p id="trOkTxt"></p>
       <div class="rm-confirm-actions">
         <button class="btn-confirmar" onclick="fecharTransfSucesso()">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmação de solicitação de vaga -->
+  <div class="rm-confirm hidden" id="svConfirm" onclick="if(event.target===this)cancelarVagaConfirm()">
+    <div class="rm-confirm-box">
+      <div class="rm-confirm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <h3>Confirmar solicitação de vaga</h3>
+      <p id="svConfirmTxt"></p>
+      <div class="rm-cfield"><span class="lbl">Série</span><span class="val" id="svConfirmSerie"></span></div>
+      <div class="rm-cfield"><span class="lbl">Turno</span><span class="val" id="svConfirmTurno"></span></div>
+      <div class="rm-cfield"><span class="lbl">Escola</span><span class="val" id="svConfirmEscola"></span></div>
+      <div class="rm-confirm-actions">
+        <button class="btn-cancelar" onclick="cancelarVagaConfirm()">Cancelar</button>
+        <button class="btn-confirmar" onclick="finalizarVaga()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sucesso da solicitação de vaga -->
+  <div class="rm-confirm hidden" id="svSucesso">
+    <div class="rm-confirm-box">
+      <div class="rm-ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3 style="color:#ED6939">Vaga solicitada!</h3>
+      <p id="svOkTxt"></p>
+      <div class="rm-confirm-actions">
+        <button class="btn-confirmar" onclick="fecharVagaSucesso()">Concluir</button>
       </div>
     </div>
   </div>
@@ -1564,14 +1653,15 @@ function vgListHTML(q){
 function fecharVagas(){ document.getElementById('vgOverlay').classList.remove('open'); document.removeEventListener('keydown', escVagas); }
 function escVagas(e){ if (e.key === 'Escape') fecharVagas(); }
 
-const STAGES = { cpf:'wzCpfSec', tipo:'wzTipo', remat:'wzRemat', transf:'wzTransf', sucesso:'wzSucesso', nivel:'wzNivel' };
+const STAGES = { cpf:'wzCpfSec', tipo:'wzTipo', remat:'wzRemat', transf:'wzTransf', vaga:'wzVaga', sucesso:'wzSucesso', nivel:'wzNivel' };
 function mostrarEtapa(e){
   for (const k in STAGES) document.getElementById(STAGES[k]).style.display = (k === e) ? '' : 'none';
-  document.getElementById('wzHeader').style.display = (e === 'tipo' || e === 'remat' || e === 'transf' || e === 'sucesso' || e === 'nivel') ? 'none' : '';
+  document.getElementById('wzHeader').style.display = (e === 'tipo' || e === 'remat' || e === 'transf' || e === 'vaga' || e === 'sucesso' || e === 'nivel') ? 'none' : '';
   const modeEl = document.getElementById('wzMode');
   if (modeEl) {
     if (e === 'remat' || e === 'sucesso') modeEl.textContent = 'Rematrícula – ' + anoSel;
     else if (e === 'transf') modeEl.textContent = 'Transferência – ' + anoSel;
+    else if (e === 'vaga') modeEl.textContent = 'Solicitar vaga – ' + anoSel;
     else modeEl.textContent = '';
   }
   // passo 2 "Selecionar série e turno" fica ativo só na matrícula (nível); nos demais fica opaco
@@ -1617,7 +1707,7 @@ function buscarCPF(){
     document.getElementById('encMat').textContent = String(10000000 + h);
     document.getElementById('encCpf').textContent = cpf;
     limparTipo();
-    renderTipos(CPFS_REMATRICULADOS.includes(digits), CPFS_SO_TRANSF.includes(digits));
+    renderTipos(CPFS_REMATRICULADOS.includes(digits), CPFS_SO_TRANSF.includes(digits), CPFS_SOLICITAR_VAGA.includes(digits));
     mostrarEtapa('tipo');
   } else {
     // aluno não encontrado -> matrícula normal (seleção de nível de ensino)
@@ -1626,27 +1716,39 @@ function buscarCPF(){
   }
 }
 // CPFs já matriculados na rede (demo): encontrados -> rematrícula.
-const CPFS_NA_REDE = ['40092413064', '11144477735', '15936706559', '25936706559', '35936706559'];
+const CPFS_NA_REDE = ['40092413064', '11144477735', '15936706559', '25936706559', '35936706559', '44444444444'];
 // CPFs de alunos que JÁ fizeram a rematrícula (demo): botão rematrícula bloqueado.
 const CPFS_REMATRICULADOS = ['25936706559'];
 // CPFs que só podem transferir (demo): aparece apenas o card Transferência.
 const CPFS_SO_TRANSF = ['35936706559'];
+// CPFs de aluno da escola que pode rematricular OU solicitar vaga em outra escola (demo).
+const CPFS_SOLICITAR_VAGA = ['44444444444'];
+// Escolas da rede (destino da solicitação de vaga).
+const ESCOLAS_REDE = ['E.M. Cidade Alta', 'CMEI Estrela do Mar', 'E.M. Trancoso', 'E.M. Baianão', 'E.M. Coroa Vermelha', "E.M. Arraial d'Ajuda", 'E.M. Vera Cruz', 'E.M. Pindorama'];
 
 const IC_MAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>';
 const IC_REM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>';
 const IC_TRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>';
+const IC_VAGA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 const TIPOS_MAT = [
-  { id:'matricula',     nome:'Matrícula',     desc:'Novo aluno na rede',       ic:IC_MAT },
-  { id:'rematricula',   nome:'Rematrícula',   desc:'Aluno já matriculado',     ic:IC_REM },
-  { id:'transferencia', nome:'Transferência', desc:'Vindo de outra escola',    ic:IC_TRA },
+  { id:'matricula',     nome:'Matrícula',      desc:'Novo aluno na rede',       ic:IC_MAT },
+  { id:'rematricula',   nome:'Rematrícula',    desc:'Aluno já matriculado',     ic:IC_REM },
+  { id:'transferencia', nome:'Transferência',  desc:'Vindo de outra escola',    ic:IC_TRA },
+  { id:'solicitarvaga', nome:'Solicitar vaga', desc:'Vaga em outra escola',     ic:IC_VAGA },
 ];
-function renderTipos(jaRemat, soTransf){
+function renderTipos(jaRemat, soTransf, solVaga){
   const box = document.getElementById('wzTiposBox');
   const msg = document.getElementById('wzMsgTipo');
   // aluno já matriculado: sem o card Matrícula; Rematrícula e Transferência disponíveis.
   // se jaRemat (já tem rematrícula p/ o ano): ambas bloqueadas — precisa apagar a rematrícula antes.
   // se soTransf: Transferência ativa e Rematrícula exibida porém inativa.
-  let tipos = TIPOS_MAT.filter(t => t.id !== 'matricula');
+  // se solVaga: aluno da escola -> Rematrícula + Solicitar vaga (em outra escola).
+  let tipos;
+  if (solVaga) {
+    tipos = TIPOS_MAT.filter(t => t.id === 'rematricula' || t.id === 'solicitarvaga');
+  } else {
+    tipos = TIPOS_MAT.filter(t => t.id !== 'matricula' && t.id !== 'solicitarvaga');
+  }
   box.innerHTML = tipos.map(t => {
     let bloq = jaRemat;
     if (soTransf && t.id === 'rematricula') bloq = true;
@@ -1679,6 +1781,7 @@ function selecionarTipo(id, el){
   const m = document.getElementById('wzMsgTipo'); m.textContent = ''; m.className = 'wz-msg';
   if (id === 'rematricula')   { setTimeout(abrirRematricula, 140); return; }
   if (id === 'transferencia') { setTimeout(abrirTransferencia, 140); return; }
+  if (id === 'solicitarvaga') { setTimeout(abrirSolicitarVaga, 140); return; }
   m.textContent = TIPOS_MAT.find(t => t.id === id).nome + ' — fluxo em construção.';
   m.className = 'wz-msg ok';
 }
@@ -1733,6 +1836,63 @@ function finalizarTransferencia(){
   document.getElementById('trSucesso').classList.remove('hidden');
 }
 function fecharTransfSucesso(){ document.getElementById('trSucesso').classList.add('hidden'); fecharMatricula(); }
+
+/* ===== Solicitar vaga (aluno da escola -> vaga em outra escola) ===== */
+function abrirSolicitarVaga(){
+  const a = ALUNO_REMAT;
+  const cpf = document.getElementById('encCpf').textContent || document.getElementById('wzCpf').value;
+  const mat = document.getElementById('encMat').textContent;
+  document.getElementById('svNome').textContent = a.nome;
+  document.getElementById('svSub').textContent = 'Matrícula ' + mat + ' · CPF ' + cpf;
+  document.getElementById('svDados').innerHTML = [
+    ['id','CPF', cpf], ['user','Sexo', a.sexo], ['cal','Data de nascimento', a.nasc],
+  ].map(([ic,k,v]) => '<div class="rm-tile"><div class="rm-tile-ic">' + RM_IC[ic] + '</div><div><div class="k">' + k + '</div><div class="v">' + v + '</div></div></div>').join('');
+  document.getElementById('svResp').innerHTML = a.responsaveis.map((r, i) =>
+    '<div class="rm-resp-row"><div class="rm-resp-num">' + (i + 1) + '</div>'
+    + '<div class="rm-resp-info"><div class="rm-resp-nome">' + r.nome + '</div>'
+    + '<div class="rm-resp-parent">' + IC_GRUPO + '<span>' + r.parentesco + '</span></div></div></div>'
+  ).join('');
+  document.querySelectorAll('#wzVaga .sv-ano2').forEach(s => s.textContent = anoSel);
+  document.getElementById('svAtual').textContent = a.serie;
+  document.getElementById('svTurnoAtual').textContent = a.turno;
+  document.getElementById('svTurno').value = a.turno;
+  const prox = proximaSerie(a.serie);
+  const opcoes = [...new Set([a.serie, prox])];
+  document.getElementById('svSerie').innerHTML =
+    '<option value="" disabled selected>Selecionar série...</option>'
+    + opcoes.map(t => '<option value="' + t + '">' + t + '</option>').join('');
+  document.getElementById('svEscola').innerHTML =
+    '<option value="" disabled selected>Selecionar escola...</option>'
+    + ESCOLAS_REDE.map(e => '<option value="' + e + '">' + e + '</option>').join('');
+  document.getElementById('svErr').textContent = '';
+  mostrarEtapa('vaga');
+}
+function solicitarVaga(){
+  const serie = document.getElementById('svSerie').value;
+  const escola = document.getElementById('svEscola').value;
+  if (!serie) { document.getElementById('svErr').textContent = 'Selecione a série desejada em ' + anoSel + '.'; return; }
+  if (!escola) { document.getElementById('svErr').textContent = 'Selecione a escola desejada.'; return; }
+  document.getElementById('svConfirmTxt').innerHTML =
+    'Deseja confirmar a solicitação de vaga de <b>' + ALUNO_REMAT.nome + '</b> para a <b>' + escola + '</b> no ano letivo de <b>' + anoSel + '</b>?';
+  document.getElementById('svConfirmSerie').textContent = serie;
+  document.getElementById('svConfirmTurno').textContent = document.getElementById('svTurno').value;
+  document.getElementById('svConfirmEscola').textContent = escola;
+  document.getElementById('svConfirm').classList.remove('hidden');
+}
+function cancelarVagaConfirm(){ document.getElementById('svConfirm').classList.add('hidden'); }
+function finalizarVaga(){
+  document.getElementById('svConfirm').classList.add('hidden');
+  const serie = document.getElementById('svSerie').value;
+  const turno = document.getElementById('svTurno').value;
+  const escola = document.getElementById('svEscola').value;
+  const nome = ALUNO_REMAT.nome;
+  const mat = document.getElementById('encMat').textContent;
+  document.getElementById('svOkTxt').innerHTML =
+    'A solicitação de vaga de <b>' + nome + '</b> (matrícula <b>' + mat + '</b>) para a <b>' + escola + '</b> — série <b>' + serie + '</b>, turno <b>' + turno + '</b> — foi enviada no ano letivo <b>' + anoSel + '</b>.'
+    + '<br><br>A <b>escola desejada será notificada</b> e a vaga fica sujeita à disponibilidade da unidade de destino.';
+  document.getElementById('svSucesso').classList.remove('hidden');
+}
+function fecharVagaSucesso(){ document.getElementById('svSucesso').classList.add('hidden'); fecharMatricula(); }
 function dataAgora(){
   const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   const d = new Date();
