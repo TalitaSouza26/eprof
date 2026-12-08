@@ -329,6 +329,10 @@
     .rm-cols { display: grid; grid-template-columns: 170px 1fr 1.25fr; gap: 14px; align-items: stretch; }
     .rm-photo { border-radius: 16px; overflow: hidden; background: #EFEAE6; display: flex; min-height: 234px; }
     .rm-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .sv-photo-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .sv-transporte { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; font-size: 12.5px; color: #1D2A3D; font-weight: 600; line-height: 1.3; background: #fff; border: 1px solid #E8EBF1; border-radius: 12px; padding: 10px 12px; transition: .15s; }
+    .sv-transporte:hover { border-color: #ED6939; }
+    .sv-transporte input { width: 17px; height: 17px; accent-color: #ED6939; margin: 1px 0 0; flex: none; cursor: pointer; }
     .rm-col { display: flex; flex-direction: column; gap: 11px; }
     .rm-col > * { flex: 1; }
     .rm-tile { display: flex; align-items: center; gap: 11px; padding: 12px 14px; background: #FBFCFD; border: 1px solid #EDF0F4; border-radius: 13px; }
@@ -918,7 +922,10 @@
               </div>
               <div class="rm-body">
                 <div class="rm-cols">
-                  <div class="rm-photo"><img src="aluno-remat.webp" alt="Foto do aluno"></div>
+                  <div class="sv-photo-wrap">
+                    <div class="rm-photo"><img src="aluno-remat.webp" alt="Foto do aluno"></div>
+                    <label class="sv-transporte"><input type="checkbox" id="svTransporte"><span>O aluno usa transporte público escolar?</span></label>
+                  </div>
                   <div class="rm-col" id="svDados"></div>
                   <div class="rm-col" id="svResp"></div>
                 </div>
@@ -1885,10 +1892,11 @@ function finalizarVaga(){
   const serie = document.getElementById('svSerie').value;
   const turno = document.getElementById('svTurno').value;
   const escola = document.getElementById('svEscola').value;
+  const transporte = document.getElementById('svTransporte').checked ? 'Sim' : 'Não';
   const nome = ALUNO_REMAT.nome;
   const mat = document.getElementById('encMat').textContent;
   document.getElementById('svOkTxt').innerHTML =
-    'A solicitação de vaga de <b>' + nome + '</b> (matrícula <b>' + mat + '</b>) para a <b>' + escola + '</b> — série <b>' + serie + '</b>, turno <b>' + turno + '</b> — foi enviada no ano letivo <b>' + anoSel + '</b>.'
+    'A solicitação de vaga de <b>' + nome + '</b> (matrícula <b>' + mat + '</b>) para a <b>' + escola + '</b> — série <b>' + serie + '</b>, turno <b>' + turno + '</b>, transporte público escolar: <b>' + transporte + '</b> — foi enviada no ano letivo <b>' + anoSel + '</b>.'
     + '<br><br>A <b>escola desejada será notificada</b> e a vaga fica sujeita à disponibilidade da unidade de destino.';
   document.getElementById('svSucesso').classList.remove('hidden');
 }
