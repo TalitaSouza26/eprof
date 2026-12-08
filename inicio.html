@@ -816,7 +816,10 @@
               </div>
               <div class="rm-body">
                 <div class="rm-cols">
-                  <div class="rm-photo"><img src="aluno-remat.webp" alt="Foto do aluno"></div>
+                  <div class="sv-photo-wrap">
+                    <div class="rm-photo"><img src="aluno-remat.webp" alt="Foto do aluno"></div>
+                    <label class="sv-transporte"><input type="checkbox" id="rmTransporteChk"><span>O aluno usa transporte público escolar?</span></label>
+                  </div>
                   <div class="rm-col" id="rmDados"></div>
                   <div class="rm-col" id="rmResp"></div>
                 </div>
@@ -837,11 +840,6 @@
                 <svg class="rm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 <div class="rm-dest-to">
                   <span class="k">Novo turno</span><select class="rm-select" id="rmTurno"><option value="Matutino">Matutino</option><option value="Vespertino">Vespertino</option></select>
-                </div>
-              </div>
-              <div class="rm-dest-flow" style="margin-top:14px">
-                <div class="rm-dest-to" style="flex:1;min-width:0">
-                  <span class="k">Aluno usa transporte escolar?</span><select class="rm-select" id="rmTransporte"><option value="" disabled selected>Selecionar...</option><option value="Sim">Sim</option><option value="Não">Não</option></select>
                 </div>
               </div>
             </div>
