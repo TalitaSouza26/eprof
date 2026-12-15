@@ -198,7 +198,7 @@
     </div>
     <div class="prev-hint" id="prevHint" style="display:none">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>
-      <span>Documento editável — clique no texto para corrigir ou acrescentar antes de imprimir.</span>
+      <span id="prevHintTxt">Documento editável — clique no texto para corrigir ou acrescentar antes de imprimir.</span>
     </div>
     <div class="prev-body"><iframe id="prevFrame" title="Pré-visualização" onload="if(typeof aoCarregarPreview==='function')aoCarregarPreview()"></iframe></div>
     <div class="modal-footer">
@@ -360,9 +360,20 @@ let prevEditavel = false;   // libera edição do documento na pré-visualizaç�
 function aoCarregarPreview() {
   const fr = document.getElementById('prevFrame');
   const hint = document.getElementById('prevHint');
+  const hintTxt = document.getElementById('prevHintTxt');
   try {
     if (prevEditavel && fr.contentDocument) {
-      fr.contentDocument.designMode = 'on';
+      const d = fr.contentDocument;
+      const campos = d.querySelectorAll('.doc-editavel');
+      if (campos.length) {
+        // edição restrita: apenas os campos marcados (ex.: frequência). Média e notas ficam travadas.
+        d.designMode = 'off';
+        campos.forEach(c => c.setAttribute('contenteditable', 'true'));
+        if (hintTxt) hintTxt.textContent = 'Edite apenas a frequência (campos destacados). A média não pode ser alterada.';
+      } else {
+        d.designMode = 'on';
+        if (hintTxt) hintTxt.textContent = 'Documento editável — clique no texto para corrigir ou acrescentar antes de imprimir.';
+      }
       hint.style.display = 'flex';
     } else {
       hint.style.display = 'none';
@@ -531,7 +542,7 @@ function boletimHTML() {
   const fmt = v => Number(v).toFixed(1).replace('.', ',');
   // Preenche 1º, 2º e 3º bimestre; 4º bim, Recup./Média/Result. final ficam em branco
   const linhas = COMPS.map((comp, ci) => {
-    const preench = [0,1,2].map(bi => `<td>${fmt(nota(ci,bi))}</td><td>${freq(ci,bi)}</td>`).join('');
+    const preench = [0,1,2].map(bi => `<td>${fmt(nota(ci,bi))}</td><td class="doc-editavel">${freq(ci,bi)}</td>`).join('');
     return `<tr><td class="comp">${esc(comp)}</td>${preench}<td></td><td></td><td></td><td></td><td></td></tr>`;
   }).join('');
 
@@ -553,6 +564,9 @@ function boletimHTML() {
     table.bol th, table.bol td { border: 1px solid #000; text-align: center; padding: 3px 2px; font-size: 9.5px; }
     table.bol th { background: #f2f2f2; }
     table.bol td.comp { text-align: left; white-space: nowrap; font-size: 10px; }
+    .doc-editavel { background: #FFF8E6; outline: none; cursor: text; }
+    .doc-editavel:focus { background: #FFF1C9; box-shadow: inset 0 0 0 2px #E8B84B; }
+    @media print { .doc-editavel { background: transparent !important; box-shadow: none !important; } }
     table.bol td.b { font-weight: 700; }
     .legenda { font-size: 9px; color: #333; margin-top: 5px; line-height: 1.5; }
     .resfinal { margin-top: 14px; }
@@ -599,7 +613,7 @@ function boletimHTML() {
 
     <div class="resfinal">
       <div class="sec">Resultado final do aluno</div>
-      <div class="campo"><b>Frequência anual global:</b> <span class="ln" style="min-width:60px"></span> % &nbsp; <b>Total de faltas no ano:</b> <span class="ln" style="min-width:60px"></span></div>
+      <div class="campo"><b>Frequência anual global:</b> <span class="ln doc-editavel" style="min-width:60px"></span> % &nbsp; <b>Total de faltas no ano:</b> <span class="ln doc-editavel" style="min-width:60px"></span></div>
     </div>
 
     <div class="nota-rodape">Notas, frequência, recuperação, média e resultado final devem seguir os critérios do regimento escolar. Nos campos não aplicáveis, registrar um traço.</div>
