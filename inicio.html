@@ -625,6 +625,8 @@
   .nt-help-note b{color:#12223A;}
   .nt-help-note.alt{background:#FBF4EC;border-color:#F0E2CE;color:#5a4a33;}
   .nt-help-note.alt .nt-note-ic{background:#F6E6CF;color:#B5790F;}
+  .nt-help-note.pend{background:#F4F6F9;border-color:#E4E8EE;color:#4a5668;}
+  .nt-help-note.pend .nt-note-ic{background:#E7EBF1;color:#7A8597;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -2345,6 +2347,7 @@ function imprimirFicha(){
       </div>
       <div class="nt-help-note"><span class="nt-note-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span>Em caso de reprovação, o resultado pode ser alterado se o aluno for <b>aprovado pelo conselho de classe</b>.</span></div>
       <div class="nt-help-note alt"><span class="nt-note-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span><span>Os resultados <b>Desistente</b> e <b>Transferido</b> também estão disponíveis.</span></div>
+      <div class="nt-help-note pend"><span class="nt-note-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 7 12 12 15 14"/></svg></span><span><b>Resultado pendente:</b> aparece enquanto as notas da disciplina <b>ainda não foram lançadas</b>. Assim que forem, o resultado é calculado automaticamente.</span></div>
     </div>
   </div>
 </div>
