@@ -570,7 +570,8 @@
   .nt-al-top{display:flex;align-items:center;gap:12px;}
   .nt-al-ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .nt-al-ic svg{width:20px;height:20px;}
-  .nt-al-name{flex:1;font-size:15px;font-weight:700;color:#1D2A3D;min-width:0;}
+  .nt-al-namewrap{flex:1;min-width:0;display:flex;align-items:center;gap:9px;}
+  .nt-al-name{font-size:15px;font-weight:700;color:#1D2A3D;min-width:0;}
   .nt-al-score{font-size:20px;font-weight:800;color:#12509A;white-space:nowrap;}
   .nt-al-score.zero{color:#B6BCC6;}
   .nt-al-score .max{font-size:13px;font-weight:600;color:#B6BCC6;margin-left:2px;}
@@ -1673,7 +1674,6 @@ function ntDetalheHTML(ci){
     const linhas = [
       ['I Bimestre', ntGet(ci,1)], ['II Bimestre', ntGet(ci,2)],
       ['III Bimestre', ntGet(ci,3)], ['IV Bimestre', ntGet(ci,4)],
-      ['Média Final', ntMediaFinal(ci)],
     ];
     rows = linhas.map(([lbl, v]) => {
       const vTxt = v == null ? '—' : v.toFixed(2).replace('.', ',');
@@ -1738,8 +1738,7 @@ function renderNotasAluno(){
     const detCell = aberto ? ntDetalheHTML(ci) : '';
     return '<div class="nt-al-item' + (aberto ? ' open' : '') + '" onclick="ntToggle(' + ci + ')"><div class="nt-al-top">'
       + '<div class="nt-al-ic" style="background:' + ic.bg + ';color:' + ic.fg + '">' + ic.svg + '</div>'
-      + '<div class="nt-al-name">' + comp + '</div>'
-      + badge
+      + '<div class="nt-al-namewrap"><span class="nt-al-name">' + comp + '</span>' + badge + '</div>'
       + scoreCell
       + '<svg class="nt-al-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>'
       + '</div><div class="nt-al-bar"><span id="ntbar-' + ci + '" style="width:' + pct + '%"></span></div>'
