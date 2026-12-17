@@ -562,6 +562,13 @@
   .nt-al-inp:focus{border-color:#12509A;box-shadow:0 0 0 3px rgba(18,80,154,.12);}
   .nt-al-bar{height:8px;background:#E7EAF0;border-radius:6px;margin-top:10px;overflow:hidden;}
   .nt-al-bar>span{display:block;height:100%;background:#12509A;border-radius:6px;}
+  .nt-compres{margin-top:12px;display:flex;align-items:center;gap:10px;}
+  .nt-compres-sel{flex:1;padding:9px 12px;border:1.5px solid #E2E5EA;border-radius:9px;font-size:13px;font-weight:700;color:#1D2A3D;background:#fff;cursor:pointer;outline:none;font-family:inherit;}
+  .nt-compres-sel:focus{border-color:#12509A;}
+  .nt-compres-sel.ap{background:#EEF9E8;border-color:#CDE8C0;color:#2E8B00;}
+  .nt-compres-sel.lock{cursor:default;appearance:none;-webkit-appearance:none;}
+  .nt-compres-lock{color:#2E8B00;display:flex;align-items:center;flex-shrink:0;}
+  .nt-compres-lock svg{width:16px;height:16px;}
   .nt-help-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-right:8px;white-space:nowrap;}
   .nt-help-btn:hover{background:rgba(255,255,255,.3);}
   .nt-help-btn svg{width:15px;height:15px;}
@@ -1589,7 +1596,7 @@ const NT_COMPS = ['Arte','Ciências','Diversidade Afro e Indígena','Educação 
 let ntBim = 1; // 1..4 = bimestres, 5 = Média Final
 let ntMat = null;
 let ntStore = {}; // ntStore[mat][ci][bim] = nota editada
-function ntNotaBase(ci, bim){ return 0; }
+function ntNotaBase(ci, bim){ let v = (ci*4 + bim*6 + 1) % 11; if (v < 3) v += 3; return v; }
 function ntGet(ci, bim){ const s = ntStore[ntMat]; if (s && s[ci] && s[ci][bim] != null) return s[ci][bim]; return ntNotaBase(ci, bim); }
 function ntSet(ci, bim, v){ if (!ntStore[ntMat]) ntStore[ntMat] = {}; if (!ntStore[ntMat][ci]) ntStore[ntMat][ci] = {}; ntStore[ntMat][ci][bim] = v; }
 function ntMediaFinal(ci){ let s=0; for(let b=1;b<=4;b++) s += ntGet(ci,b); return s/4; }
@@ -1639,6 +1646,25 @@ let ntResultadoStore = {}; // ntResultadoStore[mat] = resultado escolhido
 function ntMediaGeral(){ let s=0; for(let ci=0;ci<NT_COMPS.length;ci++) s += ntMediaFinal(ci); return s/NT_COMPS.length; }
 function ntResultadoAuto(){ return ntMediaGeral() >= 6 ? 'Aprovado' : 'Reprovado'; }
 function setNtResultado(v){ ntResultadoStore[ntMat] = v; renderNotasAluno(); }
+let ntResCompStore = {}; // ntResCompStore[mat][ci] = resultado da disciplina
+function setNtResComp(ci, v){ if (!ntResCompStore[ntMat]) ntResCompStore[ntMat] = {}; ntResCompStore[ntMat][ci] = v; }
+function ntCompResHTML(ci){
+  const aprovado = ntMediaFinal(ci) >= 6;
+  let atual, opts, lock;
+  if (aprovado) {
+    atual = 'Aprovado'; opts = ['Aprovado']; lock = true;
+  } else {
+    atual = (ntResCompStore[ntMat] && ntResCompStore[ntMat][ci]) || 'Reprovado';
+    if (atual === 'Aprovado') atual = 'Reprovado';
+    opts = NT_RESULTADOS.filter(r => r !== 'Aprovado'); lock = false;
+  }
+  return '<div class="nt-compres">'
+    + '<select class="nt-compres-sel' + (lock ? ' lock ap' : '') + '" onchange="setNtResComp(' + ci + ',this.value)"' + (lock ? ' disabled' : '') + '>'
+    + opts.map(r => '<option' + (r === atual ? ' selected' : '') + '>' + r + '</option>').join('')
+    + '</select>'
+    + (lock ? '<span class="nt-compres-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>' : '')
+    + '</div>';
+}
 function closeNotasAluno(){
   document.getElementById('ntOverlay').classList.remove('open');
   document.getElementById('ntPanel').classList.remove('open');
@@ -1676,11 +1702,13 @@ function renderNotasAluno(){
     const scoreCell = editavel
       ? '<div class="nt-al-score-edit"><input class="nt-al-inp" type="text" inputmode="decimal" value="' + valTxt + '" oninput="onNtInput(' + ci + ',' + ntBim + ',this)" onchange="this.value=ntGet(' + ci + ',' + ntBim + ').toFixed(2).replace(String.fromCharCode(46),String.fromCharCode(44))"><span class="max"> / 10,00</span></div>'
       : '<div class="nt-al-score' + zero + '">' + valTxt + '<span class="max"> / 10,00</span></div>';
+    const resCell = ntBim === 5 ? ntCompResHTML(ci) : '';
     return '<div class="nt-al-item"><div class="nt-al-top">'
       + '<div class="nt-al-ic" style="background:' + ic.bg + ';color:' + ic.fg + '">' + ic.svg + '</div>'
       + '<div class="nt-al-name">' + comp + '</div>'
       + scoreCell
-      + '</div><div class="nt-al-bar"><span id="ntbar-' + ci + '" style="width:' + pct + '%"></span></div></div>';
+      + '</div><div class="nt-al-bar"><span id="ntbar-' + ci + '" style="width:' + pct + '%"></span></div>'
+      + resCell + '</div>';
   }).join('');
 }
 
