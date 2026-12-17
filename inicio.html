@@ -608,21 +608,21 @@
   .nt-help-head-ic svg{width:20px;height:20px;}
   .nt-help-ttl{flex:1;font-size:17px;font-weight:800;color:#12223A;}
   .nt-help-x{background:none;border:none;font-size:26px;color:#9AA3B2;cursor:pointer;line-height:1;}
-  .nt-help-body{padding:18px 20px 22px;}
-  .nt-help-lead{font-size:14px;color:#3a4759;line-height:1.5;margin:0 0 16px;}
-  .nt-help-card{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:13px 15px;margin-bottom:10px;}
-  .nt-help-card.ok{background:#EEF9E8;}
-  .nt-help-card.no{background:#FDEEEA;}
-  .nt-help-card-ic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;}
-  .nt-help-card-ic svg{width:17px;height:17px;}
-  .nt-help-card.ok .nt-help-card-ic{background:#3FA535;}
-  .nt-help-card.no .nt-help-card-ic{background:#D8503A;}
-  .nt-help-card b{display:block;font-size:14.5px;color:#12223A;margin-bottom:2px;}
-  .nt-help-card span{font-size:13px;color:#4a5667;line-height:1.5;}
-  .nt-help-note{display:flex;gap:12px;align-items:center;font-size:13px;color:#4a5668;line-height:1.5;margin-top:12px;background:#F6F7F9;border:1px solid #E7E9ED;border-radius:12px;padding:12px 14px;}
-  .nt-note-ic{width:30px;height:30px;border-radius:50%;background:#ECEEF2;color:#7A8597;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-  .nt-note-ic svg{width:16px;height:16px;}
-  .nt-help-note b{color:#2A3647;}
+  .nt-help-body{padding:20px 22px 24px;}
+  .nt-help-lead{font-size:13.5px;color:#5a6577;line-height:1.55;margin:0 0 18px;}
+  .nt-help-list{border:1px solid #ECEEF2;border-radius:14px;overflow:hidden;}
+  .nt-help-row{display:flex;gap:13px;align-items:flex-start;padding:15px 16px;}
+  .nt-help-row + .nt-help-row{border-top:1px solid #F0F1F4;}
+  .nt-help-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+  .nt-help-dot.ok{background:#3FA535;}
+  .nt-help-dot.no{background:#D8503A;}
+  .nt-help-dot.info{background:#2E6FD6;}
+  .nt-help-dot.alt{background:#C98A1E;}
+  .nt-help-dot.pend{background:#9AA3B2;}
+  .nt-help-txt{min-width:0;}
+  .nt-help-txt b{display:block;font-size:14px;color:#1D2A3D;margin-bottom:2px;font-weight:800;}
+  .nt-help-txt span{display:block;font-size:12.5px;color:#6a7484;line-height:1.5;}
+  .nt-help-txt span b{display:inline;font-size:inherit;color:#3a4759;font-weight:700;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -2332,18 +2332,14 @@ function imprimirFicha(){
       <button class="nt-help-x" onclick="fecharComoFunciona()">×</button>
     </div>
     <div class="nt-help-body">
-      <p class="nt-help-lead">Os alunos são <b>aprovados ou reprovados automaticamente</b> pelo sistema, conforme a média final.</p>
-      <div class="nt-help-card ok">
-        <div class="nt-help-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <div><b>Aprovado</b><span>Quando a média final for <b>igual ou acima de 6,0</b>.</span></div>
+      <p class="nt-help-lead">O resultado final é definido automaticamente pelo sistema, de acordo com a média do aluno:</p>
+      <div class="nt-help-list">
+        <div class="nt-help-row"><span class="nt-help-dot ok"></span><div class="nt-help-txt"><b>Aprovado</b><span>Média final <b>igual ou acima de 6,0</b>.</span></div></div>
+        <div class="nt-help-row"><span class="nt-help-dot no"></span><div class="nt-help-txt"><b>Reprovado</b><span>Média <b>abaixo de 6,0</b>, ou reprovação na recuperação final.</span></div></div>
+        <div class="nt-help-row"><span class="nt-help-dot info"></span><div class="nt-help-txt"><b>Conselho de classe</b><span>Em caso de reprovação, o resultado pode ser ajustado se o aluno for aprovado pelo conselho.</span></div></div>
+        <div class="nt-help-row"><span class="nt-help-dot alt"></span><div class="nt-help-txt"><b>Desistente ou Transferido</b><span>Para alunos que deixaram ou mudaram de escola.</span></div></div>
+        <div class="nt-help-row"><span class="nt-help-dot pend"></span><div class="nt-help-txt"><b>Resultado pendente</b><span>As notas da disciplina ainda não foram lançadas.</span></div></div>
       </div>
-      <div class="nt-help-card no">
-        <div class="nt-help-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
-        <div><b>Reprovado</b><span>Quando a média for <b>abaixo de 6,0</b> ou o aluno não atingir a nota na <b>recuperação final</b>.</span></div>
-      </div>
-      <div class="nt-help-note"><span class="nt-note-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span>Em caso de reprovação, o resultado pode ser alterado se o aluno for <b>aprovado pelo conselho de classe</b>.</span></div>
-      <div class="nt-help-note alt"><span class="nt-note-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span><span>Os resultados <b>Desistente</b> e <b>Transferido</b> também estão disponíveis.</span></div>
-      <div class="nt-help-note pend"><span class="nt-note-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 7 12 12 15 14"/></svg></span><span><b>Resultado pendente:</b> aparece enquanto as notas da disciplina <b>ainda não foram lançadas</b>. Assim que forem, o resultado é calculado automaticamente.</span></div>
     </div>
   </div>
 </div>
