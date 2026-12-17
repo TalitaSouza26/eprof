@@ -562,6 +562,40 @@
   .nt-al-inp:focus{border-color:#12509A;box-shadow:0 0 0 3px rgba(18,80,154,.12);}
   .nt-al-bar{height:8px;background:#E7EAF0;border-radius:6px;margin-top:10px;overflow:hidden;}
   .nt-al-bar>span{display:block;height:100%;background:#12509A;border-radius:6px;}
+  .nt-help-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-right:8px;white-space:nowrap;}
+  .nt-help-btn:hover{background:rgba(255,255,255,.3);}
+  .nt-help-btn svg{width:15px;height:15px;}
+  .nt-result-box{background:#fff;border:1px solid #E8EBF1;border-radius:14px;padding:16px 18px;margin-bottom:16px;}
+  .nt-result-lbl{font-size:13px;font-weight:700;color:#5B6472;margin-bottom:10px;}
+  .nt-result-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .nt-result-sel{flex:1;min-width:160px;padding:11px 14px;border:1.5px solid #E2E5EA;border-radius:10px;font-size:14px;font-weight:700;color:#1D2A3D;background:#fff;cursor:pointer;outline:none;font-family:inherit;}
+  .nt-result-sel:focus{border-color:#12509A;}
+  .nt-result-pill{border-radius:20px;font-size:12.5px;font-weight:800;padding:6px 16px;white-space:nowrap;}
+  .nt-result-pill.ap{background:#D8F3CC;color:#2E8B00;}
+  .nt-result-pill.re{background:#FBE0D8;color:#C0492B;}
+  .nt-help-overlay{position:fixed;inset:0;background:rgba(15,23,32,.55);z-index:6000;display:none;align-items:center;justify-content:center;padding:20px;}
+  .nt-help-overlay.open{display:flex;}
+  .nt-help-box{background:#fff;border-radius:18px;width:560px;max-width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);}
+  .nt-help-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid #EEF0F4;}
+  .nt-help-head-ic{width:38px;height:38px;border-radius:10px;background:#FDEEE8;color:#ED6939;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .nt-help-head-ic svg{width:20px;height:20px;}
+  .nt-help-ttl{flex:1;font-size:17px;font-weight:800;color:#12223A;}
+  .nt-help-x{background:none;border:none;font-size:26px;color:#9AA3B2;cursor:pointer;line-height:1;}
+  .nt-help-body{padding:18px 20px 22px;}
+  .nt-help-lead{font-size:14px;color:#3a4759;line-height:1.5;margin:0 0 16px;}
+  .nt-help-card{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:13px 15px;margin-bottom:10px;}
+  .nt-help-card.ok{background:#EEF9E8;}
+  .nt-help-card.no{background:#FDEEEA;}
+  .nt-help-card-ic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;}
+  .nt-help-card-ic svg{width:17px;height:17px;}
+  .nt-help-card.ok .nt-help-card-ic{background:#3FA535;}
+  .nt-help-card.no .nt-help-card-ic{background:#D8503A;}
+  .nt-help-card b{display:block;font-size:14.5px;color:#12223A;margin-bottom:2px;}
+  .nt-help-card span{font-size:13px;color:#4a5667;line-height:1.5;}
+  .nt-help-note{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#5B7CA0;line-height:1.5;margin-top:12px;}
+  .nt-help-note svg{width:18px;height:18px;flex-shrink:0;margin-top:1px;}
+  .nt-help-note b{color:#12223A;}
+  .nt-help-note.alt{color:#8a5a2a;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -1592,6 +1626,13 @@ function abrirNotasAluno(){
   document.getElementById('ntPanel').classList.add('open');
 }
 function trocarNtBim(n){ ntBim = n; renderNotasAluno(); }
+function abrirComoFunciona(){ document.getElementById('ntHelpModal').classList.add('open'); }
+function fecharComoFunciona(){ document.getElementById('ntHelpModal').classList.remove('open'); }
+const NT_RESULTADOS = ['Aprovado','Reprovado','Aprovado pelo Conselho','Reprovado pelo Conselho','Desistente','Transferido'];
+let ntResultadoStore = {}; // ntResultadoStore[mat] = resultado escolhido
+function ntMediaGeral(){ let s=0; for(let ci=0;ci<NT_COMPS.length;ci++) s += ntMediaFinal(ci); return s/NT_COMPS.length; }
+function ntResultadoAuto(){ return ntMediaGeral() >= 6 ? 'Aprovado' : 'Reprovado'; }
+function setNtResultado(v){ ntResultadoStore[ntMat] = v; renderNotasAluno(); }
 function closeNotasAluno(){
   document.getElementById('ntOverlay').classList.remove('open');
   document.getElementById('ntPanel').classList.remove('open');
@@ -1601,7 +1642,19 @@ function renderNotasAluno(){
   document.getElementById('ntTabs').innerHTML = tabs.map((t,i) =>
     '<span class="rp-tab' + (ntBim===i+1 ? ' active' : '') + '" onclick="trocarNtBim(' + (i+1) + ')">' + t + '</span>').join('');
   const editavel = ntBim !== 5;
-  document.getElementById('ntBody').innerHTML = NT_COMPS.map((comp, ci) => {
+  let resultHTML = '';
+  if (ntBim === 5) {
+    const atual = ntResultadoStore[ntMat] || ntResultadoAuto();
+    const pillCls = /reprov/i.test(atual) ? 're' : (/aprov/i.test(atual) ? 'ap' : 're');
+    resultHTML = '<div class="nt-result-box"><div class="nt-result-lbl">Resultado final do aluno</div>'
+      + '<div class="nt-result-row">'
+      + '<select class="nt-result-sel" onchange="setNtResultado(this.value)">'
+      + NT_RESULTADOS.map(r => '<option' + (r === atual ? ' selected' : '') + '>' + r + '</option>').join('')
+      + '</select>'
+      + '<span class="nt-result-pill ' + pillCls + '">Média geral: ' + ntMediaGeral().toFixed(2).replace('.', ',') + '</span>'
+      + '</div></div>';
+  }
+  document.getElementById('ntBody').innerHTML = resultHTML + NT_COMPS.map((comp, ci) => {
     const nota = ntBim === 5 ? ntMediaFinal(ci) : ntGet(ci, ntBim);
     const ic = ntIcon(comp);
     const pct = nota / 10 * 100;
@@ -2190,10 +2243,35 @@ function imprimirFicha(){
       <div class="rp-head-name" id="ntName">Aluno</div>
       <div class="rp-head-turma" id="ntTurma">Turma:</div>
     </div>
+    <button class="nt-help-btn" onclick="abrirComoFunciona()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Como funciona?</button>
     <button class="rp-close" onclick="closeNotasAluno()">×</button>
   </div>
   <div class="rp-tabs" id="ntTabs"></div>
   <div class="rp-body" id="ntBody"></div>
+</div>
+
+<!-- COMO FUNCIONA: regras de resultado -->
+<div class="nt-help-overlay" id="ntHelpModal" onclick="if(event.target===this)fecharComoFunciona()">
+  <div class="nt-help-box">
+    <div class="nt-help-head">
+      <div class="nt-help-head-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="nt-help-ttl">Como funciona o resultado final</div>
+      <button class="nt-help-x" onclick="fecharComoFunciona()">×</button>
+    </div>
+    <div class="nt-help-body">
+      <p class="nt-help-lead">Os alunos são <b>aprovados ou reprovados automaticamente</b> pelo sistema, conforme a média final.</p>
+      <div class="nt-help-card ok">
+        <div class="nt-help-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div><b>Aprovado</b><span>Quando a média final for <b>igual ou acima de 6,0</b>.</span></div>
+      </div>
+      <div class="nt-help-card no">
+        <div class="nt-help-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        <div><b>Reprovado</b><span>Quando a média for <b>abaixo de 6,0</b> ou o aluno não atingir a nota na <b>recuperação final</b>.</span></div>
+      </div>
+      <div class="nt-help-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Em caso de reprovação, o resultado pode ser alterado se o aluno for <b>aprovado pelo conselho de classe</b>.</span></div>
+      <div class="nt-help-note alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg><span>Os resultados <b>Desistente</b> e <b>Transferido</b> também estão disponíveis.</span></div>
+    </div>
+  </div>
 </div>
 
 </body>
