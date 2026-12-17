@@ -548,7 +548,24 @@
   .rp-tab{padding:14px 16px;font-size:14px;color:#8A94A6;cursor:pointer;border-bottom:3px solid transparent;font-weight:600;white-space:nowrap;}
   .rp-tab.active{color:#F26522;border-bottom-color:#F26522;}
   .rp-body{flex:1;overflow-y:auto;padding:22px;}
-  .nt-al-item{background:#F7F8FA;border:1px solid #EEF0F3;border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+  .nt-al-item{background:#F7F8FA;border:1px solid #EEF0F3;border-radius:14px;padding:14px 16px;margin-bottom:12px;cursor:pointer;transition:border-color .15s;}
+  .nt-al-item:hover{border-color:#D9DEE7;}
+  .nt-al-item.open{background:#fff;border-color:#D9DEE7;}
+  .nt-al-chev{width:16px;height:16px;color:#B6BCC6;flex-shrink:0;transition:transform .18s;}
+  .nt-al-item.open .nt-al-chev{transform:rotate(90deg);color:#ED6939;}
+  .nt-det{margin-top:14px;padding-top:12px;border-top:1px dashed #E2E5EA;}
+  .nt-det-row{display:flex;justify-content:space-between;align-items:center;padding:7px 2px;font-size:14px;color:#5B6472;font-weight:600;}
+  .nt-det-row + .nt-det-row{border-top:1px solid #F2F4F7;}
+  .nt-det-v{font-weight:800;}
+  .nt-det-v.ok{color:#12509A;}
+  .nt-det-v.low{color:#D84727;}
+  .nt-det-v.na{color:#9AA3B2;}
+  .nt-det-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #EEF0F3;flex-wrap:wrap;}
+  .nt-det-info{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#8A94A6;font-weight:600;}
+  .nt-det-info svg{width:15px;height:15px;}
+  .nt-det-undo{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #ED6939;color:#ED6939;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .nt-det-undo:hover{background:#FDEEE8;}
+  .nt-det-undo svg{width:14px;height:14px;}
   .nt-al-top{display:flex;align-items:center;gap:12px;}
   .nt-al-ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .nt-al-ic svg{width:20px;height:20px;}
@@ -1630,7 +1647,7 @@ function ntIcon(name){
 }
 function abrirNotasAluno(){
   const a = daAlunoAtual; if (!a) return;
-  ntBim = 1; ntMat = a.mat;
+  ntBim = 1; ntMat = a.mat; ntExpand = {};
   document.getElementById('ntAv').textContent = (a.nome || 'A')[0];
   document.getElementById('ntName').textContent = a.nome;
   document.getElementById('ntTurma').textContent = 'Turma: ' + (a.sem ? 'Sem turma' : a.turma);
@@ -1647,7 +1664,27 @@ function ntMediaGeral(){ let s=0; for(let ci=0;ci<NT_COMPS.length;ci++) s += ntM
 function ntResultadoAuto(){ return ntMediaGeral() >= 6 ? 'Aprovado' : 'Reprovado'; }
 function setNtResultado(v){ ntResultadoStore[ntMat] = v; renderNotasAluno(); }
 let ntResCompStore = {}; // ntResCompStore[mat][ci] = resultado da disciplina
+let ntExpand = {}; // ntExpand[ci] = true (disciplina expandida)
 function setNtResComp(ci, v){ if (!ntResCompStore[ntMat]) ntResCompStore[ntMat] = {}; ntResCompStore[ntMat][ci] = v; }
+function ntToggle(ci){ ntExpand[ci] = !ntExpand[ci]; renderNotasAluno(); }
+function ntDesfazer(ci){ for (let b=1;b<=4;b++) ntSet(ci, b, 0); renderNotasAluno(); }
+function ntDetalheHTML(ci){
+  const linhas = [
+    ['I Bimestre', ntGet(ci,1)], ['II Bimestre', ntGet(ci,2)],
+    ['III Bimestre', ntGet(ci,3)], ['IV Bimestre', ntGet(ci,4)],
+    ['Rec Final', null], ['Média Final', ntMediaFinal(ci)],
+  ];
+  const rows = linhas.map(([lbl, v]) => {
+    const vTxt = v == null ? '—' : v.toFixed(2).replace('.', ',');
+    const cls = v == null ? 'na' : (v >= 6 ? 'ok' : 'low');
+    return '<div class="nt-det-row"><span>' + lbl + '</span><span class="nt-det-v ' + cls + '">' + vTxt + '</span></div>';
+  }).join('');
+  return '<div class="nt-det">' + rows
+    + '<div class="nt-det-foot">'
+    + '<span class="nt-det-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg> Nota inserida pelo secretário</span>'
+    + '<button class="nt-det-undo" onclick="event.stopPropagation();ntDesfazer(' + ci + ')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg> Desfazer</button>'
+    + '</div></div>';
+}
 function ntCompResHTML(ci){
   const aprovado = ntMediaFinal(ci) >= 6;
   let atual, opts, lock;
@@ -1659,7 +1696,7 @@ function ntCompResHTML(ci){
     opts = NT_RESULTADOS.filter(r => r !== 'Aprovado'); lock = false;
   }
   return '<div class="nt-compres">'
-    + '<select class="nt-compres-sel' + (lock ? ' lock ap' : '') + '" onchange="setNtResComp(' + ci + ',this.value)"' + (lock ? ' disabled' : '') + '>'
+    + '<select class="nt-compres-sel' + (lock ? ' lock ap' : '') + '" onclick="event.stopPropagation()" onchange="setNtResComp(' + ci + ',this.value)"' + (lock ? ' disabled' : '') + '>'
     + opts.map(r => '<option' + (r === atual ? ' selected' : '') + '>' + r + '</option>').join('')
     + '</select>'
     + (lock ? '<span class="nt-compres-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>' : '')
@@ -1700,15 +1737,18 @@ function renderNotasAluno(){
     const zero = nota === 0 ? ' zero' : '';
     const valTxt = nota.toFixed(2).replace('.', ',');
     const scoreCell = editavel
-      ? '<div class="nt-al-score-edit"><input class="nt-al-inp" type="text" inputmode="decimal" value="' + valTxt + '" oninput="onNtInput(' + ci + ',' + ntBim + ',this)" onchange="this.value=ntGet(' + ci + ',' + ntBim + ').toFixed(2).replace(String.fromCharCode(46),String.fromCharCode(44))"><span class="max"> / 10,00</span></div>'
+      ? '<div class="nt-al-score-edit"><input class="nt-al-inp" type="text" inputmode="decimal" onclick="event.stopPropagation()" value="' + valTxt + '" oninput="onNtInput(' + ci + ',' + ntBim + ',this)" onchange="this.value=ntGet(' + ci + ',' + ntBim + ').toFixed(2).replace(String.fromCharCode(46),String.fromCharCode(44))"><span class="max"> / 10,00</span></div>'
       : '<div class="nt-al-score' + zero + '">' + valTxt + '<span class="max"> / 10,00</span></div>';
     const resCell = ntBim === 5 ? ntCompResHTML(ci) : '';
-    return '<div class="nt-al-item"><div class="nt-al-top">'
+    const aberto = !!ntExpand[ci];
+    const detCell = aberto ? ntDetalheHTML(ci) : '';
+    return '<div class="nt-al-item' + (aberto ? ' open' : '') + '" onclick="ntToggle(' + ci + ')"><div class="nt-al-top">'
       + '<div class="nt-al-ic" style="background:' + ic.bg + ';color:' + ic.fg + '">' + ic.svg + '</div>'
       + '<div class="nt-al-name">' + comp + '</div>'
       + scoreCell
+      + '<svg class="nt-al-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>'
       + '</div><div class="nt-al-bar"><span id="ntbar-' + ci + '" style="width:' + pct + '%"></span></div>'
-      + resCell + '</div>';
+      + resCell + detCell + '</div>';
   }).join('');
 }
 
