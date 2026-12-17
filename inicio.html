@@ -1549,7 +1549,7 @@ const NT_COMPS = ['Arte','Ciências','Diversidade Afro e Indígena','Educação 
 let ntBim = 1; // 1..4 = bimestres, 5 = Média Final
 let ntMat = null;
 let ntStore = {}; // ntStore[mat][ci][bim] = nota editada
-function ntNotaBase(ci, bim){ const r = (ci*5 + bim*3 + 7) % 11; return r > 10 ? 10 : (r < 5 ? 0 : r); }
+function ntNotaBase(ci, bim){ return 0; }
 function ntGet(ci, bim){ const s = ntStore[ntMat]; if (s && s[ci] && s[ci][bim] != null) return s[ci][bim]; return ntNotaBase(ci, bim); }
 function ntSet(ci, bim, v){ if (!ntStore[ntMat]) ntStore[ntMat] = {}; if (!ntStore[ntMat][ci]) ntStore[ntMat][ci] = {}; ntStore[ntMat][ci][bim] = v; }
 function ntMediaFinal(ci){ let s=0; for(let b=1;b<=4;b++) s += ntGet(ci,b); return s/4; }
