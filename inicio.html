@@ -1673,7 +1673,7 @@ function ntDetalheHTML(ci){
     const linhas = [
       ['I Bimestre', ntGet(ci,1)], ['II Bimestre', ntGet(ci,2)],
       ['III Bimestre', ntGet(ci,3)], ['IV Bimestre', ntGet(ci,4)],
-      ['Rec Final', null], ['Média Final', ntMediaFinal(ci)],
+      ['Média Final', ntMediaFinal(ci)],
     ];
     rows = linhas.map(([lbl, v]) => {
       const vTxt = v == null ? '—' : v.toFixed(2).replace('.', ',');
