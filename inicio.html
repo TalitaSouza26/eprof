@@ -623,13 +623,12 @@
   .nt-help-txt b{display:block;font-size:14px;color:#1D2A3D;margin-bottom:2px;font-weight:800;}
   .nt-help-txt span{display:block;font-size:12.5px;color:#6a7484;line-height:1.5;}
   .nt-help-txt span b{display:inline;font-size:inherit;color:#3a4759;font-weight:700;}
-  .nt-help-foot{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 15px;background:#FBF4F0;border:1px solid #F4E2D7;border-radius:12px;}
-  .nt-help-foot-ic{width:30px;height:30px;border-radius:8px;background:#FBE1D4;color:#ED6939;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-  .nt-help-foot-ic svg{width:16px;height:16px;}
-  .nt-help-foot-ttl{font-size:13px;font-weight:800;color:#2A3647;margin-bottom:5px;}
-  .nt-help-foot p{margin:0 0 4px;font-size:12.5px;color:#6a5a50;line-height:1.5;}
-  .nt-help-foot p:last-child{margin-bottom:0;}
-  .nt-help-foot b{color:#4a3a30;font-weight:700;}
+  .nt-help-foot{margin-top:18px;padding-top:16px;border-top:1px solid #ECEEF2;}
+  .nt-help-foot-ttl{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#2A3647;margin-bottom:8px;}
+  .nt-help-foot-ttl svg{width:15px;height:15px;color:#9AA3B2;flex-shrink:0;}
+  .nt-help-foot p{margin:0;font-size:12.5px;color:#6a7484;line-height:1.55;}
+  .nt-help-foot p + p{margin-top:5px;}
+  .nt-help-foot b{color:#3a4759;font-weight:700;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -2347,7 +2346,7 @@ function imprimirFicha(){
         <div class="nt-help-row"><span class="nt-help-dot no"></span><div class="nt-help-txt"><b>Média não alcançada</b><span>Média <b>abaixo de 6,0</b>. O aluno é reprovado automaticamente, mas o resultado pode ser ajustado se for <b>aprovado pelo conselho</b>.</span></div></div>
         <div class="nt-help-row"><span class="nt-help-dot pend"></span><div class="nt-help-txt"><b>Resultado pendente</b><span>Aparece quando <b>alguma média bimestral</b> ainda não foi lançada.</span></div></div>
       </div>
-      <div class="nt-help-foot"><span class="nt-help-foot-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span><div><div class="nt-help-foot-ttl">Quem lança e altera as médias</div><p>As médias são lançadas pelo <b>secretário</b>. Após o lançamento, a nota fica <b>bloqueada</b> — o professor não consegue alterá-la.</p><p>Para liberar a edição ao professor, o secretário precisa <b>desfazer o lançamento</b>.</p></div></div>
+      <div class="nt-help-foot"><div class="nt-help-foot-ttl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Quem lança e altera as médias</div><p>As médias são lançadas pelo <b>secretário</b>. Após o lançamento, a nota fica <b>bloqueada</b> e o professor não consegue alterá-la.</p><p>Para o professor editar novamente, o secretário precisa <b>desfazer o lançamento</b>.</p></div>
     </div>
   </div>
 </div>
