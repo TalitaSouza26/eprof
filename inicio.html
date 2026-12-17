@@ -592,10 +592,12 @@
   .nt-help-card.no .nt-help-card-ic{background:#D8503A;}
   .nt-help-card b{display:block;font-size:14.5px;color:#12223A;margin-bottom:2px;}
   .nt-help-card span{font-size:13px;color:#4a5667;line-height:1.5;}
-  .nt-help-note{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#5B7CA0;line-height:1.5;margin-top:12px;}
-  .nt-help-note svg{width:18px;height:18px;flex-shrink:0;margin-top:1px;}
+  .nt-help-note{display:flex;gap:12px;align-items:center;font-size:13px;color:#3a4759;line-height:1.5;margin-top:12px;background:#F4F7FB;border:1px solid #E7EDF3;border-radius:12px;padding:12px 14px;}
+  .nt-note-ic{width:30px;height:30px;border-radius:50%;background:#E6EFF7;color:#12509A;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .nt-note-ic svg{width:16px;height:16px;}
   .nt-help-note b{color:#12223A;}
-  .nt-help-note.alt{color:#8a5a2a;}
+  .nt-help-note.alt{background:#FBF4EC;border-color:#F0E2CE;color:#5a4a33;}
+  .nt-help-note.alt .nt-note-ic{background:#F6E6CF;color:#B5790F;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -2266,8 +2268,8 @@ function imprimirFicha(){
         <div class="nt-help-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
         <div><b>Reprovado</b><span>Quando a média for <b>abaixo de 6,0</b> ou o aluno não atingir a nota na <b>recuperação final</b>.</span></div>
       </div>
-      <div class="nt-help-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Em caso de reprovação, o resultado pode ser alterado se o aluno for <b>aprovado pelo conselho de classe</b>.</span></div>
-      <div class="nt-help-note alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg><span>Os resultados <b>Desistente</b> e <b>Transferido</b> também estão disponíveis.</span></div>
+      <div class="nt-help-note"><span class="nt-note-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span>Em caso de reprovação, o resultado pode ser alterado se o aluno for <b>aprovado pelo conselho de classe</b>.</span></div>
+      <div class="nt-help-note alt"><span class="nt-note-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span><span>Os resultados <b>Desistente</b> e <b>Transferido</b> também estão disponíveis.</span></div>
     </div>
   </div>
 </div>
