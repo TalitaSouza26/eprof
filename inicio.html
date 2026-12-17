@@ -635,6 +635,9 @@
   .nt-help-foot p{margin:0;font-size:12.5px;color:#64707f;line-height:1.55;padding-left:38px;}
   .nt-help-foot p + p{margin-top:7px;}
   .nt-help-foot b{color:#3a4759;font-weight:700;}
+  .nt-help-tip{display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:12px;color:#7a8597;line-height:1.5;}
+  .nt-help-tip svg{width:15px;height:15px;color:#9AA3B2;flex-shrink:0;margin-top:1px;}
+  .nt-help-tip b{color:#3a4759;font-weight:700;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -2353,6 +2356,7 @@ function imprimirFicha(){
         <div class="nt-help-row"><span class="nt-help-dot no"></span><div class="nt-help-txt"><b>Média não alcançada</b><span>Média <b>abaixo de 6,0</b>. O aluno é reprovado automaticamente, mas o resultado pode ser ajustado se for <b>aprovado pelo conselho</b>.</span></div></div>
         <div class="nt-help-row"><span class="nt-help-dot pend"></span><div class="nt-help-txt"><b>Resultado pendente</b><span>Aparece quando <b>alguma média bimestral</b> ainda não foi lançada.</span></div></div>
       </div>
+      <p class="nt-help-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>A média exibida é sempre <b>arredondada para o 0,5 mais próximo</b> — ex.: 6,1 → 6,0 · 6,3 → 6,5 · 6,8 → 7,0.</span></p>
     </div>
   </div>
 </div>
