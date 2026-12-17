@@ -1687,9 +1687,11 @@ function ntDetalheHTML(ci){
   return '<div class="nt-det">' + rows + foot + '</div>';
 }
 function ntCompBadge(ci){
+  let pendente = false;
+  for (let b = 1; b <= 4; b++) { if (ntGet(ci, b) === 0) pendente = true; }
   const media = ntMediaFinal(ci);
   let cls, txt;
-  if (media === 0) { cls = 'pend'; txt = 'Resultado pendente'; }
+  if (pendente) { cls = 'pend'; txt = 'Resultado pendente'; }
   else if (media >= 6) { cls = 'ok'; txt = 'Média alcançada'; }
   else { cls = 'low'; txt = 'Média não alcançada'; }
   return '<span class="nt-badge ' + cls + '">' + txt + '</span>';
@@ -2338,7 +2340,7 @@ function imprimirFicha(){
         <div class="nt-help-row"><span class="nt-help-dot no"></span><div class="nt-help-txt"><b>Reprovado</b><span>Média <b>abaixo de 6,0</b>, ou reprovação na recuperação final.</span></div></div>
         <div class="nt-help-row"><span class="nt-help-dot info"></span><div class="nt-help-txt"><b>Conselho de classe</b><span>Em caso de reprovação, o resultado pode ser ajustado se o aluno for aprovado pelo conselho.</span></div></div>
         <div class="nt-help-row"><span class="nt-help-dot alt"></span><div class="nt-help-txt"><b>Desistente ou Transferido</b><span>Para alunos que deixaram ou mudaram de escola.</span></div></div>
-        <div class="nt-help-row"><span class="nt-help-dot pend"></span><div class="nt-help-txt"><b>Resultado pendente</b><span>As notas da disciplina ainda não foram lançadas.</span></div></div>
+        <div class="nt-help-row"><span class="nt-help-dot pend"></span><div class="nt-help-txt"><b>Resultado pendente</b><span>Aparece quando <b>alguma média bimestral</b> ainda não foi lançada.</span></div></div>
       </div>
     </div>
   </div>
