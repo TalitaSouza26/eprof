@@ -561,6 +561,7 @@
   .nt-det-v.low{color:#D84727;}
   .nt-det-v.na{color:#9AA3B2;}
   .nt-det-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #EEF0F3;flex-wrap:wrap;}
+  .nt-det-foot.bare{margin-top:0;padding-top:0;border-top:none;}
   .nt-det-info{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#8A94A6;font-weight:600;}
   .nt-det-info svg{width:15px;height:15px;}
   .nt-det-undo{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #ED6939;color:#ED6939;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}
@@ -1668,21 +1669,26 @@ let ntExpand = {}; // ntExpand[ci] = true (disciplina expandida)
 function setNtResComp(ci, v){ if (!ntResCompStore[ntMat]) ntResCompStore[ntMat] = {}; ntResCompStore[ntMat][ci] = v; }
 function ntToggle(ci){ ntExpand[ci] = !ntExpand[ci]; renderNotasAluno(); }
 function ntDesfazer(ci){ for (let b=1;b<=4;b++) ntSet(ci, b, 0); renderNotasAluno(); }
+function ntDesfazerBim(ci, bim){ ntSet(ci, bim, 0); renderNotasAluno(); }
 function ntDetalheHTML(ci){
-  const linhas = [
-    ['I Bimestre', ntGet(ci,1)], ['II Bimestre', ntGet(ci,2)],
-    ['III Bimestre', ntGet(ci,3)], ['IV Bimestre', ntGet(ci,4)],
-    ['Rec Final', null], ['Média Final', ntMediaFinal(ci)],
-  ];
-  const rows = linhas.map(([lbl, v]) => {
-    const vTxt = v == null ? '—' : v.toFixed(2).replace('.', ',');
-    const cls = v == null ? 'na' : (v >= 6 ? 'ok' : 'low');
-    return '<div class="nt-det-row"><span>' + lbl + '</span><span class="nt-det-v ' + cls + '">' + vTxt + '</span></div>';
-  }).join('');
+  let rows = '';
+  if (ntBim === 5) {
+    const linhas = [
+      ['I Bimestre', ntGet(ci,1)], ['II Bimestre', ntGet(ci,2)],
+      ['III Bimestre', ntGet(ci,3)], ['IV Bimestre', ntGet(ci,4)],
+      ['Rec Final', null], ['Média Final', ntMediaFinal(ci)],
+    ];
+    rows = linhas.map(([lbl, v]) => {
+      const vTxt = v == null ? '—' : v.toFixed(2).replace('.', ',');
+      const cls = v == null ? 'na' : (v >= 6 ? 'ok' : 'low');
+      return '<div class="nt-det-row"><span>' + lbl + '</span><span class="nt-det-v ' + cls + '">' + vTxt + '</span></div>';
+    }).join('');
+  }
+  const undo = ntBim === 5 ? 'ntDesfazer(' + ci + ')' : 'ntDesfazerBim(' + ci + ',' + ntBim + ')';
   return '<div class="nt-det">' + rows
-    + '<div class="nt-det-foot">'
+    + '<div class="nt-det-foot' + (rows ? '' : ' bare') + '">'
     + '<span class="nt-det-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg> Nota inserida pelo secretário</span>'
-    + '<button class="nt-det-undo" onclick="event.stopPropagation();ntDesfazer(' + ci + ')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg> Desfazer</button>'
+    + '<button class="nt-det-undo" onclick="event.stopPropagation();' + undo + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg> Desfazer</button>'
     + '</div></div>';
 }
 function ntCompResHTML(ci){
