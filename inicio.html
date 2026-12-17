@@ -556,6 +556,10 @@
   .nt-al-score{font-size:20px;font-weight:800;color:#12509A;white-space:nowrap;}
   .nt-al-score.zero{color:#B6BCC6;}
   .nt-al-score .max{font-size:13px;font-weight:600;color:#B6BCC6;margin-left:2px;}
+  .nt-al-score-edit{display:flex;align-items:baseline;gap:2px;white-space:nowrap;}
+  .nt-al-score-edit .max{font-size:13px;font-weight:600;color:#B6BCC6;}
+  .nt-al-inp{width:60px;text-align:right;font-size:19px;font-weight:800;color:#12509A;border:1.5px solid #D9DEE7;border-radius:8px;padding:5px 8px;outline:none;font-family:inherit;background:#fff;}
+  .nt-al-inp:focus{border-color:#12509A;box-shadow:0 0 0 3px rgba(18,80,154,.12);}
   .nt-al-bar{height:8px;background:#E7EAF0;border-radius:6px;margin-top:10px;overflow:hidden;}
   .nt-al-bar>span{display:block;height:100%;background:#12509A;border-radius:6px;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
@@ -1543,8 +1547,18 @@ function imprimirRelatorio(){
 /* ===== Notas do aluno (por componente / bimestre) ===== */
 const NT_COMPS = ['Arte','Ciências','Diversidade Afro e Indígena','Educação Física','Ensino Religioso','Geografia','História','História de Porto Seguro','Leitura e Produção de Texto','Língua Inglesa','Língua Portuguesa','Matemática'];
 let ntBim = 1; // 1..4 = bimestres, 5 = Média Final
-function ntNotaVal(ci, bim){ const r = (ci*5 + bim*3 + 7) % 11; return r > 10 ? 10 : (r < 5 ? 0 : r); }
-function ntMediaFinal(ci){ let s=0; for(let b=1;b<=4;b++) s += ntNotaVal(ci,b); return s/4; }
+let ntMat = null;
+let ntStore = {}; // ntStore[mat][ci][bim] = nota editada
+function ntNotaBase(ci, bim){ const r = (ci*5 + bim*3 + 7) % 11; return r > 10 ? 10 : (r < 5 ? 0 : r); }
+function ntGet(ci, bim){ const s = ntStore[ntMat]; if (s && s[ci] && s[ci][bim] != null) return s[ci][bim]; return ntNotaBase(ci, bim); }
+function ntSet(ci, bim, v){ if (!ntStore[ntMat]) ntStore[ntMat] = {}; if (!ntStore[ntMat][ci]) ntStore[ntMat][ci] = {}; ntStore[ntMat][ci][bim] = v; }
+function ntMediaFinal(ci){ let s=0; for(let b=1;b<=4;b++) s += ntGet(ci,b); return s/4; }
+function onNtInput(ci, bim, el){
+  let v = String(el.value).replace(',', '.').replace(/[^0-9.]/g, '');
+  let n = parseFloat(v); if (isNaN(n)) n = 0; if (n > 10) n = 10; if (n < 0) n = 0;
+  ntSet(ci, bim, n);
+  const bar = document.getElementById('ntbar-' + ci); if (bar) bar.style.width = (n / 10 * 100) + '%';
+}
 function ntIcon(name){
   const I = {
     book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>',
@@ -1569,7 +1583,7 @@ function ntIcon(name){
 }
 function abrirNotasAluno(){
   const a = daAlunoAtual; if (!a) return;
-  ntBim = 1;
+  ntBim = 1; ntMat = a.mat;
   document.getElementById('ntAv').textContent = (a.nome || 'A')[0];
   document.getElementById('ntName').textContent = a.nome;
   document.getElementById('ntTurma').textContent = 'Turma: ' + (a.sem ? 'Sem turma' : a.turma);
@@ -1586,16 +1600,21 @@ function renderNotasAluno(){
   const tabs = ['I Bimestre','II Bimestre','III Bimestre','IV Bimestre','Média Final'];
   document.getElementById('ntTabs').innerHTML = tabs.map((t,i) =>
     '<span class="rp-tab' + (ntBim===i+1 ? ' active' : '') + '" onclick="trocarNtBim(' + (i+1) + ')">' + t + '</span>').join('');
+  const editavel = ntBim !== 5;
   document.getElementById('ntBody').innerHTML = NT_COMPS.map((comp, ci) => {
-    const nota = ntBim === 5 ? ntMediaFinal(ci) : ntNotaVal(ci, ntBim);
+    const nota = ntBim === 5 ? ntMediaFinal(ci) : ntGet(ci, ntBim);
     const ic = ntIcon(comp);
     const pct = nota / 10 * 100;
     const zero = nota === 0 ? ' zero' : '';
+    const valTxt = nota.toFixed(2).replace('.', ',');
+    const scoreCell = editavel
+      ? '<div class="nt-al-score-edit"><input class="nt-al-inp" type="text" inputmode="decimal" value="' + valTxt + '" oninput="onNtInput(' + ci + ',' + ntBim + ',this)" onchange="this.value=ntGet(' + ci + ',' + ntBim + ').toFixed(2).replace(String.fromCharCode(46),String.fromCharCode(44))"><span class="max"> / 10,00</span></div>'
+      : '<div class="nt-al-score' + zero + '">' + valTxt + '<span class="max"> / 10,00</span></div>';
     return '<div class="nt-al-item"><div class="nt-al-top">'
       + '<div class="nt-al-ic" style="background:' + ic.bg + ';color:' + ic.fg + '">' + ic.svg + '</div>'
       + '<div class="nt-al-name">' + comp + '</div>'
-      + '<div class="nt-al-score' + zero + '">' + nota.toFixed(2).replace('.', ',') + '<span class="max"> / 10,00</span></div>'
-      + '</div><div class="nt-al-bar"><span style="width:' + pct + '%"></span></div></div>';
+      + scoreCell
+      + '</div><div class="nt-al-bar"><span id="ntbar-' + ci + '" style="width:' + pct + '%"></span></div></div>';
   }).join('');
 }
 
