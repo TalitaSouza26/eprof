@@ -570,6 +570,10 @@
   .nt-result-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
   .nt-result-sel{flex:1;min-width:160px;padding:11px 14px;border:1.5px solid #E2E5EA;border-radius:10px;font-size:14px;font-weight:700;color:#1D2A3D;background:#fff;cursor:pointer;outline:none;font-family:inherit;}
   .nt-result-sel:focus{border-color:#12509A;}
+  .nt-result-sel.lock{cursor:default;opacity:1;appearance:none;-webkit-appearance:none;}
+  .nt-result-sel.ap{background:#EEF9E8;border-color:#CDE8C0;color:#2E8B00;}
+  .nt-result-hint{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#2E8B00;white-space:nowrap;}
+  .nt-result-hint svg{width:14px;height:14px;}
   .nt-result-pill{border-radius:20px;font-size:12.5px;font-weight:800;padding:6px 16px;white-space:nowrap;}
   .nt-result-pill.ap{background:#D8F3CC;color:#2E8B00;}
   .nt-result-pill.re{background:#FBE0D8;color:#C0492B;}
@@ -1646,12 +1650,21 @@ function renderNotasAluno(){
   const editavel = ntBim !== 5;
   let resultHTML = '';
   if (ntBim === 5) {
-    const atual = ntResultadoStore[ntMat] || ntResultadoAuto();
+    const aprovado = ntMediaGeral() >= 6;
+    let atual, opts, lock;
+    if (aprovado) {
+      atual = 'Aprovado'; opts = ['Aprovado']; lock = true;
+    } else {
+      atual = ntResultadoStore[ntMat] || 'Reprovado';
+      if (atual === 'Aprovado') atual = 'Reprovado';
+      opts = NT_RESULTADOS.filter(r => r !== 'Aprovado'); lock = false;
+    }
     resultHTML = '<div class="nt-result-box"><div class="nt-result-lbl">Resultado final do aluno</div>'
       + '<div class="nt-result-row">'
-      + '<select class="nt-result-sel" onchange="setNtResultado(this.value)">'
-      + NT_RESULTADOS.map(r => '<option' + (r === atual ? ' selected' : '') + '>' + r + '</option>').join('')
+      + '<select class="nt-result-sel' + (lock ? ' lock ap' : '') + '" onchange="setNtResultado(this.value)"' + (lock ? ' disabled' : '') + '>'
+      + opts.map(r => '<option' + (r === atual ? ' selected' : '') + '>' + r + '</option>').join('')
       + '</select>'
+      + (lock ? '<span class="nt-result-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Definido automaticamente pela média</span>' : '')
       + '</div></div>';
   }
   document.getElementById('ntBody').innerHTML = resultHTML + NT_COMPS.map((comp, ci) => {
