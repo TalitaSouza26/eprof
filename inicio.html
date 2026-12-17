@@ -1645,13 +1645,11 @@ function renderNotasAluno(){
   let resultHTML = '';
   if (ntBim === 5) {
     const atual = ntResultadoStore[ntMat] || ntResultadoAuto();
-    const pillCls = /reprov/i.test(atual) ? 're' : (/aprov/i.test(atual) ? 'ap' : 're');
     resultHTML = '<div class="nt-result-box"><div class="nt-result-lbl">Resultado final do aluno</div>'
       + '<div class="nt-result-row">'
       + '<select class="nt-result-sel" onchange="setNtResultado(this.value)">'
       + NT_RESULTADOS.map(r => '<option' + (r === atual ? ' selected' : '') + '>' + r + '</option>').join('')
       + '</select>'
-      + '<span class="nt-result-pill ' + pillCls + '">Média geral: ' + ntMediaGeral().toFixed(2).replace('.', ',') + '</span>'
       + '</div></div>';
   }
   document.getElementById('ntBody').innerHTML = resultHTML + NT_COMPS.map((comp, ci) => {
