@@ -580,13 +580,10 @@
   .nt-al-inp:focus{border-color:#12509A;box-shadow:0 0 0 3px rgba(18,80,154,.12);}
   .nt-al-bar{height:8px;background:#E7EAF0;border-radius:6px;margin-top:10px;overflow:hidden;}
   .nt-al-bar>span{display:block;height:100%;background:#12509A;border-radius:6px;}
-  .nt-compres{margin-top:12px;display:flex;align-items:center;gap:10px;}
-  .nt-compres-sel{flex:1;padding:9px 12px;border:1.5px solid #E2E5EA;border-radius:9px;font-size:13px;font-weight:700;color:#1D2A3D;background:#fff;cursor:pointer;outline:none;font-family:inherit;}
-  .nt-compres-sel:focus{border-color:#12509A;}
-  .nt-compres-sel.ap{background:#EEF9E8;border-color:#CDE8C0;color:#2E8B00;}
-  .nt-compres-sel.lock{cursor:default;appearance:none;-webkit-appearance:none;}
-  .nt-compres-lock{color:#2E8B00;display:flex;align-items:center;flex-shrink:0;}
-  .nt-compres-lock svg{width:16px;height:16px;}
+  .nt-badge{flex-shrink:0;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;}
+  .nt-badge.ok{background:#EEF9E8;color:#2E8B00;}
+  .nt-badge.low{background:#FDECEC;color:#D64545;}
+  .nt-badge.pend{background:#F1F3F6;color:#7A8597;}
   .nt-help-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-right:8px;white-space:nowrap;}
   .nt-help-btn:hover{background:rgba(255,255,255,.3);}
   .nt-help-btn svg{width:15px;height:15px;}
@@ -1691,22 +1688,13 @@ function ntDetalheHTML(ci){
     + '</div>');
   return '<div class="nt-det">' + rows + foot + '</div>';
 }
-function ntCompResHTML(ci){
-  const aprovado = ntMediaFinal(ci) >= 6;
-  let atual, opts, lock;
-  if (aprovado) {
-    atual = 'Aprovado'; opts = ['Aprovado']; lock = true;
-  } else {
-    atual = (ntResCompStore[ntMat] && ntResCompStore[ntMat][ci]) || 'Reprovado';
-    if (atual === 'Aprovado') atual = 'Reprovado';
-    opts = NT_RESULTADOS.filter(r => r !== 'Aprovado'); lock = false;
-  }
-  return '<div class="nt-compres">'
-    + '<select class="nt-compres-sel' + (lock ? ' lock ap' : '') + '" onclick="event.stopPropagation()" onchange="setNtResComp(' + ci + ',this.value)"' + (lock ? ' disabled' : '') + '>'
-    + opts.map(r => '<option' + (r === atual ? ' selected' : '') + '>' + r + '</option>').join('')
-    + '</select>'
-    + (lock ? '<span class="nt-compres-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>' : '')
-    + '</div>';
+function ntCompBadge(ci){
+  const media = ntMediaFinal(ci);
+  let cls, txt;
+  if (media === 0) { cls = 'pend'; txt = 'Resultado pendente'; }
+  else if (media >= 6) { cls = 'ok'; txt = 'Média alcançada'; }
+  else { cls = 'low'; txt = 'Média não alcançada'; }
+  return '<span class="nt-badge ' + cls + '">' + txt + '</span>';
 }
 function closeNotasAluno(){
   document.getElementById('ntOverlay').classList.remove('open');
@@ -1745,16 +1733,17 @@ function renderNotasAluno(){
     const scoreCell = editavel
       ? '<div class="nt-al-score-edit"><input class="nt-al-inp" type="text" inputmode="decimal" onclick="event.stopPropagation()" value="' + valTxt + '" oninput="onNtInput(' + ci + ',' + ntBim + ',this)" onchange="this.value=ntGet(' + ci + ',' + ntBim + ').toFixed(2).replace(String.fromCharCode(46),String.fromCharCode(44))"><span class="max"> / 10,00</span></div>'
       : '<div class="nt-al-score' + zero + '">' + valTxt + '<span class="max"> / 10,00</span></div>';
-    const resCell = ntBim === 5 ? ntCompResHTML(ci) : '';
+    const badge = ntBim === 5 ? ntCompBadge(ci) : '';
     const aberto = !!ntExpand[ci];
     const detCell = aberto ? ntDetalheHTML(ci) : '';
     return '<div class="nt-al-item' + (aberto ? ' open' : '') + '" onclick="ntToggle(' + ci + ')"><div class="nt-al-top">'
       + '<div class="nt-al-ic" style="background:' + ic.bg + ';color:' + ic.fg + '">' + ic.svg + '</div>'
       + '<div class="nt-al-name">' + comp + '</div>'
+      + badge
       + scoreCell
       + '<svg class="nt-al-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>'
       + '</div><div class="nt-al-bar"><span id="ntbar-' + ci + '" style="width:' + pct + '%"></span></div>'
-      + resCell + detCell + '</div>';
+      + detCell + '</div>';
   }).join('');
 }
 
