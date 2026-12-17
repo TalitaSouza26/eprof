@@ -548,6 +548,16 @@
   .rp-tab{padding:14px 16px;font-size:14px;color:#8A94A6;cursor:pointer;border-bottom:3px solid transparent;font-weight:600;white-space:nowrap;}
   .rp-tab.active{color:#F26522;border-bottom-color:#F26522;}
   .rp-body{flex:1;overflow-y:auto;padding:22px;}
+  .nt-al-item{background:#F7F8FA;border:1px solid #EEF0F3;border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+  .nt-al-top{display:flex;align-items:center;gap:12px;}
+  .nt-al-ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .nt-al-ic svg{width:20px;height:20px;}
+  .nt-al-name{flex:1;font-size:15px;font-weight:700;color:#1D2A3D;min-width:0;}
+  .nt-al-score{font-size:20px;font-weight:800;color:#12509A;white-space:nowrap;}
+  .nt-al-score.zero{color:#B6BCC6;}
+  .nt-al-score .max{font-size:13px;font-weight:600;color:#B6BCC6;margin-left:2px;}
+  .nt-al-bar{height:8px;background:#E7EAF0;border-radius:6px;margin-top:10px;overflow:hidden;}
+  .nt-al-bar>span{display:block;height:100%;background:#12509A;border-radius:6px;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -1349,7 +1359,7 @@ function abrirDetalheAluno(mat){
     + '</div>'
     + '<div class="da-actions">'
       + '<button class="da-act mat" onclick="abrirMatInfo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Matrícula</button>'
-      + '<button class="da-act rel" onclick="abrirRelatorio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Notas</button>'
+      + '<button class="da-act rel" onclick="abrirNotasAluno()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Notas</button>'
     + '</div>'
     + '<div class="da-freq-circ-wrap"><div class="da-freq-circ">' + freq + '</div><div class="da-freq-circ-label">Frequência média geral (%)</div></div>'
   + '</div>'
@@ -1528,6 +1538,65 @@ function imprimirRelatorio(){
     + '</body></html>');
   w.document.close();
   setTimeout(() => w.print(), 300);
+}
+
+/* ===== Notas do aluno (por componente / bimestre) ===== */
+const NT_COMPS = ['Arte','Ciências','Diversidade Afro e Indígena','Educação Física','Ensino Religioso','Geografia','História','História de Porto Seguro','Leitura e Produção de Texto','Língua Inglesa','Língua Portuguesa','Matemática'];
+let ntBim = 1; // 1..4 = bimestres, 5 = Média Final
+function ntNotaVal(ci, bim){ const r = (ci*5 + bim*3 + 7) % 11; return r > 10 ? 10 : (r < 5 ? 0 : r); }
+function ntMediaFinal(ci){ let s=0; for(let b=1;b<=4;b++) s += ntNotaVal(ci,b); return s/4; }
+function ntIcon(name){
+  const I = {
+    book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>',
+    palette:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="1.3"/><circle cx="17.5" cy="10.5" r="1.3"/><circle cx="8.5" cy="7.5" r="1.3"/><circle cx="6.5" cy="12.5" r="1.3"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-.9.8-1.7 1.7-1.7H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.3-10-8.3z"/></svg>',
+    flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6l-5 9a2 2 0 002 3h12a2 2 0 002-3l-5-9V2"/><line x1="8" y1="2" x2="16" y2="2"/></svg>',
+    ball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>',
+    globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg>',
+    scroll:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h10a2 2 0 012 2v12M6 21a2 2 0 01-2-2V5a2 2 0 012-2 2 2 0 012 2v14a2 2 0 002 2z"/></svg>',
+    calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/></svg>',
+    sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',
+  };
+  const map = {
+    'Arte':['palette','#FCE7F0','#D6468A'], 'Ciências':['flask','#E3F6E0','#2E9E4A'],
+    'Educação Física':['ball','#FDE8DC','#ED6939'], 'Geografia':['globe','#DDF1F2','#1E9AA0'],
+    'História':['scroll','#F3E7D8','#9A6A2E'], 'História de Porto Seguro':['scroll','#FDE8DC','#C76A2E'],
+    'Matemática':['calc','#E6EDFA','#2F6BE5'], 'Ensino Religioso':['sun','#FBF1D6','#B5790F'],
+    'Língua Portuguesa':['book','#EAF1FA','#12509A'], 'Língua Inglesa':['book','#E8E6FA','#5B4BD6'],
+    'Leitura e Produção de Texto':['book','#E6F0FA','#2F6BE5'], 'Diversidade Afro e Indígena':['book','#F3E7D8','#9A6A2E'],
+  };
+  const m = map[name] || ['book','#EEF1F6','#6B7482'];
+  return { svg:I[m[0]], bg:m[1], fg:m[2] };
+}
+function abrirNotasAluno(){
+  const a = daAlunoAtual; if (!a) return;
+  ntBim = 1;
+  document.getElementById('ntAv').textContent = (a.nome || 'A')[0];
+  document.getElementById('ntName').textContent = a.nome;
+  document.getElementById('ntTurma').textContent = 'Turma: ' + (a.sem ? 'Sem turma' : a.turma);
+  renderNotasAluno();
+  document.getElementById('ntOverlay').classList.add('open');
+  document.getElementById('ntPanel').classList.add('open');
+}
+function trocarNtBim(n){ ntBim = n; renderNotasAluno(); }
+function closeNotasAluno(){
+  document.getElementById('ntOverlay').classList.remove('open');
+  document.getElementById('ntPanel').classList.remove('open');
+}
+function renderNotasAluno(){
+  const tabs = ['I Bimestre','II Bimestre','III Bimestre','IV Bimestre','Média Final'];
+  document.getElementById('ntTabs').innerHTML = tabs.map((t,i) =>
+    '<span class="rp-tab' + (ntBim===i+1 ? ' active' : '') + '" onclick="trocarNtBim(' + (i+1) + ')">' + t + '</span>').join('');
+  document.getElementById('ntBody').innerHTML = NT_COMPS.map((comp, ci) => {
+    const nota = ntBim === 5 ? ntMediaFinal(ci) : ntNotaVal(ci, ntBim);
+    const ic = ntIcon(comp);
+    const pct = nota / 10 * 100;
+    const zero = nota === 0 ? ' zero' : '';
+    return '<div class="nt-al-item"><div class="nt-al-top">'
+      + '<div class="nt-al-ic" style="background:' + ic.bg + ';color:' + ic.fg + '">' + ic.svg + '</div>'
+      + '<div class="nt-al-name">' + comp + '</div>'
+      + '<div class="nt-al-score' + zero + '">' + nota.toFixed(2).replace('.', ',') + '<span class="max"> / 10,00</span></div>'
+      + '</div><div class="nt-al-bar"><span style="width:' + pct + '%"></span></div></div>';
+  }).join('');
 }
 
 /* ===== Assistente de nova matrícula ===== */
@@ -2091,6 +2160,21 @@ function imprimirFicha(){
     <button class="rp-print" onclick="imprimirRelatorio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimir</button>
     <button class="rp-cancel" onclick="closeRelatorio()">Cancelar</button>
   </div>
+</div>
+
+<!-- NOTAS DO ALUNO -->
+<div class="rp-overlay" id="ntOverlay" onclick="closeNotasAluno()"></div>
+<div class="rp-panel" id="ntPanel">
+  <div class="rp-head">
+    <div class="rp-head-av" id="ntAv">A</div>
+    <div class="rp-head-info">
+      <div class="rp-head-name" id="ntName">Aluno</div>
+      <div class="rp-head-turma" id="ntTurma">Turma:</div>
+    </div>
+    <button class="rp-close" onclick="closeNotasAluno()">×</button>
+  </div>
+  <div class="rp-tabs" id="ntTabs"></div>
+  <div class="rp-body" id="ntBody"></div>
 </div>
 
 </body>
