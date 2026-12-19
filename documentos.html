@@ -540,6 +540,11 @@ function boletimHTML() {
   const nota = (ci, bi) => 6 + ((ci*2 + bi*3 + alunoSel) % 5);   // 6..10 (exemplo)
   const freq = (ci, bi) => 86 + ((ci + bi*2 + alunoSel) % 14);   // 86..99
   const fmt = v => Number(v).toFixed(1).replace('.', ',');
+  const hoje = new Date();
+  const p2 = n => String(n).padStart(2, '0');
+  const dataDia = p2(hoje.getDate());
+  const dataMes = p2(hoje.getMonth() + 1);
+  const dataAno = hoje.getFullYear();
   // Preenche 1º, 2º e 3º bimestre; 4º bim, Recup./Média/Result. final ficam em branco
   const linhas = COMPS.map((comp, ci) => {
     const preench = [0,1,2].map(bi => `<td>${fmt(nota(ci,bi))}</td><td class="doc-editavel">${freq(ci,bi)}</td>`).join('');
@@ -618,7 +623,7 @@ function boletimHTML() {
 
     <div class="nota-rodape">Notas, frequência, recuperação, média e resultado final devem seguir os critérios do regimento escolar. Nos campos não aplicáveis, registrar um traço.</div>
 
-    <div class="campo" style="margin-top:14px"><b>Local e data:</b> <span class="ln">Porto Seguro - BA</span>, <span class="ln" style="min-width:40px"></span> / <span class="ln" style="min-width:40px"></span> / <span class="ln" style="min-width:60px">${esc(a.anoLetivo)}</span></div>
+    <div class="campo" style="margin-top:14px"><b>Local e data:</b> <span class="ln">Porto Seguro - BA</span>, <span class="ln" style="min-width:40px">${dataDia}</span> / <span class="ln" style="min-width:40px">${dataMes}</span> / <span class="ln" style="min-width:60px">${dataAno}</span></div>
 
     <div class="assin">
       <div><div class="l"></div>Diretor(a) — assinatura e carimbo</div>
