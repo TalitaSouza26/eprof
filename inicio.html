@@ -671,6 +671,15 @@
   .nt-reg-rule svg{width:15px;height:15px;color:#2E9E4F;flex-shrink:0;margin-top:1px;}
   .nt-reg-rule.warn svg{color:#C98A1E;}
   .nt-reg-rule b{color:#3a4759;font-weight:700;}
+  .nt-reg-cap{font-size:12.5px;color:#64707f;line-height:1.55;margin:0 0 11px;}
+  .nt-reg-cap b{color:#3a4759;font-weight:700;}
+  .nt-reg-sit{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .nt-reg-sit-item{display:flex;align-items:center;gap:11px;border:1px solid #E6E9EF;border-radius:12px;padding:12px 13px;background:#fff;}
+  .nt-reg-sit-ic{width:34px;height:34px;border-radius:9px;background:#F0F5FB;color:#12509A;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .nt-reg-sit-ic svg{width:18px;height:18px;}
+  .nt-reg-sit-txt{min-width:0;}
+  .nt-reg-sit-txt b{display:block;font-size:13px;font-weight:800;color:#1D2A3D;}
+  .nt-reg-sit-txt span{display:block;font-size:11px;color:#8a94a3;margin-top:1px;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -2407,14 +2416,16 @@ function imprimirFicha(){
     </div>
     <div class="nt-help-body">
       <div class="nt-reg-sec">Situações vinculadas à matrícula</div>
-      <div class="nt-reg-tablewrap">
-        <table class="nt-reg-table">
-          <thead><tr><th>Situação</th><th>Regra</th></tr></thead>
-          <tbody>
-            <tr><td>Desistente</td><td>Vem da situação da matrícula do aluno.</td></tr>
-            <tr><td>Transferido</td><td>Vem da situação da matrícula do aluno.</td></tr>
-          </tbody>
-        </table>
+      <p class="nt-reg-cap">Estas situações vêm diretamente da <b>situação da matrícula</b> do aluno:</p>
+      <div class="nt-reg-sit">
+        <div class="nt-reg-sit-item">
+          <span class="nt-reg-sit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/></svg></span>
+          <div class="nt-reg-sit-txt"><b>Desistente</b><span>Definido pela matrícula</span></div>
+        </div>
+        <div class="nt-reg-sit-item">
+          <span class="nt-reg-sit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+          <div class="nt-reg-sit-txt"><b>Transferido</b><span>Definido pela matrícula</span></div>
+        </div>
       </div>
 
       <div class="nt-reg-sec">Resultados</div>
