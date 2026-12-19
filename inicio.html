@@ -680,6 +680,10 @@
   .nt-reg-sit-txt{min-width:0;}
   .nt-reg-sit-txt b{display:block;font-size:13px;font-weight:800;color:#1D2A3D;}
   .nt-reg-sit-txt span{display:block;font-size:11px;color:#8a94a3;margin-top:1px;}
+  .nt-reg-intro{background:#EBF2FB;border:1px solid #D3E3F5;border-left:5px solid #12509A;border-radius:12px;padding:15px 18px;margin-bottom:22px;}
+  .nt-reg-intro p{margin:0;font-size:13px;color:#3f5168;line-height:1.6;}
+  .nt-reg-intro p + p{margin-top:9px;}
+  .nt-reg-intro b{color:#12223A;font-weight:700;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -2415,6 +2419,7 @@ function imprimirFicha(){
       <button class="nt-help-x" onclick="fecharRegrasResultado()">×</button>
     </div>
     <div class="nt-help-body">
+      <div class="nt-reg-intro"><p>O <b>resultado final</b> mostra a situação do aluno ao fim do ano letivo. Ele é gerado automaticamente pela média, mas pode ser <b>ajustado manualmente</b> quando necessário.</p><p>Toda alteração manual fica registrada com <b>quem alterou</b> e <b>quando</b>.</p></div>
       <div class="nt-reg-sec">Situações vinculadas à matrícula</div>
       <p class="nt-reg-cap">Estas situações vêm diretamente da <b>situação da matrícula</b> do aluno:</p>
       <div class="nt-reg-sit">
