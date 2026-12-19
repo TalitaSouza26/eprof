@@ -369,12 +369,12 @@ function aoCarregarPreview() {
         // edição restrita: apenas os campos marcados (ex.: frequência). Média e notas ficam travadas.
         d.designMode = 'off';
         campos.forEach(c => c.setAttribute('contenteditable', 'true'));
-        if (hintTxt) hintTxt.textContent = 'Edite apenas a frequência (campos destacados). A média não pode ser alterada.';
+        hint.style.display = 'none';
       } else {
         d.designMode = 'on';
         if (hintTxt) hintTxt.textContent = 'Documento editável — clique no texto para corrigir ou acrescentar antes de imprimir.';
+        hint.style.display = 'flex';
       }
-      hint.style.display = 'flex';
     } else {
       hint.style.display = 'none';
     }
