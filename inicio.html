@@ -658,6 +658,19 @@
   .nt-reg-ul li b{color:#3a4759;font-weight:700;}
   .nt-reg-note{background:#F7F8FA;border:1px solid #ECEEF2;border-radius:12px;padding:13px 15px;font-size:12.5px;color:#64707f;line-height:1.55;}
   .nt-reg-note b{color:#3a4759;font-weight:700;}
+  .nt-reg-cards{display:flex;flex-direction:column;gap:11px;}
+  .nt-reg-card{border:1px solid #E6E9EF;border-radius:13px;padding:14px 16px;background:#fff;}
+  .nt-reg-card-head{display:flex;align-items:center;gap:9px;margin-bottom:11px;}
+  .nt-reg-card-ttl{flex:1;font-size:13.5px;font-weight:800;color:#1D2A3D;}
+  .nt-reg-tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;}
+  .nt-reg-tag.auto{background:#EAF2FB;color:#2E6FD6;}
+  .nt-reg-tag.manual{background:#FBF0DD;color:#B6811C;}
+  .nt-reg-tag.pend{background:#F1F3F6;color:#7A8597;}
+  .nt-reg-rules{display:flex;flex-direction:column;gap:8px;}
+  .nt-reg-rule{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#64707f;line-height:1.5;}
+  .nt-reg-rule svg{width:15px;height:15px;color:#2E9E4F;flex-shrink:0;margin-top:1px;}
+  .nt-reg-rule.warn svg{color:#C98A1E;}
+  .nt-reg-rule b{color:#3a4759;font-weight:700;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -2405,22 +2418,30 @@ function imprimirFicha(){
       </div>
 
       <div class="nt-reg-sec">Resultados</div>
-      <div class="nt-reg-sub">Aprovado / Reprovado</div>
-      <ul class="nt-reg-ul">
-        <li>O sistema gera o resultado <b>automaticamente</b>.</li>
-        <li>O resultado <b>pode ser alterado manualmente</b>.</li>
-        <li>Toda alteração manual registra <b>quem alterou</b> e <b>quando alterou</b>.</li>
-      </ul>
-      <div class="nt-reg-sub">Aprovado / Reprovado pelo Conselho</div>
-      <ul class="nt-reg-ul">
-        <li>O resultado é <b>sempre definido manualmente</b>.</li>
-        <li>A alteração registra <b>quem alterou</b> e <b>quando alterou</b>.</li>
-      </ul>
-      <div class="nt-reg-sub">Resultado Pendente</div>
-      <ul class="nt-reg-ul">
-        <li><b>Alunos ativos que não estão enturmados</b> ficam com o resultado pendente.</li>
-        <li><b>Exceção:</b> se a turma não tiver a grade de horário lançada, o resultado fica pendente. Nesse caso, é preciso aprovar ou reprovar o aluno manualmente.</li>
-      </ul>
+      <div class="nt-reg-cards">
+        <div class="nt-reg-card">
+          <div class="nt-reg-card-head"><span class="nt-reg-card-ttl">Aprovado / Reprovado</span><span class="nt-reg-tag auto">Automático</span></div>
+          <div class="nt-reg-rules">
+            <div class="nt-reg-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>O sistema gera o resultado <b>automaticamente</b>.</span></div>
+            <div class="nt-reg-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>O resultado <b>pode ser alterado manualmente</b>.</span></div>
+            <div class="nt-reg-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Toda alteração manual registra <b>quem alterou</b> e <b>quando alterou</b>.</span></div>
+          </div>
+        </div>
+        <div class="nt-reg-card">
+          <div class="nt-reg-card-head"><span class="nt-reg-card-ttl">Aprovado / Reprovado pelo Conselho</span><span class="nt-reg-tag manual">Manual</span></div>
+          <div class="nt-reg-rules">
+            <div class="nt-reg-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>O resultado é <b>sempre definido manualmente</b>.</span></div>
+            <div class="nt-reg-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>A alteração registra <b>quem alterou</b> e <b>quando alterou</b>.</span></div>
+          </div>
+        </div>
+        <div class="nt-reg-card">
+          <div class="nt-reg-card-head"><span class="nt-reg-card-ttl">Resultado Pendente</span><span class="nt-reg-tag pend">Pendente</span></div>
+          <div class="nt-reg-rules">
+            <div class="nt-reg-rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span><b>Alunos ativos que não estão enturmados</b> ficam com o resultado pendente.</span></div>
+            <div class="nt-reg-rule warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span><b>Exceção:</b> se a turma não tiver a grade de horário lançada, o resultado fica pendente. Nesse caso, é preciso aprovar ou reprovar o aluno manualmente.</span></div>
+          </div>
+        </div>
+      </div>
 
       <div class="nt-reg-sec">Regra geral de auditoria</div>
       <div class="nt-reg-note">Toda alteração manual de resultado guarda o <b>usuário responsável</b> e a <b>data e hora</b>.</div>
