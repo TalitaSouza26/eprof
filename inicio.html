@@ -623,9 +623,6 @@
   .nt-help-txt b{display:block;font-size:14px;color:#1D2A3D;margin-bottom:2px;font-weight:800;}
   .nt-help-txt span{display:block;font-size:12.5px;color:#6a7484;line-height:1.5;}
   .nt-help-txt span b{display:inline;font-size:inherit;color:#3a4759;font-weight:700;}
-  .nt-help-list.cols{display:grid;grid-template-columns:1fr 1fr;}
-  .nt-help-list.cols .nt-help-row{padding:13px 15px;}
-  .nt-help-list.cols .nt-help-row + .nt-help-row{border-top:none;border-left:1px solid #F0F1F4;}
   .nt-help-foot{margin-top:18px;background:#F7F8FA;border:1px solid #ECEEF2;border-radius:14px;padding:16px 17px;}
   .nt-help-foot.top{margin-top:0;margin-bottom:18px;background:#F0F5FB;border-color:#D8E6F4;}
   .nt-help-foot.top .nt-help-foot-ttl{color:#12509A;}
@@ -2400,9 +2397,8 @@ function imprimirFicha(){
     <div class="nt-help-body">
       <div class="nt-reg-sec">Situações vinculadas à matrícula</div>
       <p class="nt-help-lead">Estas situações vêm diretamente da <b>situação da matrícula</b> do aluno:</p>
-      <div class="nt-help-list cols">
-        <div class="nt-help-row"><span class="nt-help-dot info"></span><div class="nt-help-txt"><b>Desistente</b><span>Definido pela matrícula.</span></div></div>
-        <div class="nt-help-row"><span class="nt-help-dot info"></span><div class="nt-help-txt"><b>Transferido</b><span>Definido pela matrícula.</span></div></div>
+      <div class="nt-help-list">
+        <div class="nt-help-row"><span class="nt-help-dot info"></span><div class="nt-help-txt"><b>Desistente / Transferido</b><span>Definido pela situação da matrícula do aluno.</span></div></div>
       </div>
 
       <div class="nt-reg-sec">Resultados</div>
