@@ -638,6 +638,26 @@
   .nt-help-tip{display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:12px;color:#7a8597;line-height:1.5;}
   .nt-help-tip svg{width:15px;height:15px;color:#9AA3B2;flex-shrink:0;margin-top:1px;}
   .nt-help-tip b{color:#3a4759;font-weight:700;}
+  .nt-result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+  .nt-result-head .nt-result-lbl{margin-bottom:0;}
+  .nt-reg-btn{display:inline-flex;align-items:center;gap:6px;background:#F0F5FB;color:#12509A;border:1px solid #D8E6F4;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0;}
+  .nt-reg-btn:hover{background:#E4EEF8;}
+  .nt-reg-btn svg{width:14px;height:14px;}
+  .nt-reg-sec{font-size:14px;font-weight:800;color:#12509A;margin:22px 0 11px;}
+  .nt-reg-sec:first-child{margin-top:0;}
+  .nt-reg-tablewrap{border:1px solid #E3E7EE;border-radius:12px;overflow:hidden;}
+  .nt-reg-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .nt-reg-table th{background:#EEF3F9;color:#2A3A56;text-align:left;font-weight:800;padding:10px 14px;border-bottom:1px solid #E3E7EE;}
+  .nt-reg-table td{padding:10px 14px;color:#64707f;border-bottom:1px solid #EEF1F5;vertical-align:top;line-height:1.5;}
+  .nt-reg-table td:first-child{font-weight:700;color:#2A3A56;width:38%;}
+  .nt-reg-table tr:last-child td{border-bottom:none;}
+  .nt-reg-sub{font-size:13px;font-weight:700;font-style:italic;color:#2A3A56;margin:15px 0 7px;}
+  .nt-reg-ul{margin:0;padding-left:19px;}
+  .nt-reg-ul li{font-size:12.5px;color:#64707f;line-height:1.6;margin-bottom:5px;}
+  .nt-reg-ul li:last-child{margin-bottom:0;}
+  .nt-reg-ul li b{color:#3a4759;font-weight:700;}
+  .nt-reg-note{background:#F7F8FA;border:1px solid #ECEEF2;border-radius:12px;padding:13px 15px;font-size:12.5px;color:#64707f;line-height:1.55;}
+  .nt-reg-note b{color:#3a4759;font-weight:700;}
   .rp-body-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
   .rp-body-ttl{font-size:16px;font-weight:700;color:#2A3A56;}
   .rp-body-badge{background:#F26522;color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:7px;white-space:nowrap;}
@@ -1670,6 +1690,8 @@ function abrirNotasAluno(){
 function trocarNtBim(n){ ntBim = n; renderNotasAluno(); }
 function abrirComoFunciona(){ document.getElementById('ntHelpModal').classList.add('open'); }
 function fecharComoFunciona(){ document.getElementById('ntHelpModal').classList.remove('open'); }
+function abrirRegrasResultado(){ document.getElementById('ntRegrasModal').classList.add('open'); }
+function fecharRegrasResultado(){ document.getElementById('ntRegrasModal').classList.remove('open'); }
 const NT_RESULTADOS = ['Aprovado','Reprovado','Aprovado pelo Conselho','Reprovado pelo Conselho','Desistente','Transferido'];
 let ntResultadoStore = {}; // ntResultadoStore[mat] = resultado escolhido
 function ntMediaGeral(){ let s=0; for(let ci=0;ci<NT_COMPS.length;ci++) s += ntMediaFinal(ci); return s/NT_COMPS.length; }
@@ -1731,7 +1753,8 @@ function renderNotasAluno(){
       if (atual === 'Aprovado') atual = 'Reprovado';
       opts = NT_RESULTADOS.filter(r => r !== 'Aprovado'); lock = false;
     }
-    resultHTML = '<div class="nt-result-box"><div class="nt-result-lbl">Resultado final do aluno</div>'
+    resultHTML = '<div class="nt-result-box"><div class="nt-result-head"><div class="nt-result-lbl">Resultado final do aluno</div>'
+      + '<button class="nt-reg-btn" onclick="event.stopPropagation();abrirRegrasResultado()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg> Regras</button></div>'
       + '<div class="nt-result-row">'
       + '<select class="nt-result-sel' + (lock ? ' lock ap' : '') + '" onchange="setNtResultado(this.value)"' + (lock ? ' disabled' : '') + '>'
       + opts.map(r => '<option' + (r === atual ? ' selected' : '') + '>' + r + '</option>').join('')
@@ -2357,6 +2380,50 @@ function imprimirFicha(){
         <div class="nt-help-row"><span class="nt-help-dot pend"></span><div class="nt-help-txt"><b>Resultado pendente</b><span>Aparece quando <b>alguma média bimestral</b> ainda não foi lançada.</span></div></div>
       </div>
       <p class="nt-help-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>A média exibida é sempre <b>arredondada para o 0,5 mais próximo</b> — ex.: 6,1 → 6,0 · 6,3 → 6,5 · 6,8 → 7,0.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- REGRAS: resultado final do aluno -->
+<div class="nt-help-overlay" id="ntRegrasModal" onclick="if(event.target===this)fecharRegrasResultado()">
+  <div class="nt-help-box">
+    <div class="nt-help-head">
+      <div class="nt-help-head-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
+      <div class="nt-help-ttl">Regras de Resultado Final do Aluno</div>
+      <button class="nt-help-x" onclick="fecharRegrasResultado()">×</button>
+    </div>
+    <div class="nt-help-body">
+      <div class="nt-reg-sec">Situações vinculadas à matrícula</div>
+      <div class="nt-reg-tablewrap">
+        <table class="nt-reg-table">
+          <thead><tr><th>Situação</th><th>Regra</th></tr></thead>
+          <tbody>
+            <tr><td>Desistente</td><td>Vem da situação da matrícula do aluno.</td></tr>
+            <tr><td>Transferido</td><td>Vem da situação da matrícula do aluno.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="nt-reg-sec">Resultados</div>
+      <div class="nt-reg-sub">Aprovado / Reprovado</div>
+      <ul class="nt-reg-ul">
+        <li>O sistema gera o resultado <b>automaticamente</b>.</li>
+        <li>O resultado <b>pode ser alterado manualmente</b>.</li>
+        <li>Toda alteração manual registra <b>quem alterou</b> e <b>quando alterou</b>.</li>
+      </ul>
+      <div class="nt-reg-sub">Aprovado / Reprovado pelo Conselho</div>
+      <ul class="nt-reg-ul">
+        <li>O resultado é <b>sempre definido manualmente</b>.</li>
+        <li>A alteração registra <b>quem alterou</b> e <b>quando alterou</b>.</li>
+      </ul>
+      <div class="nt-reg-sub">Resultado Pendente</div>
+      <ul class="nt-reg-ul">
+        <li><b>Alunos ativos que não estão enturmados</b> ficam com o resultado pendente.</li>
+        <li><b>Exceção:</b> se a turma não tiver a grade de horário lançada, o resultado fica pendente. Nesse caso, é preciso aprovar ou reprovar o aluno manualmente.</li>
+      </ul>
+
+      <div class="nt-reg-sec">Regra geral de auditoria</div>
+      <div class="nt-reg-note">Toda alteração manual de resultado guarda o <b>usuário responsável</b> e a <b>data e hora</b>.</div>
     </div>
   </div>
 </div>
