@@ -700,16 +700,35 @@ function ataHTML() {
     };
   }
 
-  // --- linhas dos alunos (completa até 40 linhas, como o modelo) ---
-  const TOTAL = Math.max(40, alunos.length);
+  // --- linhas dos alunos ---
+  const multi = (t.tipoAta === 'multi-campo' || t.tipoAta === 'multi-indigena');
+  const NCOLS = 5 + COMPS.length + 1;
+  const cellsFor = (gi, a) => {
+    const notas = COMPS.map((_, ci) => conceito ? `<td></td>` : `<td>${nota(gi, ci).toFixed(1).replace('.', ',')}</td>`).join('');
+    return `<td class="nome">${esc(a.nome)}</td><td>${esc(a.nasc)}</td><td>${genero(gi)}</td><td>${esc(raca(gi))}</td>${notas}<td class="res">${resultadoDe(gi)}</td>`;
+  };
+  const emptyCells = `<td></td><td></td><td></td><td></td>${'<td></td>'.repeat(COMPS.length)}<td></td>`;
   let rows = '';
-  for (let i = 0; i < TOTAL; i++) {
-    const a = alunos[i];
-    if (a) {
-      const cells = COMPS.map((_, ci) => conceito ? `<td></td>` : `<td>${nota(i, ci).toFixed(1).replace('.', ',')}</td>`).join('');
-      rows += `<tr><td class="num">${i+1}</td><td class="nome">${esc(a.nome)}</td><td>${esc(a.nasc)}</td><td>${genero(i)}</td><td>${esc(raca(i))}</td>${cells}<td class="res">${resultadoDe(i)}</td></tr>`;
-    } else {
-      rows += `<tr><td class="num">${i+1}</td><td></td><td></td><td></td><td></td>${'<td></td>'.repeat(COMPS.length)}<td></td></tr>`;
+  if (multi) {
+    // Multisseriada: uma faixa por ano (1º ao 5º), alunos agrupados sob cada ano
+    const ANOS = ['1º', '2º', '3º', '4º', '5º'];
+    const ROWS_PER_YEAR = 8;
+    ANOS.forEach((an, y) => {
+      rows += `<tr><td class="secrow" colspan="${NCOLS}">${an} ANO — E. F. ANOS INICIAIS</td></tr>`;
+      const a = alunos[y];
+      for (let r = 0; r < ROWS_PER_YEAR; r++) {
+        rows += (r === 0 && a)
+          ? `<tr><td class="num">${r+1}</td>${cellsFor(y, a)}</tr>`
+          : `<tr><td class="num">${r+1}</td>${emptyCells}</tr>`;
+      }
+    });
+  } else {
+    const TOTAL = Math.max(40, alunos.length);
+    for (let i = 0; i < TOTAL; i++) {
+      const a = alunos[i];
+      rows += a
+        ? `<tr><td class="num">${i+1}</td>${cellsFor(i, a)}</tr>`
+        : `<tr><td class="num">${i+1}</td>${emptyCells}</tr>`;
     }
   }
 
@@ -785,6 +804,7 @@ function ataHTML() {
     table.grade td.nome { text-align: left; white-space: nowrap; }
     table.grade td.num { width: 20px; }
     table.grade td.res { font-weight: 700; white-space: nowrap; }
+    table.grade td.secrow { background: #d9d9d9; font-weight: 700; text-align: center; font-size: 9.5px; letter-spacing: .3px; padding: 4px; }
     table.grade .vert { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 8px; height: ${vertH}px; }
     .leg { display: flex; gap: 18px; flex-wrap: wrap; font-size: 8.5px; margin: 6px 0; }
     .leg.leg-col { flex-direction: column; gap: 2px; line-height: 1.5; }
