@@ -1618,25 +1618,38 @@ function closeRelatorio(){
   document.getElementById('rpOverlay').classList.remove('open');
   document.getElementById('rpPanel').classList.remove('open');
 }
-function imprimirRelatorio(){
-  salvarRpTexto();
-  const a = daAlunoAtual; if (!a) return;
+function relatorioDocHTML(){
+  const a = daAlunoAtual; if (!a) return '';
   const rels = getRelatorios(a);
   const rel = rels[rpProfIdx];
   const u = RP_UNIDADES[rpUnidade-1];
   const titulo = u === 'Inicial' ? 'Relatório Inicial' : 'Relatório do ' + u;
   const texto = (rel.textos[rpUnidade] || '').trim();
   const serieFull = a.serie + ' – ' + (NIVEL_FULL[a.nivel] || a.nivel);
-  const w = window.open('', '_blank');
-  w.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>' + esc(titulo) + ' - ' + esc(a.nome) + '</title>'
+  return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>' + esc(titulo) + ' - ' + esc(a.nome) + '</title>'
     + '<style>*{box-sizing:border-box}body{font-family:"Segoe UI",Arial,sans-serif;color:#222;margin:40px}h1{font-size:20px;margin:0 0 4px}.sub{color:#666;font-size:13px;margin-bottom:24px}.meta{font-size:13px;margin-bottom:20px;line-height:1.7}.meta b{color:#2F6BE5}.titulo{font-size:15px;font-weight:700;margin:24px 0 10px}.texto{font-size:14px;line-height:1.7;white-space:pre-wrap;min-height:220px;border:1px solid #e2e5ea;border-radius:8px;padding:16px}.assin{display:flex;gap:60px;margin-top:80px}.assin .col{flex:1;text-align:center}.assin .linha{border-top:1.5px solid #333;margin-bottom:8px}.assin .lbl{font-size:13px;color:#444}@media print{body{margin:20mm}}</style></head><body>'
     + '<h1>Relatório do aluno</h1><div class="sub">ESCOLA EPROF EDUCATION</div>'
     + '<div class="meta"><b>Aluno:</b> ' + esc(a.nome) + '<br><b>Matrícula:</b> ' + esc(a.mat) + '<br><b>Série:</b> ' + esc(serieFull) + '<br><b>Turma:</b> ' + esc(a.sem ? 'Sem turma' : a.turma) + '<br><b>Turno:</b> ' + esc(a.turno) + '</div>'
     + '<div class="titulo">' + esc(titulo) + '</div><div class="texto">' + esc(texto) + '</div>'
     + '<div class="assin"><div class="col"><div class="linha"></div><div class="lbl">' + esc(rel.prof) + '</div></div><div class="col"><div class="linha"></div><div class="lbl">Coordenação</div></div></div>'
-    + '</body></html>');
-  w.document.close();
-  setTimeout(() => w.print(), 300);
+    + '</body></html>';
+}
+function imprimirRelatorio(){
+  salvarRpTexto();
+  const a = daAlunoAtual; if (!a) return;
+  document.getElementById('prevRelFrame').srcdoc = relatorioDocHTML();
+  document.getElementById('prevRelOverlay').classList.add('open');
+  document.getElementById('prevRelModal').classList.add('open');
+}
+function fecharPrevRel(){
+  document.getElementById('prevRelOverlay').classList.remove('open');
+  document.getElementById('prevRelModal').classList.remove('open');
+}
+function imprimirRelatorioAgora(){
+  const fr = document.getElementById('prevRelFrame');
+  if (!fr || !fr.contentWindow) return;
+  fr.contentWindow.focus();
+  fr.contentWindow.print();
 }
 
 /* ===== Notas do aluno (por componente / bimestre) ===== */
@@ -2343,6 +2356,40 @@ function imprimirFicha(){
   <div class="rp-foot">
     <button class="rp-print" onclick="imprimirRelatorio()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimir</button>
     <button class="rp-cancel" onclick="closeRelatorio()">Cancelar</button>
+  </div>
+</div>
+
+<!-- PRÉ-VISUALIZAÇÃO DO RELATÓRIO (impressão) -->
+<style>
+  .prev-rel-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 6000; display: none; }
+  .prev-rel-overlay.open { display: block; }
+  .prev-rel-modal { position: fixed; inset: 0; z-index: 6001; display: none; align-items: center; justify-content: center; padding: 24px; }
+  .prev-rel-modal.open { display: flex; }
+  .prev-rel-box { background: #fff; border-radius: 14px; width: min(920px, 96vw); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,.32); }
+  .prev-rel-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid #eef0f3; }
+  .prev-rel-head h3 { margin: 0; font-size: 16px; font-weight: 700; color: #12223a; }
+  .prev-rel-close { background: none; border: none; font-size: 24px; line-height: 1; cursor: pointer; color: #64748b; }
+  .prev-rel-body { flex: 1; overflow: auto; background: #f1f4f8; padding: 18px; }
+  .prev-rel-frame { width: 100%; height: 62vh; border: 1px solid #e2e5ea; border-radius: 10px; background: #fff; }
+  .prev-rel-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 22px; border-top: 1px solid #eef0f3; }
+  .prev-rel-btn { border: none; border-radius: 10px; padding: 10px 20px; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .prev-rel-btn.ghost { background: #eef1f5; color: #334155; }
+  .prev-rel-btn.print { background: #ED6939; color: #fff; display: inline-flex; align-items: center; gap: 8px; }
+</style>
+<div class="prev-rel-overlay" id="prevRelOverlay" onclick="fecharPrevRel()"></div>
+<div class="prev-rel-modal" id="prevRelModal">
+  <div class="prev-rel-box">
+    <div class="prev-rel-head">
+      <h3>Pré-visualização — Relatório do aluno</h3>
+      <button class="prev-rel-close" onclick="fecharPrevRel()">×</button>
+    </div>
+    <div class="prev-rel-body">
+      <iframe class="prev-rel-frame" id="prevRelFrame" title="Pré-visualização do relatório"></iframe>
+    </div>
+    <div class="prev-rel-foot">
+      <button class="prev-rel-btn ghost" onclick="fecharPrevRel()">Voltar</button>
+      <button class="prev-rel-btn print" onclick="imprimirRelatorioAgora()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimir</button>
+    </div>
   </div>
 </div>
 
