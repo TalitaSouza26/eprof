@@ -1552,8 +1552,15 @@ const RELATORIOS_ALUNO = {
 };
 let rpUnidade = 1;
 let rpProfIdx = 0;
+const RP_CACHE = {};
 function getRelatorios(a){
-  return RELATORIOS_ALUNO[a.mat] || [{ prof: 'Você', textos: {} }];
+  if (RELATORIOS_ALUNO[a.mat]) return RELATORIOS_ALUNO[a.mat];
+  if (!RP_CACHE[a.mat]) RP_CACHE[a.mat] = [{ prof: 'Você', textos: {} }];
+  return RP_CACHE[a.mat];
+}
+function nomeProfLogado(){
+  const el = document.querySelector('.user-name');
+  return (el && el.textContent.trim()) || 'Professor(a) responsável';
 }
 function abrirRelatorio(){
   const a = daAlunoAtual;
@@ -1625,13 +1632,14 @@ function relatorioDocHTML(){
   const u = RP_UNIDADES[rpUnidade-1];
   const titulo = u === 'Inicial' ? 'Relatório Inicial' : 'Relatório do ' + u;
   const texto = (rel.textos[rpUnidade] || '').trim();
+  const assinante = (rel.prof === 'Você') ? nomeProfLogado() : rel.prof;
   const serieFull = a.serie + ' – ' + (NIVEL_FULL[a.nivel] || a.nivel);
   return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>' + esc(titulo) + ' - ' + esc(a.nome) + '</title>'
     + '<style>*{box-sizing:border-box}body{font-family:"Segoe UI",Arial,sans-serif;color:#222;margin:40px}h1{font-size:20px;margin:0 0 4px}.sub{color:#666;font-size:13px;margin-bottom:24px}.meta{font-size:13px;margin-bottom:20px;line-height:1.7}.meta b{color:#2F6BE5}.titulo{font-size:15px;font-weight:700;margin:24px 0 10px}.texto{font-size:14px;line-height:1.7;white-space:pre-wrap;min-height:220px;border:1px solid #e2e5ea;border-radius:8px;padding:16px}.assin{display:flex;gap:60px;margin-top:80px}.assin .col{flex:1;text-align:center}.assin .linha{border-top:1.5px solid #333;margin-bottom:8px}.assin .lbl{font-size:13px;color:#444}@media print{body{margin:20mm}}</style></head><body>'
     + '<h1>Relatório do aluno</h1><div class="sub">ESCOLA EPROF EDUCATION</div>'
     + '<div class="meta"><b>Aluno:</b> ' + esc(a.nome) + '<br><b>Matrícula:</b> ' + esc(a.mat) + '<br><b>Série:</b> ' + esc(serieFull) + '<br><b>Turma:</b> ' + esc(a.sem ? 'Sem turma' : a.turma) + '<br><b>Turno:</b> ' + esc(a.turno) + '</div>'
     + '<div class="titulo">' + esc(titulo) + '</div><div class="texto">' + esc(texto) + '</div>'
-    + '<div class="assin"><div class="col"><div class="linha"></div><div class="lbl">' + esc(rel.prof) + '</div></div><div class="col"><div class="linha"></div><div class="lbl">Coordenação</div></div></div>'
+    + '<div class="assin"><div class="col"><div class="linha"></div><div class="lbl">' + esc(assinante) + '</div></div><div class="col"><div class="linha"></div><div class="lbl">Coordenação</div></div></div>'
     + '</body></html>';
 }
 function imprimirRelatorio(){
