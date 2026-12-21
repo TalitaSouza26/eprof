@@ -582,6 +582,12 @@ function boletimHTML() {
     .nota-rodape { font-size: 9.5px; color: #333; margin-top: 12px; line-height: 1.5; }
     .assin { display: flex; justify-content: space-around; margin-top: 48px; text-align: center; font-size: 10px; }
     .assin .l { border-top: 1px solid #000; width: 250px; margin: 0 auto 4px; }
+    .aluno-head { background: #f0f1f3; border-radius: 10px; padding: 14px 18px; margin: 4px 0 14px; font-size: 11px; line-height: 1.6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .aluno-head .ah-row { margin-bottom: 2px; }
+    .aluno-head .ah-lbl { color: #6b7280; }
+    .aluno-head b { color: #1f2937; font-weight: 700; }
+    .aluno-head .ah-nome { color: #ED6939; }
+    .aluno-head .ah-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 36px; margin-top: 6px; }
   </style></head><body>
     <div class="bcab">
       <img src="logo-porto-seguro.png" alt="Prefeitura de Porto Seguro">
@@ -589,11 +595,18 @@ function boletimHTML() {
     </div>
     <h1>BOLETIM ESCOLAR</h1>
 
-    <div class="campo"><b>Unidade escolar:</b> <span class="ln" style="min-width:420px">${esc(a.escola)}</span></div>
-    <div class="campo"><b>Município / UF:</b> <span class="ln">Porto Seguro - BA</span> &nbsp; <b>Ano letivo:</b> <span class="ln" style="min-width:80px">${esc(a.anoLetivo)}</span></div>
-    <div class="campo"><b>Aluno(a):</b> <span class="ln" style="min-width:460px">${esc(a.nome)}</span></div>
-    <div class="campo"><b>Matrícula:</b> <span class="ln">${matricula}</span> &nbsp; <b>Ano/Série:</b> <span class="ln" style="min-width:70px">${esc(a.ano_ensino)}</span> &nbsp; <b>Turma:</b> <span class="ln" style="min-width:80px">${esc(a.turma)}</span> &nbsp; <b>Turno:</b> <span class="ln" style="min-width:90px">${esc(a.turno)}</span></div>
-    <div class="campo"><b>Responsável legal:</b> <span class="ln" style="min-width:420px">${esc(respLegal)}</span></div>
+    <div class="aluno-head">
+      <div class="ah-row"><span class="ah-lbl">Unidade escolar:</span> <b>${esc(a.escola)}</b></div>
+      <div class="ah-row"><span class="ah-lbl">Aluno(a):</span> <b class="ah-nome">${esc(a.nome)}</b></div>
+      <div class="ah-grid">
+        <div><span class="ah-lbl">Turma:</span> <b>${esc(a.turma)}</b></div>
+        <div><span class="ah-lbl">Ano letivo:</span> <b>${esc(a.anoLetivo)}</b></div>
+        <div><span class="ah-lbl">Série:</span> <b>${esc(a.ano_ensino)}</b></div>
+        <div><span class="ah-lbl">Turno:</span> <b>${esc(a.turno)}</b></div>
+        <div><span class="ah-lbl">Matrícula:</span> <b>${matricula}</b></div>
+        <div><span class="ah-lbl">CPF:</span> <b>${gerarCpf(a.nome)}</b></div>
+      </div>
+    </div>
 
     <div class="sec">Registro de rendimento e frequência</div>
     <table class="bol">
