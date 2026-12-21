@@ -859,11 +859,19 @@ function ataHTML() {
       </div>
     </div>
 
+    ${conceito ? `
+    <div class="sec">DOCENTES RESPONSÁVEIS PELA TURMA – EDUCAÇÃO INFANTIL</div>
+    <table class="mini" style="width:100%">
+      <tr><th style="width:42%">NOME DO(A) DOCENTE</th><th>DATA INICIAL</th><th>DATA FINAL</th><th style="width:28%">ASSINATURA</th></tr>
+      <tr><td style="height:22px"></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:22px"></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:22px"></td><td></td><td></td><td></td></tr>
+    </table>` : `
     <div class="sec">${docHead}</div>
     <table class="mini" style="width:100%">
       <tr><th style="width:34%">${docCol}</th><th>DATA INICIAL</th><th>DATA FINAL</th><th style="width:38%">DOCENTE</th></tr>
       ${COMPS.map(c => `<tr><td style="text-align:left">${esc(c)}</td><td></td><td></td><td></td></tr>`).join('')}
-    </table>
+    </table>`}
 
     <div class="enc">
       ${encerramento}
