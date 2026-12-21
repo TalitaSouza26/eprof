@@ -1562,6 +1562,12 @@ function nomeProfLogado(){
   const el = document.querySelector('.user-name');
   return (el && el.textContent.trim()) || 'Professor(a) responsável';
 }
+function gerarCpfRel(nome){
+  let h = 0; for (let i = 0; i < nome.length; i++) h = (h * 31 + nome.charCodeAt(i)) >>> 0;
+  const d = String(h).padStart(11, '0').slice(0, 9);
+  const dv = String((h % 90) + 10).slice(0, 2);
+  return d.slice(0,3)+'.'+d.slice(3,6)+'.'+d.slice(6,9)+'-'+dv;
+}
 function abrirRelatorio(){
   const a = daAlunoAtual;
   if (!a) return;
@@ -1634,10 +1640,36 @@ function relatorioDocHTML(){
   const texto = (rel.textos[rpUnidade] || '').trim();
   const assinante = (rel.prof === 'Você') ? nomeProfLogado() : rel.prof;
   const serieFull = a.serie + ' – ' + (NIVEL_FULL[a.nivel] || a.nivel);
+  const escola = 'Escola EPROF Education';
+  const anoLetivo = '2026';
+  const cpf = gerarCpfRel(a.nome);
   return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>' + esc(titulo) + ' - ' + esc(a.nome) + '</title>'
-    + '<style>*{box-sizing:border-box}body{font-family:"Segoe UI",Arial,sans-serif;color:#222;margin:40px}h1{font-size:20px;margin:0 0 4px}.sub{color:#666;font-size:13px;margin-bottom:24px}.meta{font-size:13px;margin-bottom:20px;line-height:1.7}.meta b{color:#2F6BE5}.titulo{font-size:15px;font-weight:700;margin:24px 0 10px}.texto{font-size:14px;line-height:1.7;white-space:pre-wrap;min-height:220px;border:1px solid #e2e5ea;border-radius:8px;padding:16px}.assin{display:flex;gap:60px;margin-top:80px}.assin .col{flex:1;text-align:center}.assin .linha{border-top:1.5px solid #333;margin-bottom:8px}.assin .lbl{font-size:13px;color:#444}@media print{body{margin:20mm}}</style></head><body>'
-    + '<h1>Relatório do aluno</h1><div class="sub">ESCOLA EPROF EDUCATION</div>'
-    + '<div class="meta"><b>Aluno:</b> ' + esc(a.nome) + '<br><b>Matrícula:</b> ' + esc(a.mat) + '<br><b>Série:</b> ' + esc(serieFull) + '<br><b>Turma:</b> ' + esc(a.sem ? 'Sem turma' : a.turma) + '<br><b>Turno:</b> ' + esc(a.turno) + '</div>'
+    + '<style>*{box-sizing:border-box}body{font-family:"Segoe UI",Arial,sans-serif;color:#222;margin:40px}'
+    + '.bcab{display:flex;align-items:center;gap:16px;padding-bottom:12px;border-bottom:2px solid #111}'
+    + '.bcab .logo-ps{height:60px;width:auto}.bcab .logo-ep{height:44px;width:auto}'
+    + '.bcab .t{flex:1;text-align:center;line-height:1.35}.bcab .t .b1{font-size:15px;font-weight:800;letter-spacing:.3px}.bcab .t .b2{font-size:12.5px;font-weight:700}.bcab .t .b3{font-size:11px;color:#555}'
+    + '.aluno-head{position:relative;background:#f0f1f3;border-radius:10px;padding:14px 18px;margin:16px 0 10px;font-size:12px;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+    + '.aluno-head .ah-row{margin-bottom:2px}.aluno-head .ah-lbl{color:#6b7280}.aluno-head b{color:#1f2937;font-weight:700}.aluno-head .ah-nome{color:#ED6939;text-transform:uppercase}'
+    + '.aluno-head .ah-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 36px;margin-top:6px}'
+    + '.titulo{font-size:15px;font-weight:700;margin:22px 0 10px}.texto{font-size:14px;line-height:1.7;white-space:pre-wrap;min-height:220px;border:1px solid #e2e5ea;border-radius:8px;padding:16px}'
+    + '.assin{display:flex;gap:60px;margin-top:80px}.assin .col{flex:1;text-align:center}.assin .linha{border-top:1.5px solid #333;margin-bottom:8px}.assin .lbl{font-size:13px;color:#444}@media print{body{margin:20mm}}</style></head><body>'
+    + '<div class="bcab">'
+      + '<img src="logo-porto-seguro.png" class="logo-ps" alt="Prefeitura de Porto Seguro">'
+      + '<div class="t"><div class="b1">RELATÓRIO DO ALUNO</div><div class="b2">Prefeitura Municipal de Porto Seguro</div><div class="b3">Secretaria Municipal de Educação</div></div>'
+      + '<img src="logo.png" class="logo-ep" alt="eProf">'
+    + '</div>'
+    + '<div class="aluno-head">'
+      + '<div class="ah-row"><span class="ah-lbl">Unidade escolar:</span> <b>' + esc(escola) + '</b></div>'
+      + '<div class="ah-row"><span class="ah-lbl">Aluno(a):</span> <b class="ah-nome">' + esc(a.nome) + '</b></div>'
+      + '<div class="ah-grid">'
+        + '<div><span class="ah-lbl">Turma:</span> <b>' + esc(a.sem ? 'Sem turma' : a.turma) + '</b></div>'
+        + '<div><span class="ah-lbl">Ano letivo:</span> <b>' + esc(anoLetivo) + '</b></div>'
+        + '<div><span class="ah-lbl">Série:</span> <b>' + esc(serieFull) + '</b></div>'
+        + '<div><span class="ah-lbl">Turno:</span> <b>' + esc(a.turno) + '</b></div>'
+        + '<div><span class="ah-lbl">Matrícula:</span> <b>' + esc(a.mat) + '</b></div>'
+        + '<div><span class="ah-lbl">CPF:</span> <b>' + esc(cpf) + '</b></div>'
+      + '</div>'
+    + '</div>'
     + '<div class="titulo">' + esc(titulo) + '</div><div class="texto">' + esc(texto) + '</div>'
     + '<div class="assin"><div class="col"><div class="linha"></div><div class="lbl">' + esc(assinante) + '</div></div><div class="col"><div class="linha"></div><div class="lbl">Coordenação</div></div></div>'
     + '</body></html>';
