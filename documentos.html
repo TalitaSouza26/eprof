@@ -716,11 +716,12 @@ function ataHTML() {
   // --- linhas dos alunos ---
   const multi = (t.tipoAta === 'multi-campo' || t.tipoAta === 'multi-indigena');
   const NCOLS = 5 + COMPS.length + 1;
+  const campoCell = conceito ? `<td class="cx">*</td>` : `<td></td>`;
   const cellsFor = (gi, a) => {
-    const notas = COMPS.map((_, ci) => conceito ? `<td></td>` : `<td>${nota(gi, ci).toFixed(1).replace('.', ',')}</td>`).join('');
+    const notas = COMPS.map((_, ci) => conceito ? `<td class="cx">*</td>` : `<td>${nota(gi, ci).toFixed(1).replace('.', ',')}</td>`).join('');
     return `<td class="nome">${esc(a.nome)}</td><td>${esc(a.nasc)}</td><td>${genero(gi)}</td><td>${esc(raca(gi))}</td>${notas}<td class="res">${resultadoDe(gi)}</td>`;
   };
-  const emptyCells = `<td></td><td></td><td></td><td></td>${'<td></td>'.repeat(COMPS.length)}<td></td>`;
+  const emptyCells = `<td></td><td></td><td></td><td></td>${campoCell.repeat(COMPS.length)}<td></td>`;
   let rows = '';
   if (multi) {
     // Multisseriada: uma faixa por ano (1º ao 5º), alunos agrupados sob cada ano
@@ -818,6 +819,7 @@ function ataHTML() {
     table.grade td.num { width: 20px; }
     table.grade td.res { font-weight: 700; white-space: nowrap; }
     table.grade td.secrow { background: #d9d9d9; font-weight: 700; text-align: center; font-size: 9.5px; letter-spacing: .3px; padding: 4px; }
+    table.grade td.cx { color: #1F4E79; font-weight: 700; }
     table.grade .vert { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 8px; height: ${vertH}px; }
     .leg { display: flex; gap: 18px; flex-wrap: wrap; font-size: 8.5px; margin: 6px 0; }
     .leg.leg-col { flex-direction: column; gap: 2px; line-height: 1.5; }
